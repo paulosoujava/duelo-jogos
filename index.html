@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Duelo! Jogos para dois</title>
-<meta name="description" content="Jogo da Velha, Forca, Damas, Dominó, Xadrez com professor, Stop, Ludo e Detetive para até 10 jogadores, cada um no seu celular. Crie a sala e mande o link.">
+<meta name="description" content="Jogo da Velha, Forca, Damas, Dominó, Xadrez com professor, Stop, Ludo, Detetive e Senha para até 10 jogadores, cada um no seu celular. Crie a sala e mande o link.">
 <meta property="og:title" content="Duelo! Bora jogar?">
 <meta property="og:description" content="Te chamaram para jogar: Velha, Forca, Damas, Dominó, Xadrez, Stop ou Ludo. Toque no link, coloque seu nome e jogue.">
 <meta name="theme-color" content="#ffd84d">
@@ -42,6 +42,10 @@ text-shadow:3px 0 var(--line),-3px 0 var(--line),0 3px var(--line),0 -3px var(--
 .faces{display:flex;justify-content:center;align-items:center;gap:clamp(10px,4vw,28px);margin:26px 0 4px}
 .faces .av{width:clamp(96px,28vw,140px);aspect-ratio:1;animation:bob 2.4s ease-in-out infinite}
 .faces .av+.vs+.av{animation-delay:-1.2s}
+.faces{align-items:flex-end;gap:clamp(4px,2vw,18px);margin:18px 0 0}
+.kid{height:clamp(150px,46vw,240px);width:auto;display:block;filter:drop-shadow(0 7px 0 rgba(28,25,23,.32));animation:bob 2.8s ease-in-out infinite;transform-origin:50% 100%}
+.kid.k2{animation-delay:-1.4s}
+.faces .vs{align-self:center;margin-bottom:10px;position:relative;z-index:1}
 .vs{font:400 30px/1 'Lilita One',sans-serif;width:62px;height:62px;flex:none;display:grid;place-items:center;background:var(--gold);color:#1c1917;border:3px solid var(--line);border-radius:50%;box-shadow:0 5px 0 var(--line);animation:pulse 1.2s ease-in-out infinite}
 .panel{background:var(--card);border:3px solid var(--line);border-radius:26px;box-shadow:0 7px 0 var(--line);padding:20px 18px;margin-top:22px}
 .invite{background:var(--p1);color:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 14px;font-weight:900;text-align:center}
@@ -354,6 +358,29 @@ body.night #camBtn,body.night #micTip{display:none!important}
 .drole{font-size:11px;font-weight:900;border:2px solid #1c1917;border-radius:99px;padding:1px 8px}
 .dwin{display:grid;justify-items:center;gap:8px;background:var(--rc);color:#fff;border:3px solid #1c1917;border-radius:20px;padding:16px}.dwin p{font-size:32px}
 .dlog{display:grid;gap:6px;font-size:14px;line-height:1.4}.dlog b.L{font-size:20px}
+.a8{background:var(--p0)}
+.sbox{display:grid;gap:10px;margin-top:0}.sbox h3{margin:0;font-size:28px}.sbox p{margin:0}
+.slock{width:72px;margin:0 auto;display:block}.slock svg{width:100%}
+.scode{font-size:22px;letter-spacing:.15em}
+.sslots{display:flex;gap:5px;justify-content:center}
+.sslot{width:clamp(30px,9vw,40px);height:clamp(38px,11vw,50px);border:3px solid var(--line);border-radius:12px;background:var(--field);display:grid;place-items:center;font:400 clamp(20px,6vw,28px)/1 'Lilita One',sans-serif;transition:background .2s}
+.sslot.on{background:var(--gold);color:#1c1917}
+.sslot.pop{animation:pop .4s ease}.sslot.bad{animation:shake .35s;background:color-mix(in srgb,var(--p0) 30%,var(--field))}
+.sslots.big .sslot{width:44px;height:56px;font-size:30px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:300px;margin:4px auto 0;width:100%}
+.kk{min-height:56px;border:3px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font:400 28px 'Lilita One',sans-serif;padding:0}
+.kk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}.kk.kks{font:900 15px Nunito,sans-serif}.kk.z{grid-column:2}
+.kk.no{opacity:.3;text-decoration:line-through;box-shadow:none}
+.sen{display:grid;gap:12px}
+.smesa{display:grid;gap:8px}
+.spair{display:flex;align-items:center;gap:8px;background:var(--field);border:3px solid var(--line);border-radius:16px;padding:6px 10px;animation:popin .45s cubic-bezier(.3,1.6,.5,1) both}.spair .av{width:40px;flex:none}.sarrow{font:400 26px 'Lilita One',sans-serif;margin:0 4px}
+.smesa2{display:grid;gap:8px;margin-top:0;padding:12px}
+.srow{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"a n" "s s";gap:4px 8px;align-items:center;padding:8px;border-radius:16px;border:3px solid transparent}
+.srow .av{grid-area:a;width:42px}.srow .sn{grid-area:n;font-weight:900;display:grid}.srow .sn small{font-weight:800;opacity:.7}.srow .sslots{grid-area:s}
+.srow.turn{border-color:var(--line);background:color-mix(in srgb,var(--pc) 22%,var(--card))}.srow.turn .av{animation:bob .9s ease-in-out infinite}
+.slast{margin:0;text-align:center;font-size:15px;border:3px solid var(--line);border-radius:16px;padding:8px 12px;background:var(--card)}.slast.ok{background:#d7f5df;color:#1c1917}.slast.no{background:#ffd6d2;color:#1c1917}
+.smine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:0;padding:10px;font-weight:900;font-size:14px}
+.sslot.mine{width:30px;height:38px;font-size:20px}.sslot.mine.found{background:var(--p0);color:#fff}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -376,9 +403,9 @@ body.night #camBtn,body.night #micTip{display:none!important}
 <main id="home" class="view on">
   <header class="hero">
     <h1 class="logo">Duelo<span>!</span></h1>
-    <p class="sub">Oito jogos, até 10 jogadores, cada um no seu celular.</p>
+    <p class="sub">Nove jogos, até 10 jogadores, cada um no seu celular.</p>
   </header>
-  <div class="faces" aria-hidden="true"><span class="av" id="hf0"></span><span class="vs">VS</span><span class="av" id="hf1"></span></div>
+  <div class="faces" aria-hidden="true"><img class="kid k1" src="img/jogadora1.webp" alt="" width="427" height="440"><span class="vs">VS</span><img class="kid k2" src="img/jogadora2.webp" alt="" width="244" height="440"></div>
   <section class="panel">
     <p class="invite" id="invite" hidden></p>
     <label class="field">Seu nome<input id="myname" maxlength="12" placeholder="Como te chamam?" autocomplete="off" enterkeyhint="go"></label>
@@ -390,7 +417,7 @@ body.night #camBtn,body.night #micTip{display:none!important}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 12 · Detetive e salas para até 10</p>
+  <p class="note" style="text-align:center">versão 13 · Senha</p>
 </main>
 
 <!-- SALA -->
@@ -420,6 +447,7 @@ body.night #camBtn,body.night #micTip{display:none!important}
     <button class="game" data-g="stop"><span class="art a5"><svg viewBox="0 0 60 60"><path d="M19 4h22l15 15v22L41 56H19L4 41V19z" fill="#ff4b3e" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><text x="30" y="37" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="16" fill="#fff">STOP</text></svg></span><span class="gt">Stop! (Adedonha)</span><span class="gd">Letra sorteada, todo mundo corre para preencher. Quem terminar grita STOP!</span><span class="gx"></span><span class="gs" id="s-stop"></span></button>
     <button class="game" data-g="ludo"><span class="art a6"><svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="7" fill="#fff8e4" stroke="#1c1917" stroke-width="3"/><rect x="7" y="7" width="20" height="20" rx="4" fill="#ff4b3e"/><rect x="33" y="7" width="20" height="20" rx="4" fill="#2f6bff"/><rect x="7" y="33" width="20" height="20" rx="4" fill="#1fa34a"/><rect x="33" y="33" width="20" height="20" rx="4" fill="#ffbf1f"/><rect x="21" y="21" width="18" height="18" rx="4" fill="#fffaf0" stroke="#1c1917" stroke-width="2.5"/><circle cx="25.5" cy="25.5" r="2.3" fill="#1c1917"/><circle cx="34.5" cy="34.5" r="2.3" fill="#1c1917"/><circle cx="30" cy="30" r="2.3" fill="#1c1917"/></svg></span><span class="gt">Ludo</span><span class="gd">Dado, corrida e captura: leve suas 4 peças até o centro antes dos outros.</span><span class="gx"></span><span class="gs" id="s-ludo"></span></button>
     <button class="game" data-g="detetive"><span class="art a7"><svg viewBox="0 0 48 48" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#fff8e4"/><path d="M29 29l12 12"/><path d="M15 18h10M15 23h7" stroke-width="3"/></svg></span><span class="gt">Detetive</span><span class="gd">Alguém é o assassino. À noite ele ataca, o anjo protege e o detetive investiga. De dia, todos votam.</span><span class="gx"></span><span class="gs" id="s-detetive"></span></button>
+    <button class="game" data-g="senha"><span class="art a8"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#1c1917" stroke-width="5"/><rect x="12" y="28" width="40" height="28" rx="7" fill="#ffd84d" stroke="#1c1917" stroke-width="4"/><text x="32" y="48" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="14" fill="#1c1917">123</text></svg></span><span class="gt">Senha</span><span class="gd">Cada um cria uma senha de 6 números. A mesa sorteia quem adivinha de quem. Acertou, continua; errou, passa a vez.</span><span class="gx"></span><span class="gs" id="s-senha"></span></button>
   </section>
   <footer class="foot"><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
@@ -460,8 +488,8 @@ const mk=st=>({get(k,d){try{const v=st.getItem(k);return v?JSON.parse(v):d}catch
 let LS,SS;try{LS=mk(localStorage);SS=mk(sessionStorage)}catch(e){LS=SS={get:(k,d)=>d,set(){}}}
 const ART_URL='https://claude.ai/artifact/Cg5UZfm4NpQTAFUabdRpNj';
 const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f','#ff8a1f','#e05bb0','#8b5cf6','#14b8a6','#a3622b','#64748b'];
-const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive'};
-const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive'];
+const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
+const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha'];
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
@@ -500,7 +528,7 @@ function face(col,mood,who){
 }
 
 /* ---------- estado compartilhado (sala de até 4) ---------- */
-const MAXP=10,MULTI=['stop','ludo','detetive'];
+const MAXP=10,MULTI=['stop','ludo','detetive','senha'];
 const isMulti=g=>MULTI.includes(g);
 const myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
@@ -519,6 +547,7 @@ function valid(st){
   if(st.game==='domino'&&!(st.domino&&Array.isArray(st.domino.hands)&&st.domino.hands.length===2&&st.domino.hands.every(Array.isArray)&&Array.isArray(st.domino.chain)&&Array.isArray(st.domino.pile)))return false;
   if(st.game==='damas'&&!(st.damas&&Array.isArray(st.damas.pc)&&st.damas.pc.length===24))return false;
   if(st.game==='stop'&&!(st.stop&&Array.isArray(st.stop.pl)&&Array.isArray(st.stop.cats)&&typeof st.stop.letter==='string'))return false;
+  if(st.game==='senha'&&!(st.senha&&Array.isArray(st.senha.pl)&&Array.isArray(st.senha.ord)&&Array.isArray(st.senha.tgt)&&Array.isArray(st.senha.prog)&&Array.isArray(st.senha.tried)))return false;
   if(st.game==='detetive'&&!(st.detetive&&Array.isArray(st.detetive.pl)&&Array.isArray(st.detetive.role)&&Array.isArray(st.detetive.alive)&&Array.isArray(st.detetive.log)&&Array.isArray(st.detetive.inv)))return false;
   if(st.game==='ludo'&&!(st.ludo&&Array.isArray(st.ludo.pl)&&Array.isArray(st.ludo.pc)&&st.ludo.pc.length===4&&Array.isArray(st.ludo.seat)))return false;
   return true;
@@ -687,7 +716,6 @@ function joinRoom(){if(!readName())return;sfx.a();const r=SS.get('duelo-room-'+c
 function localGame(){if(!readName())return;sfx.a();if(net)net.close();net=null;local=true;amHost=true;me=0;code='';S=blank();S.names=[myName,LS.get('duelo-p2',''),'',''];S.ids=['L0','L1','',''];refreshOn();show('lobby');render()}
 function leave(){try{camReset()}catch(e){}if(net)net.close();net=null;try{radioStop();V.queue=[];radioBubble(-1);document.body.classList.remove('hasmic');$('#mic').hidden=true}catch(e){}S=null;local=false;amHost=false;peerOn=false;onPids=[];code='';closeModal();try{location.hash=''}catch(e){}bootHome();show('home')}
 function bootHome(){
-  $('#hf0').innerHTML=face(COL[0],'ok',0);$('#hf1').innerHTML=face(COL[1],'ok',1);
   $('#myname').value=myName;
   const m=/^sala-([a-z0-9]{5})$/.exec(location.hash.slice(1));
   if(m){code=m[1];$('#invite').hidden=false;$('#invite').textContent=`Você foi chamado para um duelo! Sala ${code.toUpperCase()}`;$('#bJoin').hidden=false;$('#bHost').hidden=true}
@@ -699,7 +727,7 @@ function render(){
   if(!S)return;
   try{
     if(!S.game){if($('#modal').dataset.kind==='res')closeModal();show('lobby');renderLobby()}
-    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet})[S.game]()}
+    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen})[S.game]()}
     if(S.game!=='detetive')document.body.classList.remove('night');
     $('#restart').hidden=S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over';
     if(S.res&&S.res.id!==shownRes){const r=S.res;shownRes=r.id;setTimeout(()=>{if(S&&S.res&&S.res.id===r.id)showRes(r)},Number(r.d)||700)}
@@ -708,10 +736,10 @@ function render(){
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length===2&&P[0]===0&&P[1]===1&&peerOn)};
-const gameOk=g=>g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
+const gameOk=g=>g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
 function gameWhy(g){
-  if(gameOk(g))return g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
-  if((g==='stop'||g==='detetive')&&local)return 'Só online, cada um no seu celular';
+  if(gameOk(g))return g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
+  if((g==='stop'||g==='detetive'||g==='senha')&&local)return 'Só online, cada um no seu celular';
   const n=players().length;
   if(g==='detetive'&&n<4)return `Precisa de 4 jogadores (faltam ${4-n})`;
   if((g==='stop'||g==='ludo')&&n>4)return 'Só até 4 jogadores na sala';
@@ -751,8 +779,8 @@ function homeScores(){
 }
 function bar(){
   const g=S.game,multi=isMulti(g);
-  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive';
-  if(g==='detetive')return;
+  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha';
+  if(g==='detetive'||g==='senha')return;
   if(multi){
     const P=(S[g]&&Array.isArray(S[g].pl)?S[g].pl:players()).filter(i=>S.ids[i]||local);
     const mb=$('#mbar');
@@ -806,6 +834,7 @@ function newGame(g){
   if(g==='stop')S.stop=newStop(S.stop);
   if(g==='ludo')S.ludo=newLudo(S.ludo);
   if(g==='detetive'){S.detetive=newDetetive();DT.open=false}
+  if(g==='senha')S.senha=newSenha();
 }
 function again(){if(!S||!S.game)return;if(!gameOk(S.game)){toast('Tem jogador desconectado');return}S.res=null;newGame(S.game);commit()}
 function toLobby(){if(!S)return;S.game=null;S.res=null;commit()}
@@ -1856,6 +1885,83 @@ function rDet(){
   const sayTxt={roles:'Vejam seus papéis em segredo',night:'A cidade dorme…',dawn:'A cidade acorda',day:'Discussão: quem é o assassino?',vote:'Votação!',verdict:'Veredito',over:'Fim de jogo'};
   say(sayTxt[X.ph]||'');
 }
+
+/* ---------- SENHA (adivinhe a senha de 6 números) ---------- */
+const SEN_LEN=6;
+const SN={draft:'',show:false,hostDone:{},seen:-1,t0:{}};
+const senOk=()=>{const n=players().length;return !local&&n>=2&&n<=MAXP&&peerOn};
+function newSenha(){return{id:rid(),pl:players(),ph:'setup',ord:[],tgt:Array(MAXP).fill(-1),prog:Array(MAXP).fill(0),tried:Array.from({length:MAXP},()=>[]),t:-1,last:null,n:0}}
+const senD=i=>{const X=S.senha,p=S.pd[i]||{};return p.sen&&p.sen.g===X.id?p.sen:{}};
+const senCode=i=>{const c=String(senD(i).code||'');return /^\d{6}$/.test(c)?c:''};
+const senPl=()=>S.senha.pl.filter(i=>S.ids[i]);
+const ord1=n=>n+'º';
+function senHostTick(){
+  if(!amHost||!S||S.game!=='senha'||!S.senha||S.res)return;
+  const X=S.senha,k=X.id+X.ph;if(SN.hostDone[k])return;
+  if(X.ph==='setup'){const P=senPl();if(P.length>=2&&P.every(i=>senCode(i))){SN.hostDone[k]=1;
+    const o=P.slice();for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
+    X.ord=o;o.forEach((p,i)=>X.tgt[p]=o[(i+1)%o.length]);X.t=o[0];X.ph='draw';commit()}}
+  else if(X.ph==='draw'){if(!SN.t0[k])SN.t0[k]=Date.now();if(Date.now()-SN.t0[k]>5500){SN.hostDone[k]=1;X.ph='play';commit()}}
+}
+setInterval(senHostTick,800);
+function senNext(X,p){const o=X.ord.filter(i=>S.ids[i]);const k=o.indexOf(p);return o[(k+1)%o.length]}
+function senGuess(d){
+  const X=S.senha;if(X.ph!=='play'||S.res||X.t!==me||!can(me))return;
+  const tg=X.tgt[me],code=senCode(tg);if(!code){toast(`A senha de ${nm(tg)} ainda não chegou, tente de novo`);return}
+  const pos=X.prog[me];if(pos>=SEN_LEN)return;
+  if((X.tried[me]||[]).includes(d))return;
+  const ok=code[pos]===d;
+  if(ok){X.prog[me]=pos+1;X.tried[me]=[];if(X.prog[me]>=SEN_LEN)setRes(me,'senha',`Descobriu a senha de ${nm(tg)}: ${code}`,'',1200)}
+  else{X.tried[me]=(X.tried[me]||[]).concat(d);X.t=senNext(X,me)}
+  X.last={p:me,d,pos,ok,tg};X.n++;commit();
+}
+const senSlots=(code,k,cls)=>Array.from({length:SEN_LEN},(_,i)=>`<span class="sslot${i<k?' on':''}${i===k&&cls?' '+cls:''}">${i<k&&code?esc(code[i]):''}</span>`).join('');
+function rSen(){
+  const X=S.senha,P=senPl(),inG=X.pl.includes(me);
+  if(SN.gid!==X.id){SN.gid=X.id;SN.draft='';SN.show=false;SN.seen=X.n}
+  let h='';
+  if(X.ph==='setup'){
+    const mine=senCode(me),ready=P.filter(i=>senCode(i)).length;
+    if(!inG)h=`<div class="panel sbox"><h3 class="L">Criando as senhas…</h3><p>Você entrou no meio. Assiste esta partida e joga na próxima.</p></div>`;
+    else if(mine)h=`<div class="panel sbox c"><span class="slock">${SEN_LOCK}</span><h3 class="L">Senha guardada!</h3><p>Sua senha: <b class="L scode">${SN.show?esc(mine):'••••••'}</b> <button class="chip" id="senShow">${SN.show?'Ocultar':'Ver'}</button></p><p class="dsmall">${ready} de ${P.length} prontos · quando todos criarem, a mesa sorteia quem adivinha de quem</p></div>`;
+    else{
+      const dr=SN.draft;
+      h=`<div class="panel sbox c"><span class="slock">${SEN_LOCK}</span><h3 class="L">Crie sua senha secreta</h3><p>6 números. Não deixe ninguém ver!</p>
+      <div class="sslots big">${Array.from({length:SEN_LEN},(_,i)=>`<span class="sslot${i<dr.length?' on':''}">${i<dr.length?(SN.show?esc(dr[i]):'•'):''}</span>`).join('')}</div>
+      <div class="kp">${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="kk" data-n="${n}">${n}</button>`).join('')}<button class="kk kks" id="senEye">${SN.show?'Ocultar':'Ver'}</button><button class="kk" data-n="0">0</button><button class="kk kks" id="senDel" aria-label="Apagar">⌫</button></div>
+      <div class="row" style="margin-top:6px"><button class="btn ghost" id="senRnd">Sortear para mim</button><button class="btn" id="senOk" ${dr.length===SEN_LEN?'':'disabled'}>Guardar senha</button></div>
+      <p class="dsmall">${ready} de ${P.length} prontos</p></div>`;
+    }
+  }else if(X.ph==='draw'){
+    h=`<div class="panel sbox"><h3 class="L c">A mesa sorteou!</h3><p class="c">Cada um vai tentar descobrir a senha de outro jogador:</p><div class="smesa">${X.ord.filter(i=>S.ids[i]).map((p,k)=>`<div class="spair" style="animation-delay:${k*.35}s"><span class="av">${face(COL[p],'happy',p)}</span><b>${esc(nm(p))}</b><span class="sarrow">→</span><span class="av">${face(COL[X.tgt[p]],'ok',X.tgt[p])}</span><b>${esc(nm(X.tgt[p]))}</b></div>`).join('')}</div><p class="dsmall c">Quem começa: <b>${esc(nm(X.t))}</b></p></div>`;
+  }else{
+    const L=X.last,isNew=X.n!==SN.seen;
+    if(isNew&&L){if(L.ok){sfx.king();buzz(20)}else{sfx.bad();if(L.tg===me||X.t===me)buzz([40,40,40])}}
+    SN.seen=X.n;
+    const my=X.t===me&&can(me)&&!S.res,tg=inG?X.tgt[me]:-1,pos=inG?X.prog[me]:0,tried=inG?(X.tried[me]||[]):[];
+    const rows=X.ord.filter(i=>S.ids[i]).map(p=>{const t=X.tgt[p],k=X.prog[p],code=senCode(t),turnRow=X.t===p&&!S.res;
+      const anim=isNew&&L&&L.p===p?(L.ok?'pop':'bad'):'';
+      return `<div class="srow${turnRow?' turn':''}" style="--pc:${COL[p]}"><span class="av">${face(COL[p],turnRow?'happy':'ok',p)}</span><span class="sn">${esc(nm(p))}${p===me?' (você)':''}<small>→ senha de ${esc(nm(t))}${t===me?' (você)':''}</small></span><span class="sslots">${senSlots(code,k,anim)}</span></div>`}).join('');
+    let msg='';
+    if(L)msg=`<p class="slast ${L.ok?'ok':'no'}"><b>${esc(nm(L.p))}</b> chutou <b class="L">${esc(L.d)}</b> no ${ord1(L.pos+1)} número da senha de ${esc(nm(L.tg))}: ${L.ok?'acertou! Continua jogando.':'errou! Passou a vez.'}</p>`;
+    let pad='';
+    if(my)pad=`<div class="panel sbox c"><h3 class="L">Sua vez!</h3><p>Qual é o <b>${ord1(pos+1)}</b> número da senha de <b>${esc(nm(tg))}</b>?</p><div class="kp">${[1,2,3,4,5,6,7,8,9,0].map(n=>`<button class="kk${tried.includes(String(n))?' no':''}${n===0?' z':''}" data-g="${n}" ${tried.includes(String(n))?'disabled':''}>${n}</button>`).join('')}</div>${tried.length?`<p class="dsmall">Já errou nesta posição: ${tried.join(', ')}</p>`:''}</div>`;
+    else if(!S.res)pad=`<p class="c dsmall">${inG?`Vez de <b>${esc(nm(X.t))}</b>. Você é o próximo a tentar quando a vez chegar.`:`Vez de <b>${esc(nm(X.t))}</b>.`}</p>`;
+    const mine=inG?senCode(me):'',gOfMe=inG?X.ord.find(p=>X.tgt[p]===me):undefined,found=gOfMe!==undefined?X.prog[gOfMe]:0;
+    h=`<div class="sen">${msg}<div class="panel smesa2">${rows}</div>${pad}${inG?`<div class="panel smine"><span>Sua senha${gOfMe!==undefined?` (${esc(nm(gOfMe))} está tentando)`:''}:</span><span class="sslots">${Array.from({length:SEN_LEN},(_,i)=>`<span class="sslot mine${i<found?' found':''}">${SN.show?esc(mine[i]||''):i<found?esc(mine[i]||''):'•'}</span>`).join('')}</span><button class="chip" id="senShow">${SN.show?'Ocultar':'Ver'}</button></div>`:''}</div>`;
+  }
+  stage.innerHTML=h;stage.dataset.k='sen';
+  stage.querySelectorAll('.kk[data-n]').forEach(b=>b.onclick=()=>{if(SN.draft.length<SEN_LEN){SN.draft+=b.dataset.n;tone(500+SN.draft.length*40,.05,'square',.04);rSen()}});
+  const del=$('#senDel');if(del)del.onclick=()=>{SN.draft=SN.draft.slice(0,-1);rSen()};
+  const eye=$('#senEye');if(eye)eye.onclick=()=>{SN.show=!SN.show;rSen()};
+  const sh=$('#senShow');if(sh)sh.onclick=()=>{SN.show=!SN.show;rSen()};
+  const rnd=$('#senRnd');if(rnd)rnd.onclick=()=>{SN.draft=Array.from({length:SEN_LEN},()=>Math.floor(Math.random()*10)).join('');SN.show=true;sfx.a();rSen()};
+  const ok=$('#senOk');if(ok)ok.onclick=()=>{if(SN.draft.length!==SEN_LEN)return;S.pd[me]=Object.assign({},S.pd[me],{sen:{g:X.id,code:SN.draft}});SN.draft='';SN.show=false;sfx.join();commitPd()};
+  stage.querySelectorAll('.kk[data-g]').forEach(b=>b.onclick=()=>senGuess(b.dataset.g));
+  turn(null);
+  say(X.ph==='setup'?'Criem suas senhas secretas':X.ph==='draw'?'Sorteando a mesa…':S.res?'Fim de jogo':X.t===me&&!local?'Sua vez de chutar!':`Vez de ${nm(X.t)}`);
+}
+const SEN_LOCK='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#1c1917" stroke-width="5"/><rect x="12" y="28" width="40" height="28" rx="7" fill="#ffd84d" stroke="#1c1917" stroke-width="4"/><circle cx="32" cy="40" r="4" fill="#1c1917"/><path d="M32 42v7" stroke="#1c1917" stroke-width="4" stroke-linecap="round"/></svg>';
 
 /* ---------- RÁDIO: aperte e fale ---------- */
 const VMAX=10000,VSILENT='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
