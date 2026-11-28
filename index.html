@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Duelo! Jogos para dois</title>
-<meta name="description" content="Jogo da Velha, Forca, Damas, Dominó, Xadrez com professor, Stop e Ludo para até 4 jogadores, cada um no seu celular. Crie a sala e mande o link.">
+<meta name="description" content="Jogo da Velha, Forca, Damas, Dominó, Xadrez com professor, Stop, Ludo e Detetive para até 10 jogadores, cada um no seu celular. Crie a sala e mande o link.">
 <meta property="og:title" content="Duelo! Bora jogar?">
 <meta property="og:description" content="Te chamaram para jogar: Velha, Forca, Damas, Dominó, Xadrez, Stop ou Ludo. Toque no link, coloque seu nome e jogue.">
 <meta name="theme-color" content="#ffd84d">
@@ -322,6 +322,38 @@ body.typing .cams{opacity:.12;pointer-events:none}body.typing .cams .camt{pointe
 .camt video,.camt img{width:100%;height:100%;object-fit:cover;display:block}.camt.self video{transform:scaleX(-1)}
 .camn{position:absolute;left:4px;bottom:4px;right:4px;background:var(--pc);color:#fff;font-size:11px;font-weight:900;border-radius:8px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:2px solid #1c1917}
 .camq{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;font-weight:800;border-radius:6px;padding:1px 5px}
+.a7{background:#16142b}
+body.night{background:radial-gradient(#25224a 1.5px,transparent 2px) 0 0/22px 22px,#16142b;color:#fff3d1}
+body.night .top h2,body.night .status{color:#fff3d1}body.night .cams{display:none}
+body.night .ico{background:#2a2752;color:#fff3d1}
+body.night #camBtn,body.night #micTip{display:none!important}
+.dbox{display:grid;gap:12px;border:4px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 8px 0 var(--line)}
+.dbox.night{background:#211e44;color:#fff3d1}.dbox.day{background:var(--card)}
+.dbox p{margin:0}.c{text-align:center}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.dsub{font-size:13px;opacity:.75}.dtit{margin:2px 0 0;font-size:28px;line-height:1.05}
+.dtimer{font-size:26px;min-width:64px;text-align:right}
+.dcard{min-height:380px;border:4px solid #1c1917;border-radius:26px;background:#2a2752;color:#fff3d1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;box-shadow:0 8px 0 #0b0a18}
+.dcard.open{background:var(--rc);color:var(--ri)}
+.dq{width:120px;height:120px;border-radius:50%;border:5px dashed #fff3d1;display:grid;place-items:center;font-size:72px}
+.dic{width:120px;height:120px;border-radius:50%;background:#fff8e4;border:4px solid #1c1917;display:grid;place-items:center;box-shadow:0 5px 0 #1c1917;margin:0 auto}.dic svg{width:72%}.dic.sm{width:48px;height:48px;flex:none;box-shadow:none;border-width:3px;margin:0}
+.dyou{font-weight:900;opacity:.85}.dname{font-size:44px;line-height:1}.dhow{font-size:15px;line-height:1.45}.dgoal{font-size:14px;font-weight:900;background:rgba(0,0,0,.18);border-radius:14px;padding:8px 12px}
+.dsmall{font-size:13px;opacity:.8}
+.dmoon{width:110px;height:110px;border-radius:50%;margin:10px auto;background:#fff3d1;box-shadow:inset -22px 8px 0 0 #211e44;animation:bob 3s ease-in-out infinite}
+.dask{font-size:26px;margin:0}
+.dlist{display:grid;gap:8px}
+.dpick{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 12px 6px 6px;border:3px solid #1c1917;border-radius:18px;background:#fff8e4;color:#1c1917;text-align:left;box-shadow:0 4px 0 #1c1917;transition:transform .12s}
+.dpick .av{width:44px;height:44px;flex:none}.dpick .dn{flex:1;font-weight:900}.dpick .dnote{font-size:12px;font-weight:900;opacity:.75}
+.dpick.on{background:var(--pc);color:#fff;transform:translateY(-2px);outline:4px solid #ffd84d;outline-offset:1px}
+.dpick.none{justify-content:center}.dpick.none.on{background:#1c1917;color:#fff}
+.dpick.dis{opacity:.45}
+.dinv{display:grid;gap:4px;background:rgba(47,107,255,.18);border:2px dashed #2f6bff;border-radius:14px;padding:10px;font-size:14px}.red{color:#ff4b3e}
+.dbig{text-align:center;display:grid;gap:8px;justify-items:center;padding:8px 0}.dbig .av{width:120px}.dbig p.L{font-size:28px;line-height:1.1}
+.dres{display:flex;align-items:center;gap:10px;border:3px solid #1c1917;border-radius:16px;padding:10px;font-size:15px}.dres.no{background:#d7f5df}.dres.yes{background:#ffd6d2}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.dp{display:grid;justify-items:center;gap:2px;border:3px solid #1c1917;border-radius:16px;padding:8px 4px;background:#fff8e4;text-align:center}.dp .av{width:52px}.dp .dn{font-weight:900;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dp .dnote{font-size:11px;opacity:.7}.dp.dead{opacity:.55}
+.drole{font-size:11px;font-weight:900;border:2px solid #1c1917;border-radius:99px;padding:1px 8px}
+.dwin{display:grid;justify-items:center;gap:8px;background:var(--rc);color:#fff;border:3px solid #1c1917;border-radius:20px;padding:16px}.dwin p{font-size:32px}
+.dlog{display:grid;gap:6px;font-size:14px;line-height:1.4}.dlog b.L{font-size:20px}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -344,7 +376,7 @@ body.typing .cams{opacity:.12;pointer-events:none}body.typing .cams .camt{pointe
 <main id="home" class="view on">
   <header class="hero">
     <h1 class="logo">Duelo<span>!</span></h1>
-    <p class="sub">Sete jogos, até 4 jogadores, cada um no seu celular.</p>
+    <p class="sub">Oito jogos, até 10 jogadores, cada um no seu celular.</p>
   </header>
   <div class="faces" aria-hidden="true"><span class="av" id="hf0"></span><span class="vs">VS</span><span class="av" id="hf1"></span></div>
   <section class="panel">
@@ -358,7 +390,7 @@ body.typing .cams{opacity:.12;pointer-events:none}body.typing .cams .camt{pointe
     </div>
   </section>
   <footer class="foot"><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 11 · aperte e fale + câmera</p>
+  <p class="note" style="text-align:center">versão 12 · Detetive e salas para até 10</p>
 </main>
 
 <!-- SALA -->
@@ -387,6 +419,7 @@ body.typing .cams{opacity:.12;pointer-events:none}body.typing .cams .camt{pointe
     <button class="game" data-g="xadrez"><span class="art a4"><svg viewBox="0 0 45 45"><g fill="#ff4b3e" stroke="#1c1917" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M14 33Q13 24 19.5 19L15 17.5Q14 11 20.5 8L23.5 4.5 26 8.5Q35 12 33.5 22Q33 28 31 33Z"/><rect x="10.5" y="33" width="24" height="6.5" rx="3.2"/><circle cx="23" cy="13" r="1.9" fill="#1c1917" stroke="none"/></g></svg></span><span class="gt">Xadrez com Professor</span><span class="gd">Para iniciantes: o Professor mostra os lances, avisa do perigo e dá dicas.</span><span class="gx"></span><span class="gs" id="s-xadrez"></span></button>
     <button class="game" data-g="stop"><span class="art a5"><svg viewBox="0 0 60 60"><path d="M19 4h22l15 15v22L41 56H19L4 41V19z" fill="#ff4b3e" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><text x="30" y="37" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="16" fill="#fff">STOP</text></svg></span><span class="gt">Stop! (Adedonha)</span><span class="gd">Letra sorteada, todo mundo corre para preencher. Quem terminar grita STOP!</span><span class="gx"></span><span class="gs" id="s-stop"></span></button>
     <button class="game" data-g="ludo"><span class="art a6"><svg viewBox="0 0 60 60"><rect x="4" y="4" width="52" height="52" rx="7" fill="#fff8e4" stroke="#1c1917" stroke-width="3"/><rect x="7" y="7" width="20" height="20" rx="4" fill="#ff4b3e"/><rect x="33" y="7" width="20" height="20" rx="4" fill="#2f6bff"/><rect x="7" y="33" width="20" height="20" rx="4" fill="#1fa34a"/><rect x="33" y="33" width="20" height="20" rx="4" fill="#ffbf1f"/><rect x="21" y="21" width="18" height="18" rx="4" fill="#fffaf0" stroke="#1c1917" stroke-width="2.5"/><circle cx="25.5" cy="25.5" r="2.3" fill="#1c1917"/><circle cx="34.5" cy="34.5" r="2.3" fill="#1c1917"/><circle cx="30" cy="30" r="2.3" fill="#1c1917"/></svg></span><span class="gt">Ludo</span><span class="gd">Dado, corrida e captura: leve suas 4 peças até o centro antes dos outros.</span><span class="gx"></span><span class="gs" id="s-ludo"></span></button>
+    <button class="game" data-g="detetive"><span class="art a7"><svg viewBox="0 0 48 48" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#fff8e4"/><path d="M29 29l12 12"/><path d="M15 18h10M15 23h7" stroke-width="3"/></svg></span><span class="gt">Detetive</span><span class="gd">Alguém é o assassino. À noite ele ataca, o anjo protege e o detetive investiga. De dia, todos votam.</span><span class="gx"></span><span class="gs" id="s-detetive"></span></button>
   </section>
   <footer class="foot"><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
@@ -426,9 +459,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const mk=st=>({get(k,d){try{const v=st.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{st.setItem(k,JSON.stringify(v))}catch(e){}}});
 let LS,SS;try{LS=mk(localStorage);SS=mk(sessionStorage)}catch(e){LS=SS={get:(k,d)=>d,set(){}}}
 const ART_URL='https://claude.ai/artifact/Cg5UZfm4NpQTAFUabdRpNj';
-const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f'];
-const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo'};
-const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo'];
+const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f','#ff8a1f','#e05bb0','#8b5cf6','#14b8a6','#a3622b','#64748b'];
+const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive'};
+const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive'];
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
@@ -455,42 +488,44 @@ let tt=0;function toast(t){const el=$('#toast');el.textContent=t;el.classList.ad
 
 /* ---------- bonequinhos ---------- */
 function face(col,mood,who){
-  const px=who===0?1.6:who===1?-1.6:who===2?1.2:who===3?-1.2:0;
+  const h=Number.isInteger(who)&&who>=0?who%4:-1;
+  const px=h===0?1.6:h===1?-1.6:h===2?1.2:h===3?-1.2:0;
   const mouth=mood==='happy'?'<path d="M20 41 Q32 58 44 41 Z" fill="#1c1917"/><path d="M26 49 Q32 54 38 49" fill="#ff8f8f"/>'
     :'<path d="M23 43 Q32 50 41 43" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round"/>';
-  const top=who===0?'<path d="M24 12 Q27 1 32 10 Q36 0 40 12" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-    :who===1?'<path d="M32 10V2" stroke="#1c1917" stroke-width="4"/><circle cx="32" cy="0" r="4.5" fill="#ffd84d" stroke="#1c1917" stroke-width="3"/>'
-    :who===2?'<path d="M38 9l9-6v12zM38 9l-9-6v12z" fill="#ff8fc8" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="9" r="3" fill="#1c1917"/>'
-    :who===3?'<path d="M18 16L20 4L27 12L32 1L37 12L44 4L46 16" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':'';
+  const top=h===0?'<path d="M24 12 Q27 1 32 10 Q36 0 40 12" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+    :h===1?'<path d="M32 10V2" stroke="#1c1917" stroke-width="4"/><circle cx="32" cy="0" r="4.5" fill="#ffd84d" stroke="#1c1917" stroke-width="3"/>'
+    :h===2?'<path d="M38 9l9-6v12zM38 9l-9-6v12z" fill="#ff8fc8" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="9" r="3" fill="#1c1917"/>'
+    :h===3?'<path d="M18 16L20 4L27 12L32 1L37 12L44 4L46 16" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':'';
   return `<svg viewBox="0 -6 64 70" aria-hidden="true">${top}<circle cx="32" cy="36" r="25" fill="${col}" stroke="#1c1917" stroke-width="4"/><ellipse cx="22" cy="24" rx="7" ry="4" fill="#fff" opacity=".3" transform="rotate(-25 22 24)"/><ellipse cx="23" cy="32" rx="5" ry="6.5" fill="#fff"/><ellipse cx="41" cy="32" rx="5" ry="6.5" fill="#fff"/><circle cx="${23+px}" cy="33" r="3" fill="#1c1917"/><circle cx="${41+px}" cy="33" r="3" fill="#1c1917"/><circle cx="15" cy="42" r="3.5" fill="#fff" opacity=".35"/><circle cx="49" cy="42" r="3.5" fill="#fff" opacity=".35"/>${mouth}</svg>`;
 }
 
 /* ---------- estado compartilhado (sala de até 4) ---------- */
-const MAXP=4,MULTI=['stop','ludo'];
+const MAXP=10,MULTI=['stop','ludo','detetive'];
 const isMulti=g=>MULTI.includes(g);
 const myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
 const pad=(a,n,f)=>{a=Array.isArray(a)?a.slice(0,n):[];while(a.length<n)a.push(f());return a};
-const blank=()=>({v:0,names:['','','',''],ids:['','','',''],game:null,score:Object.fromEntries(GAMES.map(g=>[g,isMulti(g)?[0,0,0,0]:[0,0]])),res:null,pd:[0,1,2,3].map(()=>({v:0}))});
+const blank=()=>({v:0,names:Array(MAXP).fill(''),ids:Array(MAXP).fill(''),game:null,score:Object.fromEntries(GAMES.map(g=>[g,isMulti(g)?Array(MAXP).fill(0):[0,0]])),res:null,pd:Array.from({length:MAXP},()=>({v:0}))});
 function valid(st){
   if(!st||typeof st!=='object'||typeof st.v!=='number'||!Array.isArray(st.names)||!st.score||typeof st.score!=='object')return false;
   if(st.game!==null&&!GAMES.includes(st.game))return false;
   st.names=pad(st.names,MAXP,()=>'').map(n=>String(n||'').slice(0,12));
   st.ids=pad(st.ids,MAXP,()=>'').map(n=>String(n||'').slice(0,16));
   st.pd=pad(st.pd,MAXP,()=>({v:0})).map(p=>p&&typeof p==='object'&&!Array.isArray(p)?p:{v:0});
-  for(const g of GAMES){if(!Array.isArray(st.score[g]))st.score[g]=[];st.score[g]=pad(st.score[g].map(x=>Number(x)||0),isMulti(g)?4:2,()=>0)}
+  for(const g of GAMES){if(!Array.isArray(st.score[g]))st.score[g]=[];st.score[g]=pad(st.score[g].map(x=>Number(x)||0),isMulti(g)?MAXP:2,()=>0)}
   if(st.game==='velha'&&!(st.velha&&Array.isArray(st.velha.b)&&st.velha.b.length===9))return false;
   if(st.game==='forca'&&!(st.forca&&Array.isArray(st.forca.ch)&&st.forca.ch.length&&Array.isArray(st.forca.used)))return false;
   if(st.game==='xadrez'&&!(st.xadrez&&typeof st.xadrez.b==='string'&&st.xadrez.b.length===64&&/^[.pnbrqkPNBRQK]+$/.test(st.xadrez.b)))return false;
   if(st.game==='domino'&&!(st.domino&&Array.isArray(st.domino.hands)&&st.domino.hands.length===2&&st.domino.hands.every(Array.isArray)&&Array.isArray(st.domino.chain)&&Array.isArray(st.domino.pile)))return false;
   if(st.game==='damas'&&!(st.damas&&Array.isArray(st.damas.pc)&&st.damas.pc.length===24))return false;
   if(st.game==='stop'&&!(st.stop&&Array.isArray(st.stop.pl)&&Array.isArray(st.stop.cats)&&typeof st.stop.letter==='string'))return false;
+  if(st.game==='detetive'&&!(st.detetive&&Array.isArray(st.detetive.pl)&&Array.isArray(st.detetive.role)&&Array.isArray(st.detetive.alive)&&Array.isArray(st.detetive.log)&&Array.isArray(st.detetive.inv)))return false;
   if(st.game==='ludo'&&!(st.ludo&&Array.isArray(st.ludo.pl)&&Array.isArray(st.ludo.pc)&&st.ludo.pc.length===4&&Array.isArray(st.ludo.seat)))return false;
   return true;
 }
-const players=()=>S?[0,1,2,3].filter(i=>local?i<2:!!S.ids[i]):[];
+const players=()=>S?Array.from({length:MAXP},(_,i)=>i).filter(i=>local?i<2:!!S.ids[i]):[];
 function refreshOn(){
-  online=[0,1,2,3].map(i=>local||i===me||(!!S&&!!S.ids[i]&&onPids.includes(S.ids[i])));
+  online=Array.from({length:MAXP},(_,i)=>i).map(i=>local||i===me||(!!S&&!!S.ids[i]&&onPids.includes(S.ids[i])));
   const P=players();peerOn=local||(P.length>=2&&P.every(i=>online[i]));
 }
 function saveS(){if(code)SS.set('duelo-S-'+code,S)}
@@ -664,18 +699,22 @@ function render(){
   if(!S)return;
   try{
     if(!S.game){if($('#modal').dataset.kind==='res')closeModal();show('lobby');renderLobby()}
-    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL})[S.game]()}
+    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet})[S.game]()}
+    if(S.game!=='detetive')document.body.classList.remove('night');
+    $('#restart').hidden=S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over';
     if(S.res&&S.res.id!==shownRes){const r=S.res;shownRes=r.id;setTimeout(()=>{if(S&&S.res&&S.res.id===r.id)showRes(r)},Number(r.d)||700)}
     if(!S.res&&!$('#modal').hidden&&$('#modal').dataset.kind==='res')closeModal();
     radioUI();camUI();
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length===2&&P[0]===0&&P[1]===1&&peerOn)};
-const gameOk=g=>g==='stop'?(!local&&players().length>=2&&peerOn):g==='ludo'?(local||(players().length>=2&&peerOn)):twoOk();
+const gameOk=g=>g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
 function gameWhy(g){
-  if(gameOk(g))return isMulti(g)?'2 a 4 jogadores':'2 jogadores';
-  if(g==='stop'&&local)return 'Só online, cada um no seu celular';
+  if(gameOk(g))return g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
+  if((g==='stop'||g==='detetive')&&local)return 'Só online, cada um no seu celular';
   const n=players().length;
+  if(g==='detetive'&&n<4)return `Precisa de 4 jogadores (faltam ${4-n})`;
+  if((g==='stop'||g==='ludo')&&n>4)return 'Só até 4 jogadores na sala';
   if(!isMulti(g)&&n>2)return 'Só para 2 jogadores na sala';
   if(!isMulti(g)&&n===2&&!twoOk()&&peerOn)return 'Precisa ter os jogadores 1 e 2';
   return n<2?'Esperando mais jogadores':'Esperando todos ficarem online';
@@ -687,7 +726,7 @@ function renderLobby(){
   if(box.dataset.k!==key){
     box.dataset.k=key;
     box.innerHTML=P.map(i=>`<div class="who" id="who${i}"><span class="av"></span><span class="wn"></span>${local&&i===1?'<input class="inp" id="n2" maxlength="12" placeholder="Nome do jogador 2" autocomplete="off">':''}<span class="tag"></span>${!local&&amHost&&i!==0?`<button class="kick" data-k="${i}" aria-label="Remover jogador" hidden>×</button>`:''}</div>`).join('')
-      +(!local&&P.length<MAXP?'<div class="who vaga"><span class="av q">?</span><span class="wn">Vaga</span><span class="tag">até 4 jogadores</span></div>':'');
+      +(!local&&P.length<MAXP?'<div class="who vaga"><span class="av q">?</span><span class="wn">Vaga</span><span class="tag">até 10 jogadores</span></div>':'');
     const n2=$('#n2');if(n2){n2.value=S.names[1]||'';n2.oninput=()=>{S.names[1]=n2.value.slice(0,12);LS.set('duelo-p2',S.names[1]);S.v++;homeScores()}}
     box.querySelectorAll('.kick').forEach(b=>b.onclick=()=>{const i=+b.dataset.k;if(online[i])return;S.ids[i]='';S.names[i]='';S.pd[i]={v:(S.pd[i].v|0)+1};refreshOn();commit()});
   }
@@ -702,7 +741,7 @@ function renderLobby(){
   $('#share').hidden=local;
   const others=P.filter(i=>i!==me&&online[i]).length;
   $('#shareH').textContent=me<0?'Entrando na sala':others?`${others+1} na sala!`:'Chame a galera';
-  $('#shareP').textContent=me<0?'Assim que quem criou a sala estiver com a página aberta, você entra.':others?'Escolham um jogo aí embaixo. Dá para chamar mais gente: a sala aceita até 4 jogadores.':'Mande este link. Cada um abre no seu celular e coloca o nome. Cabem até 4 jogadores.';
+  $('#shareP').textContent=me<0?'Assim que quem criou a sala estiver com a página aberta, você entra.':others?'Escolham um jogo aí embaixo. Dá para chamar mais gente: a sala aceita até 10 jogadores.':'Mande este link. Cada um abre no seu celular e coloca o nome. Cabem até 10 jogadores.';
   $('#shareRow').hidden=!(navigator.share&&!inClaude());
   homeScores();
 }
@@ -712,7 +751,8 @@ function homeScores(){
 }
 function bar(){
   const g=S.game,multi=isMulti(g);
-  $('#bar2').hidden=multi;$('#mbar').hidden=!multi;
+  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive';
+  if(g==='detetive')return;
   if(multi){
     const P=(S[g]&&Array.isArray(S[g].pl)?S[g].pl:players()).filter(i=>S.ids[i]||local);
     const mb=$('#mbar');
@@ -765,6 +805,7 @@ function newGame(g){
   if(g==='xadrez')S.xadrez=newXadrez(S.xadrez);
   if(g==='stop')S.stop=newStop(S.stop);
   if(g==='ludo')S.ludo=newLudo(S.ludo);
+  if(g==='detetive'){S.detetive=newDetetive();DT.open=false}
 }
 function again(){if(!S||!S.game)return;if(!gameOk(S.game)){toast('Tem jogador desconectado');return}S.res=null;newGame(S.game);commit()}
 function toLobby(){if(!S)return;S.game=null;S.res=null;commit()}
@@ -1647,11 +1688,181 @@ function lMove(pl,k){
   commit();
 }
 
+/* ---------- DETETIVE (4 a 10 jogadores) ---------- */
+const DET_R={
+  A:{n:'Assassino',c:'#ff4b3e',ink:'#fff',how:'Toda noite você escolhe alguém para eliminar. De dia, disfarce e jogue a suspeita em outra pessoa.',goal:'ficar vivo até os assassinos serem tantos quanto o resto da cidade.',ask:'Escolha sua vítima'},
+  D:{n:'Detetive',c:'#2f6bff',ink:'#fff',how:'Toda noite você investiga uma pessoa e descobre, só você, se ela é assassina.',goal:'convencer a cidade a expulsar o assassino.',ask:'Quem você vai investigar?'},
+  N:{n:'Anjo',c:'#ffbf1f',ink:'#1c1917',how:'Toda noite você protege alguém: se o assassino atacar essa pessoa, ela sobrevive. Você pode se proteger uma única vez e não pode proteger a mesma pessoa duas noites seguidas.',goal:'salvar a cidade até o assassino ser expulso.',ask:'Quem você vai proteger?'},
+  C:{n:'Cidadão',c:'#1fa34a',ink:'#fff',how:'Você não tem poder à noite, mas seu voto vale tanto quanto o de qualquer um. Preste atenção em quem mente!',goal:'descobrir e expulsar o assassino.',ask:'Seu palpite: quem é o assassino?'}};
+const DET_ICON={
+  A:'<svg viewBox="0 0 64 64" fill="none" stroke="#1c1917" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M6 26c8-6 18-6 26 0 8-6 18-6 26 0-1 12-9 18-17 15-4-1-6-4-9-4s-5 3-9 4C15 44 7 38 6 26z" fill="#ff4b3e"/><ellipse cx="20" cy="29" rx="5" ry="3.5" fill="#1c1917"/><ellipse cx="44" cy="29" rx="5" ry="3.5" fill="#1c1917"/></svg>',
+  D:'<svg viewBox="0 0 64 64" fill="none" stroke="#1c1917" stroke-width="5" stroke-linecap="round" aria-hidden="true"><circle cx="27" cy="27" r="16" fill="#cfe0ff"/><path d="M39 39l15 15"/></svg>',
+  N:'<svg viewBox="0 0 64 64" fill="none" stroke="#1c1917" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><ellipse cx="32" cy="12" rx="14" ry="5" stroke="#d99a00"/><path d="M30 30C20 20 6 22 6 34c8 0 14 4 18 10zM34 30c10-10 24-8 24 4-8 0-14 4-18 10z" fill="#fff8e4"/><circle cx="32" cy="34" r="9" fill="#ffbf1f"/></svg>',
+  C:'<svg viewBox="0 0 64 64" fill="none" stroke="#1c1917" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M10 30L32 12l22 18v24H10z" fill="#1fa34a"/><rect x="26" y="38" width="12" height="16" fill="#fff8e4"/></svg>'};
+const DET_T={night:60,dawn:7,day:120,vote:60,verdict:7};
+const DT={t0:{},open:false,sel:{},hostDone:{},seenPh:'',bigShow:''};
+const detOk=()=>{const n=players().length;return !local&&n>=4&&n<=MAXP&&peerOn};
+function newDetetive(){
+  const P=players(),n=P.length,nA=n>=8?2:1,roles=['D','N'];
+  for(let i=0;i<nA;i++)roles.push('A');while(roles.length<n)roles.push('C');
+  for(let i=roles.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[roles[i],roles[j]]=[roles[j],roles[i]]}
+  const role=Array(MAXP).fill(null),alive=Array(MAXP).fill(false);
+  P.forEach((p,k)=>{role[p]=roles[k];alive[p]=true});
+  return{id:rid(),pl:P,role,alive,ph:'roles',n:1,log:[],lastProt:-1,selfUsed:false,dawn:null,inv:[],verdict:null,win:null};
+}
+const detD=i=>{const X=S.detetive,p=S.pd[i]||{};return p.det&&p.det.g===X.id?p.det:{}};
+function detSet(patch){if(me<0)return;const X=S.detetive;S.pd[me]=Object.assign({},S.pd[me],{det:Object.assign({},detD(me),patch,{g:X.id})});commitPd()}
+const detPick=i=>{const X=S.detetive,d=detD(i);return d.n===X.n&&Number.isInteger(d.pick)?d.pick:-1};
+const detVoteOf=i=>{const X=S.detetive,d=detD(i);return d.dv===X.n&&Number.isInteger(d.vote)?d.vote:null};
+const detAlive=()=>S.detetive.pl.filter(i=>S.detetive.alive[i]&&S.ids[i]);
+const detKey=()=>{const X=S.detetive;return X.id+'-'+X.ph+'-'+X.n};
+function detElapsed(){const k=detKey();if(!DT.t0[k])DT.t0[k]=Date.now();return (Date.now()-DT.t0[k])/1000}
+function detLeft(){const X=S.detetive,max=DET_T[X.ph];return max?Math.max(0,Math.ceil(max-detElapsed())):0}
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function detWinCheck(){
+  const X=S.detetive,al=detAlive(),a=al.filter(i=>X.role[i]==='A').length,o=al.length-a;
+  X.win=a===0?'C':a>=o?'A':null;
+}
+function detResolveNight(){
+  const X=S.detetive,al=i=>X.alive[i];
+  let atk=-1;
+  for(const a of X.pl.filter(i=>al(i)&&X.role[i]==='A')){const t=detPick(a);if(t>=0&&al(t)&&X.role[t]!=='A'){atk=t;break}}
+  const ang=X.pl.find(i=>al(i)&&X.role[i]==='N');
+  let prot=ang!==undefined?detPick(ang):-1;
+  if(prot>=0&&(!al(prot)||prot===X.lastProt||(prot===ang&&X.selfUsed)))prot=-1;
+  if(prot>=0&&prot===ang)X.selfUsed=true;
+  const inv=[];
+  X.pl.filter(i=>al(i)&&X.role[i]==='D').forEach(d=>{const t=detPick(d);if(t>=0&&t!==d&&al(t)){const r={n:X.n,by:d,t,res:X.role[t]==='A'};X.inv.push(r);inv.push([d,t])}});
+  const guess={};X.pl.filter(i=>al(i)&&X.role[i]==='C').forEach(c=>{const t=detPick(c);if(t>=0)guess[c]=t});
+  const killed=atk>=0&&atk!==prot?atk:-1,saved=atk>=0&&atk===prot;
+  if(killed>=0)X.alive[killed]=false;
+  X.lastProt=prot;
+  X.log.push({n:X.n,atk,prot,inv,killed,saved,guess,out:-2});
+  X.dawn={killed,saved,atk:atk>=0};X.ph='dawn';detWinCheck();commit();
+}
+function detResolveVote(){
+  const X=S.detetive,t={};
+  detAlive().forEach(i=>{let v=detVoteOf(i);if(v===null)v=-1;if(v>=0&&!X.alive[v])v=-1;t[v]=(t[v]||0)+1});
+  let best=-1,max=0,tie=false;
+  Object.keys(t).forEach(k=>{const c=t[k];if(c>max){max=c;best=+k;tie=false}else if(c===max)tie=true});
+  const out=!tie&&best>=0?best:-1;
+  if(out>=0)X.alive[out]=false;
+  const last=X.log[X.log.length-1];if(last&&last.n===X.n)last.out=out;
+  X.verdict={out,tie,tally:t};X.ph='verdict';detWinCheck();commit();
+}
+function detFinish(){
+  const X=S.detetive,team=X.pl.filter(i=>X.win==='A'?X.role[i]==='A':X.role[i]!=='A'),ass=X.pl.filter(i=>X.role[i]==='A').map(nm).join(' e ');
+  X.ph='over';team.forEach(i=>{S.score.detetive[i]=(S.score.detetive[i]||0)+1});
+  S.res={id:rid(),w:null,g:'detetive',t:X.win==='A'?'O assassino venceu!':'A cidade venceu!',m:X.win==='A'?`${ass} enganou todo mundo.`:`O assassino era ${ass}.`,d:1600};
+  commit();
+}
+function detHostTick(){
+  if(!amHost||!S||S.game!=='detetive'||!S.detetive||S.res)return;
+  const X=S.detetive,k=detKey();if(DT.hostDone[k])return;
+  const al=detAlive().filter(i=>online[i]),el=detElapsed();
+  const go=f=>{DT.hostDone[k]=1;f()};
+  if(X.ph==='roles'){if(X.pl.filter(i=>S.ids[i]&&online[i]).every(i=>detD(i).rd))go(()=>{X.ph='night';commit()})}
+  else if(X.ph==='night'){if(al.every(i=>detPick(i)>=0)||el>DET_T.night)go(detResolveNight)}
+  else if(X.ph==='dawn'){if(el>DET_T.dawn)go(()=>{if(X.win)detFinish();else{X.ph='day';commit()}})}
+  else if(X.ph==='day'){const want=al.filter(i=>detD(i).vn===X.n).length;if(want*2>al.length||el>DET_T.day)go(()=>{X.ph='vote';commit()})}
+  else if(X.ph==='vote'){if(al.every(i=>detVoteOf(i)!==null)||el>DET_T.vote)go(detResolveVote)}
+  else if(X.ph==='verdict'){if(el>DET_T.verdict)go(()=>{if(X.win)detFinish();else{X.ph='night';X.n++;X.verdict=null;commit()}})}
+}
+setInterval(()=>{if(S&&S.game==='detetive'&&S.detetive){detHostTick();const t=$('#detT');if(t){const l=detLeft();t.textContent=l?mmss(l):''}}},1000);
+const detFace=(i,dead)=>dead?face('#9b97b8','ok',i).replace(/<ellipse cx="23" cy="32"[^>]*\/><ellipse cx="41" cy="32"[^>]*\/><circle[^>]*\/><circle[^>]*\/>/,'<path d="M18 28l9 9M27 28l-9 9M37 28l9 9M46 28l-9 9" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>'):face(COL[i],'ok',i);
+function detPeople(list,opts){
+  return list.map(i=>{const dis=opts.disabled?opts.disabled(i):'',sel=opts.sel===i,note=opts.note?opts.note(i):'';
+    return `<button class="dpick${sel?' on':''}${dis?' dis':''}" data-k="${i}" ${dis?'disabled':''} style="--pc:${COL[i]}"><span class="av">${detFace(i,!S.detetive.alive[i])}</span><span class="dn">${esc(nm(i))}${i===me?' (você)':''}</span><span class="dnote">${esc(dis||note)}</span></button>`}).join('');
+}
+function rDet(){
+  const X=S.detetive,P=X.pl.filter(i=>S.ids[i]),inG=X.pl.includes(me),meAlive=inG&&X.alive[me],r=inG?X.role[me]:null,R=r?DET_R[r]:null;
+  const key=detKey()+(inG?'p':'v');
+  document.body.classList.toggle('night',X.ph==='roles'||X.ph==='night');
+  if(DT.seenPh!==key){
+    const prev=DT.seenPh;DT.seenPh=key;DT.sel={};
+    if(X.ph==='night'){tone(220,.5,'sine',.05);tone(165,.7,'sine',.05,.4)}
+    if(X.ph==='dawn'){[523,659,784].forEach((f,i)=>tone(f,.18,'triangle',.07,i*.12));if(X.dawn&&X.dawn.killed===me)buzz([200,100,200])}
+    if(X.ph==='verdict'&&X.verdict&&X.verdict.out===me)buzz([200,100,200]);
+    if(X.ph==='vote')sfx.join();
+    void prev;
+  }
+  const head=(t,s)=>`<div class="dhead"><div><p class="dsub">${s}</p><h3 class="L dtit">${t}</h3></div><b class="L dtimer" id="detT">${DET_T[X.ph]?mmss(detLeft()):''}</b></div>`;
+  let h='';
+  if(X.ph==='roles'){
+    const ready=P.filter(i=>detD(i).rd||!online[i]).length;
+    if(!inG)h=`<div class="dbox night">${head('Papéis sorteados','Detetive · '+P.length+' jogadores')}<p>Você entrou no meio. Assiste esta partida e joga na próxima.</p></div>`;
+    else h=`<div class="dbox night">${head('Seu papel secreto','Detetive · '+P.length+' jogadores'+(P.length>=8?' · 2 assassinos':''))}
+      <button class="dcard${DT.open?' open':''}" id="detCard" style="--rc:${R.c};--ri:${R.ink}">${DT.open?`<span class="dic">${DET_ICON[r]}</span><span class="dyou">Você é</span><span class="L dname">${R.n}</span><span class="dhow">${R.how}</span><span class="dgoal">Objetivo: ${R.goal}</span>${r==='A'&&X.pl.filter(i=>X.role[i]==='A'&&i!==me).length?`<span class="dgoal">Seu parceiro: ${X.pl.filter(i=>X.role[i]==='A'&&i!==me).map(i=>esc(nm(i))).join(', ')}</span>`:''}<span class="dsmall">Toque de novo para esconder</span>`:`<span class="dq L">?</span><span class="L dname">Toque para ver</span><span class="dhow">Esconda a tela dos outros antes de tocar. Ninguém pode saber o seu papel!</span>`}</button>
+      <button class="btn gold" id="detReady" ${detD(me).rd?'disabled':''}>${detD(me).rd?'Pronto! Esperando os outros…':'Entendi, estou pronto'}</button><p class="dsmall c">${ready} de ${P.length} prontos · quando todos tocarem, a noite começa</p></div>`;
+  }else if(X.ph==='night'){
+    const done=detAlive().filter(i=>detPick(i)>=0).length,tot=detAlive().length;
+    if(!meAlive)h=`<div class="dbox night">${head('A cidade dorme…','Noite '+X.n)}<div class="dmoon"></div><p class="c">${inG?'Você é um fantasma: assiste a noite em silêncio.':'Os jogadores estão agindo.'}</p><p class="dsmall c">${done} de ${tot} terminaram</p></div>`;
+    else{
+      const mine=detPick(me),sel=DT.sel.n===X.n?DT.sel.k:mine;
+      const partners=X.pl.filter(i=>X.role[i]==='A'&&i!==me&&X.alive[i]);
+      const list=detAlive().filter(i=>r==='N'?true:i!==me&&!(r==='A'&&partners.includes(i)));
+      const dis=i=>r==='N'?(i===X.lastProt?'protegido ontem':(i===me&&X.selfUsed?'já se protegeu':'')):'';
+      const note=i=>r==='A'&&partners.some(p=>detPick(p)===i)?'escolha do parceiro':'';
+      const invs=r==='D'?X.inv.filter(v=>v.by===me):[];
+      h=`<div class="dbox night">${head('A cidade dorme…','Noite '+X.n+' · você é '+R.n)}
+        <p class="dask L" style="color:${R.c}">${R.ask}</p>
+        <div class="dlist">${detPeople(list,{sel,disabled:dis,note})}</div>
+        <button class="btn" id="detGo" ${sel===undefined||sel<0?'disabled':''}>${mine>=0&&mine===sel?'Escolha enviada ✓':'Confirmar'}</button>
+        <p class="dsmall c">${done} de ${tot} terminaram · dá para trocar até a noite acabar</p>
+        ${invs.length?`<div class="dinv"><b>Suas investigações</b>${invs.map(v=>`<span>Noite ${v.n}: ${esc(nm(v.t))} ${v.res?'<b class="red">É ASSASSINO</b>':'não é o assassino'}</span>`).join('')}</div>`:''}</div>`;
+    }
+  }else if(X.ph==='dawn'){
+    const D=X.dawn||{},k=D.killed,lastInv=r==='D'?X.inv.filter(v=>v.by===me&&v.n===X.n):[];
+    h=`<div class="dbox day">${head('Amanhecer','Noite '+X.n+' acabou')}
+      ${k>=0?`<div class="dbig"><span class="av">${detFace(k,true)}</span><p class="L">${k===me?'Você foi eliminado!':esc(nm(k))+' foi encontrado eliminado'}</p><p class="dsmall">${k===me?'Agora você é um fantasma: assiste, mas não vota nem fala.':'O papel só será revelado no fim do jogo.'}</p></div>`
+        :D.saved?`<div class="dbig"><span class="dic">${DET_ICON.N}</span><p class="L">Houve um ataque, mas o anjo salvou alguém!</p><p class="dsmall">Ninguém morreu esta noite.</p></div>`
+        :`<div class="dbig"><span class="dic">${DET_ICON.C}</span><p class="L">Noite tranquila</p><p class="dsmall">Ninguém foi atacado.</p></div>`}
+      ${lastInv.map(v=>`<div class="dres ${v.res?'yes':'no'}"><span class="dic sm">${DET_ICON.D}</span><span>Só você vê: <b>${esc(nm(v.t))}</b> ${v.res?'<b>É O ASSASSINO!</b>':'não é o assassino.'}</span></div>`).join('')}
+      <p class="dsmall c">A discussão começa em instantes…</p></div>`;
+  }else if(X.ph==='day'){
+    const al=detAlive(),want=al.filter(i=>detD(i).vn===X.n).length,need=Math.floor(al.length/2)+1,iw=detD(me).vn===X.n;
+    h=`<div class="dbox day">${head('Quem é o assassino?','Dia '+X.n+' · discussão')}
+      <p class="c">Conversem pelo rádio e pela câmera. Quem está estranho?</p>
+      <div class="dgrid">${P.map(i=>`<div class="dp${X.alive[i]?'':' dead'}" style="--pc:${COL[i]}"><span class="av">${detFace(i,!X.alive[i])}</span><span class="dn">${esc(nm(i))}</span><span class="dnote">${X.alive[i]?(i===me?'você':'vivo'):'fantasma'}</span></div>`).join('')}</div>
+      ${meAlive?`<button class="btn${iw?' ghost':''}" id="detVn">${iw?'Você pediu para votar ✓':'Já sabemos! Votar agora'} (${want}/${need})</button>`:'<p class="dsmall c">Fantasmas não votam nem falam.</p>'}
+      ${r==='D'&&X.inv.some(v=>v.by===me)?`<div class="dinv"><b>Suas investigações</b>${X.inv.filter(v=>v.by===me).map(v=>`<span>Noite ${v.n}: ${esc(nm(v.t))} ${v.res?'<b class="red">É ASSASSINO</b>':'não é o assassino'}</span>`).join('')}</div>`:''}</div>`;
+  }else if(X.ph==='vote'){
+    const al=detAlive(),mv=detVoteOf(me),sel=DT.sel.v===X.n?DT.sel.k:mv,cnt={};al.forEach(i=>{const v=detVoteOf(i);if(v!==null)cnt[v]=(cnt[v]||0)+1});
+    const voted=al.filter(i=>detVoteOf(i)!==null).length;
+    h=`<div class="dbox day">${head('Votação','Dia '+X.n+' · quem sai da cidade?')}
+      ${meAlive?`<div class="dlist">${detPeople(al.filter(i=>i!==me),{sel,note:i=>cnt[i]?cnt[i]+' voto'+(cnt[i]>1?'s':''):''})}<button class="dpick none${sel===-1?' on':''}" data-k="-1"><span class="dn">Ninguém (pular)</span><span class="dnote">${cnt[-1]?cnt[-1]+' voto'+(cnt[-1]>1?'s':''):''}</span></button></div>
+      <button class="btn" id="detVote" ${sel===undefined||sel===null?'disabled':''}>${mv!==null&&mv===sel?'Voto enviado ✓':'Confirmar voto'}</button>`:'<p class="c">Os vivos estão votando…</p>'}
+      <p class="dsmall c">${voted} de ${al.length} votaram · empate: ninguém sai</p></div>`;
+  }else if(X.ph==='verdict'){
+    const V=X.verdict||{},o=V.out;
+    h=`<div class="dbox day">${head('Veredito','Dia '+X.n)}
+      ${o>=0?`<div class="dbig"><span class="av">${detFace(o,true)}</span><p class="L">${o===me?'Você foi expulso da cidade!':esc(nm(o))+' foi expulso da cidade!'}</p><p class="dsmall">Era o assassino? Só no fim vocês vão saber…</p></div>`
+        :`<div class="dbig"><span class="dic">${DET_ICON.C}</span><p class="L">${V.tie?'Empate! Ninguém sai.':'A cidade decidiu não expulsar ninguém.'}</p></div>`}
+      <p class="dsmall c">${X.win?'Fim de jogo…':'A noite está chegando…'}</p></div>`;
+  }else{
+    const who=X.win==='A';
+    h=`<div class="dbox day"><div class="dwin" style="--rc:${who?'#ff4b3e':'#1fa34a'}"><span class="dic">${DET_ICON[who?'A':'C']}</span><p class="L">${who?'O assassino venceu!':'A cidade venceu!'}</p></div>
+      <div class="dgrid">${P.map(i=>`<div class="dp${X.alive[i]?'':' dead'}" style="--pc:${COL[i]}"><span class="av">${detFace(i,!X.alive[i])}</span><span class="dn">${esc(nm(i))}</span><span class="drole" style="background:${DET_R[X.role[i]].c};color:${DET_R[X.role[i]].ink}">${DET_R[X.role[i]].n}</span></div>`).join('')}</div>
+      <div class="dlog"><b class="L">O que aconteceu</b>${X.log.map(L=>`<p><b>Noite ${L.n}:</b> ${L.atk>=0?`o assassino atacou ${esc(nm(L.atk))}`:'o assassino não atacou'}${L.prot>=0?` · o anjo protegeu ${esc(nm(L.prot))}${L.saved?' (salvou!)':''}`:''}${L.inv.map(([d,t])=>` · o detetive investigou ${esc(nm(t))}`).join('')}.${L.out>=0?` <b>Votação:</b> ${esc(nm(L.out))} foi expulso.`:L.out===-1?' <b>Votação:</b> ninguém saiu.':''}</p>`).join('')}</div></div>`;
+  }
+  stage.innerHTML=h;stage.dataset.k='det';
+  const c=$('#detCard');if(c)c.onclick=()=>{DT.open=!DT.open;sfx.a();rDet()};
+  const rd=$('#detReady');if(rd)rd.onclick=()=>{DT.open=false;detSet({rd:true});sfx.join()};
+  stage.querySelectorAll('.dpick').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(X.ph==='night')DT.sel={n:X.n,k};else DT.sel={v:X.n,k};sfx.a();if(X.ph==='night'&&r==='A')tone(90,.12,'sine',.08);rDet()});
+  const go=$('#detGo');if(go)go.onclick=()=>{const k=DT.sel.n===X.n?DT.sel.k:detPick(me);if(k===undefined||k<0)return;detSet({n:X.n,pick:k});toast('Escolha enviada')};
+  const vn=$('#detVn');if(vn)vn.onclick=()=>{detSet({vn:detD(me).vn===X.n?0:X.n})};
+  const vt=$('#detVote');if(vt)vt.onclick=()=>{const k=DT.sel.v===X.n?DT.sel.k:detVoteOf(me);if(k===undefined||k===null)return;detSet({dv:X.n,vote:k});toast('Voto enviado')};
+  turn(null);
+  const sayTxt={roles:'Vejam seus papéis em segredo',night:'A cidade dorme…',dawn:'A cidade acorda',day:'Discussão: quem é o assassino?',vote:'Votação!',verdict:'Veredito',over:'Fim de jogo'};
+  say(sayTxt[X.ph]||'');
+}
+
 /* ---------- RÁDIO: aperte e fale ---------- */
 const VMAX=10000,VSILENT='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 const V={stream:null,rec:null,chunks:[],t0:0,dur:0,timer:0,rel:0,queue:[],playing:false,seen:new Set(),el:null,unlocked:false,holding:false,pending:null,listen:LS.get('duelo-voz',true),mime:''};
 function radioMime(){const c=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];try{return c.find(m=>MediaRecorder.isTypeSupported(m))||''}catch(e){return''}}
-const radioCan=()=>!!(S&&!local&&net&&net.sendVoice&&me>=0&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const detSilent=i=>!!(S&&S.game==='detetive'&&S.detetive&&S.detetive.ph!=='over'&&(S.detetive.ph==='night'||S.detetive.ph==='roles'||(S.detetive.pl.includes(i)&&!S.detetive.alive[i])));
+const radioCan=()=>!!(S&&!local&&net&&net.sendVoice&&me>=0&&!detSilent(me)&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 function radioUI(){
   const ok=radioCan(),b=$('#mic');b.hidden=!ok;document.body.classList.toggle('hasmic',ok);
   $('#micTip').hidden=!ok||LS.get('duelo-voz-usou',false)||!$('#cams').hidden;
@@ -1703,7 +1914,7 @@ async function radioSend(){
 function voiceIn(d){
   if(!V.listen||!d||typeof d.data!=='string'||d.data.length>160000||!S)return;
   const id=String(d.id||'');if(!id||V.seen.has(id))return;V.seen.add(id);
-  const who=S.ids.indexOf(String(d.pid||''));if(who<0)return;
+  const who=S.ids.indexOf(String(d.pid||''));if(who<0||detSilent(who))return;
   const mime=/^audio\/[a-z0-9.+-]+$/i.test(String(d.mime||''))?d.mime:'audio/webm';
   let url;try{const bin=atob(d.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);url=URL.createObjectURL(new Blob([u8],{type:mime}))}catch(e){return}
   V.queue.push({who,url,dur:Math.min(Number(d.dur)||5000,VMAX+1000)});radioPlay();
@@ -1857,8 +2068,10 @@ function camLayout(n){
   const box=$('#cams');if(!box)return;
   if(!n){document.body.style.setProperty('--camh','0px');return}
   const avail=Math.max(160,innerWidth-130),gap=8;
-  const per=n;let w=Math.floor((avail-(n-1)*gap)/n);
+  let per=n,w=Math.floor((avail-(n-1)*gap)/n);
+  if(w<46){per=Math.max(1,Math.floor((avail+gap)/(46+gap)));w=46}
   w=Math.max(46,Math.min(92,w));
+  box.style.flexWrap=per<n?'wrap-reverse':'nowrap';
   const rows=Math.ceil(n/per);
   box.style.setProperty('--cw',w+'px');box.style.maxWidth=(per*w+(per-1)*gap+2)+'px';box.classList.toggle('two',rows>1);
   document.body.style.setProperty('--camh',Math.round(rows*w*4/3+(rows-1)*gap)+'px');
