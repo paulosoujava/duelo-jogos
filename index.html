@@ -311,6 +311,16 @@ body.hasmic .view{padding-bottom:120px}
 @keyframes bar{50%{height:100%}}
 .talk .av{animation:hop .35s ease-in-out infinite!important}
 @keyframes hop{50%{transform:translateY(-6px) scale(1.06)}}
+.cambtn{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 88px);z-index:18;width:56px;height:56px;border-radius:50%;border:4px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 5px 0 var(--line);display:grid;place-items:center;padding:0;transition:transform .15s,background .2s}
+.cambtn svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.cambtn.on{background:var(--p1);color:#fff}.cambtn.on .slash{display:none}.cambtn:active{transform:scale(.92)}
+body.hasmic .view{padding-bottom:190px}
+.cams{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:17;display:flex;flex-direction:row;gap:8px;align-items:flex-end;max-width:calc(100vw - 120px);overflow-x:auto;pointer-events:none;padding-top:6px}
+.camt{position:relative;flex:none;width:92px;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:3px solid var(--line);box-shadow:0 4px 0 var(--line),inset 0 0 0 3px var(--pc);background:#1c1917;pointer-events:auto;cursor:pointer;transition:width .25s}
+.camt.big{width:min(56vw,240px)}.camt.self{width:70px}.camt.self.big{width:min(46vw,200px)}
+.camt video,.camt img{width:100%;height:100%;object-fit:cover;display:block}.camt.self video{transform:scaleX(-1)}
+.camn{position:absolute;left:4px;bottom:4px;right:4px;background:var(--pc);color:#fff;font-size:11px;font-weight:900;border-radius:8px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:2px solid #1c1917}
+.camq{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;font-weight:800;border-radius:6px;padding:1px 5px}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -347,7 +357,7 @@ body.hasmic .view{padding-bottom:120px}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 9 · aperte e fale</p>
+  <p class="note" style="text-align:center">versão 10 · aperte e fale + câmera</p>
 </main>
 
 <!-- SALA -->
@@ -398,6 +408,8 @@ body.hasmic .view{padding-bottom:120px}
   <div class="tools"><button class="btn ghost" id="restart">Nova partida</button><button class="btn ghost" id="toLobby">Trocar jogo</button></div>
 </main>
 
+<div class="cams" id="cams" hidden></div>
+<button class="cambtn" id="camBtn" hidden aria-label="Ligar câmera"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <button class="mic" id="mic" hidden aria-label="Segure para falar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="mict" id="mict"></span></button>
 <span class="mictip" id="micTip" hidden>Segure para falar</span>
 <div class="vbub" id="vbub" hidden aria-live="polite"><span class="av"></span><span class="vtx"></span><i class="bars"><b></b><b></b><b></b><b></b></i></div>
@@ -551,7 +563,7 @@ const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mq
 function loadMqtt(){return new Promise((ok,no)=>{if(window.mqtt)return ok();const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
 async function netRelay(){
   await loadMqtt();
-  const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v';
+  const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v',tR=base+'/r/'+myPid,tF=base+'/f';
   let closed=false,timer=0;const seen={};
   const up=()=>clients.some(c=>c.connected);
   const status=()=>{
@@ -563,25 +575,27 @@ async function netRelay(){
     else setNet('ok','Procurando quem criou a sala…','Quem criou a sala precisa estar com o site aberto.');
   };
   const pub=(t,obj,retain,qos)=>{const m=JSON.stringify(obj);clients.forEach(c=>{if(c.connected)c.publish(t,m,{qos:qos===undefined?1:qos,retain})})};
-  const hb=()=>pub(tP,{on:1,cid,pid:myPid,name:myName,t:Date.now()},true);
+  const hb=()=>pub(tP,{on:1,cid,pid:myPid,name:myName,t:Date.now(),cam:CAM.on?1:0},true);
   const sendSt=()=>{if(S)pub(tSt,{st:S,pid:myPid,cid},true)};
   const pidsOn=()=>Object.keys(seen).filter(p=>Date.now()-seen[p]<16000);
   const onMsg=(topic,buf,packet)=>{
     let d;try{d=JSON.parse(buf.toString())}catch(e){return}
     if(!d||d.cid===cid)return;
     if(topic===tV){voiceIn(d);return}
+    if(topic===tF){camFrameIn(d);return}
+    if(topic===tR){if(d.from&&d.from!==myPid)camSignal(String(d.from),d.m);return}
     if(topic.startsWith(base+'/p/')){
       const pid=String(d.pid||topic.slice((base+'/p/').length)).slice(0,16);if(pid===myPid)return;
       const stale=packet&&packet.retain&&Math.abs(Date.now()-(Number(d.t)||0))>60000;
-      if(d.on&&!stale){const was=!!seen[pid]&&Date.now()-seen[pid]<16000;seen[pid]=Date.now();if(amHost&&d.name)hostHello(pid,d.name);if(!was){setOnline(pidsOn());sendSt();hb()}}
-      else if(!d.on&&seen[pid]){delete seen[pid];setOnline(pidsOn())}
+      if(d.on&&!stale){const was=!!seen[pid]&&Date.now()-seen[pid]<16000;seen[pid]=Date.now();camRemote(pid,!!d.cam);if(amHost&&d.name)hostHello(pid,d.name);if(!was){setOnline(pidsOn());sendSt();hb()}}
+      else if(!d.on&&seen[pid]){delete seen[pid];camRemote(pid,false);setOnline(pidsOn())}
       status();
     }else if(topic===tSt&&d.st)incoming(d.st,!!S&&d.pid===S.ids[0]);
   };
   const clients=BROKERS.map(u=>{
     const c=mqtt.connect(u,{clientId:'duelo_'+cid+'_'+Math.random().toString(36).slice(2,6),clean:true,keepalive:20,connectTimeout:10000,reconnectPeriod:2000,
       will:{topic:tP,payload:JSON.stringify({on:0,cid,pid:myPid,t:0}),qos:1,retain:true}});
-    c.on('connect',()=>{c.subscribe([tSt,base+'/p/+',tV],{qos:1});hb();sendSt();status()});
+    c.on('connect',()=>{c.subscribe([tSt,base+'/p/+',tV,tR,tF],{qos:1});hb();sendSt();status()});
     c.on('message',onMsg);
     c.on('close',status);c.on('offline',status);c.on('error',()=>{});
     return c;
@@ -599,6 +613,9 @@ async function netRelay(){
   return{
     send:()=>sendSt(),
     sendVoice:v=>pub(tV,Object.assign({},v,{cid}),false,0),
+    rtc:(to,m)=>pub(base+'/r/'+to,{cid,from:myPid,m},false,1),
+    camFrame:f=>pub(tF,Object.assign({},f,{cid}),false,0),
+    hb:()=>hb(),
     close:()=>{closed=true;clearInterval(timer);document.removeEventListener('visibilitychange',onVis);removeEventListener('online',onVis);removeEventListener('pageshow',onVis);
       try{pub(tP,{on:0,cid,pid:myPid,t:0},true)}catch(e){}
       clients.forEach(c=>{try{c.end(false)}catch(e){}})}
@@ -610,7 +627,7 @@ async function connect(){
   try{
     net=inClaude()?await netRoom():await netRelay();
     if(inClaude())setNet('ok','Conectado à sala');
-    net.send(S);radioUI();
+    net.send(S);radioUI();camUI();
   }catch(e){net=null;setNet('fail','Não deu para conectar',msgFail())}
 }
 
@@ -632,7 +649,7 @@ function enterRoom(host){
 function hostRoom(){if(!readName())return;sfx.a();code=Math.random().toString(36).slice(2,7).padEnd(5,'x');enterRoom(true)}
 function joinRoom(){if(!readName())return;sfx.a();const r=SS.get('duelo-room-'+code,null);enterRoom(!!(r&&(r.host||r.me===0)))}
 function localGame(){if(!readName())return;sfx.a();if(net)net.close();net=null;local=true;amHost=true;me=0;code='';S=blank();S.names=[myName,LS.get('duelo-p2',''),'',''];S.ids=['L0','L1','',''];refreshOn();show('lobby');render()}
-function leave(){if(net)net.close();net=null;try{radioStop();V.queue=[];radioBubble(-1);document.body.classList.remove('hasmic');$('#mic').hidden=true}catch(e){}S=null;local=false;amHost=false;peerOn=false;onPids=[];code='';closeModal();try{location.hash=''}catch(e){}bootHome();show('home')}
+function leave(){try{camReset()}catch(e){}if(net)net.close();net=null;try{radioStop();V.queue=[];radioBubble(-1);document.body.classList.remove('hasmic');$('#mic').hidden=true}catch(e){}S=null;local=false;amHost=false;peerOn=false;onPids=[];code='';closeModal();try{location.hash=''}catch(e){}bootHome();show('home')}
 function bootHome(){
   $('#hf0').innerHTML=face(COL[0],'ok',0);$('#hf1').innerHTML=face(COL[1],'ok',1);
   $('#myname').value=myName;
@@ -649,7 +666,7 @@ function render(){
     else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL})[S.game]()}
     if(S.res&&S.res.id!==shownRes){const r=S.res;shownRes=r.id;setTimeout(()=>{if(S&&S.res&&S.res.id===r.id)showRes(r)},Number(r.d)||700)}
     if(!S.res&&!$('#modal').hidden&&$('#modal').dataset.kind==='res')closeModal();
-    radioUI();
+    radioUI();camUI();
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length===2&&P[0]===0&&P[1]===1&&peerOn)};
@@ -1635,7 +1652,7 @@ function radioMime(){const c=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/we
 const radioCan=()=>!!(S&&!local&&net&&net.sendVoice&&me>=0&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 function radioUI(){
   const ok=radioCan(),b=$('#mic');b.hidden=!ok;document.body.classList.toggle('hasmic',ok);
-  $('#micTip').hidden=!ok||LS.get('duelo-voz-usou',false);
+  $('#micTip').hidden=!ok||LS.get('duelo-voz-usou',false)||!$('#cams').hidden;
   const vb=$('#vozBtn');if(vb){vb.hidden=local||!net||!net.sendVoice;vb.textContent=V.listen?'Vozes ligadas':'Vozes desligadas'}
 }
 function radioUnlock(){
@@ -1716,6 +1733,125 @@ function radioPlay(){
   document.addEventListener('pointerdown',radioUnlock,{capture:true});
   $('#vozBtn').onclick=()=>{V.listen=!V.listen;LS.set('duelo-voz',V.listen);if(!V.listen){V.queue=[];try{V.el&&V.el.pause()}catch(e){}radioBubble(-1);V.playing=false}radioUI();sfx.a()};
 }
+
+/* ---------- CÂMERA: ver quem está jogando ---------- */
+const CAM={on:false,stream:null,pcs:{},pend:{},remote:{},frames:{},timer:0,canvas:null,lastSend:0,big:''};
+const CAM_ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:global.stun.twilio.com:3478']}];
+const camCan=()=>!!(S&&!local&&net&&net.rtc&&me>=0&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
+const camTrack=()=>CAM.stream?CAM.stream.getVideoTracks()[0]||null:null;
+const camOthers=()=>S?S.ids.filter((p,i)=>p&&i!==me&&online[i]):[];
+function camUI(){
+  const ok=camCan(),b=$('#camBtn');b.hidden=!ok;b.classList.toggle('on',CAM.on);b.setAttribute('aria-label',CAM.on?'Desligar câmera':'Ligar câmera');
+  camTiles();
+}
+async function camToggle(){
+  if(!camCan())return;
+  if(CAM.on){camOff();return}
+  try{CAM.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:320},height:{ideal:240},frameRate:{ideal:15,max:20}},audio:false})}
+  catch(e){toast('Câmera bloqueada. Libere a câmera nas permissões do navegador.');return}
+  CAM.on=true;sfx.join();
+  Object.values(CAM.pcs).forEach(x=>{if(x.tr)x.tr.sender.replaceTrack(camTrack()).catch(()=>{})});
+  if(net&&net.hb)net.hb();
+  camSync();camUI();
+  clearInterval(CAM.timer);CAM.timer=setInterval(camFrameTick,300);
+}
+function camOff(){
+  CAM.on=false;clearInterval(CAM.timer);
+  Object.values(CAM.pcs).forEach(x=>{if(x.tr)x.tr.sender.replaceTrack(null).catch(()=>{})});
+  if(CAM.stream){CAM.stream.getTracks().forEach(t=>t.stop());CAM.stream=null}
+  if(net&&net.hb)net.hb();
+  camSync();camUI();
+}
+function camClose(pid){const x=CAM.pcs[pid];if(!x)return;delete CAM.pcs[pid];try{x.pc.close()}catch(e){}camTiles()}
+function camReset(){camOff();Object.keys(CAM.pcs).forEach(camClose);CAM.remote={};CAM.frames={};CAM.pend={};camTiles()}
+function camNewPc(pid,init){
+  const pc=new RTCPeerConnection({iceServers:CAM_ICE}),x={pc,init,tr:null,t0:Date.now(),stream:null};
+  CAM.pcs[pid]=x;
+  pc.onicecandidate=e=>{if(e.candidate&&net&&net.rtc)net.rtc(pid,{c:e.candidate.toJSON?e.candidate.toJSON():e.candidate})};
+  pc.ontrack=e=>{x.stream=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);camTiles()};
+  pc.onconnectionstatechange=()=>{const st=pc.connectionState;if(st==='failed'||st==='closed'){camClose(pid);setTimeout(camSync,3000)}camTiles()};
+  if(init){
+    x.tr=pc.addTransceiver('video',{direction:'sendrecv'});
+    if(camTrack())x.tr.sender.replaceTrack(camTrack()).catch(()=>{});
+    pc.onnegotiationneeded=async()=>{try{const o=await pc.createOffer();await pc.setLocalDescription(o);net.rtc(pid,{d:{type:pc.localDescription.type,sdp:pc.localDescription.sdp}})}catch(e){}};
+  }
+  return x;
+}
+function camSync(){
+  if(!S||local||!net||!net.rtc)return;
+  const others=camOthers();
+  Object.keys(CAM.pcs).forEach(p=>{if(!others.includes(p))camClose(p)});
+  if(!window.RTCPeerConnection){camTiles();return}
+  others.forEach(p=>{const want=CAM.on||CAM.remote[p];if(want&&!CAM.pcs[p]&&myPid<p)camNewPc(p,true);
+    const x=CAM.pcs[p];if(x&&x.init&&x.pc.connectionState!=='connected'&&Date.now()-x.t0>25000){camClose(p);if(want)camNewPc(p,true)}});
+  camTiles();
+}
+async function camSignal(from,m){
+  if(!m||!S||local||!window.RTCPeerConnection)return;
+  try{
+    let x=CAM.pcs[from];
+    if(m.d&&m.d.type==='offer'){
+      if(x)camClose(from);
+      x=camNewPc(from,false);
+      await x.pc.setRemoteDescription(m.d);
+      const tr=x.pc.getTransceivers()[0];if(tr){tr.direction='sendrecv';x.tr=tr;await tr.sender.replaceTrack(camTrack())}
+      const a=await x.pc.createAnswer();await x.pc.setLocalDescription(a);
+      net.rtc(from,{d:{type:x.pc.localDescription.type,sdp:x.pc.localDescription.sdp}});
+      (CAM.pend[from]||[]).forEach(c=>x.pc.addIceCandidate(c).catch(()=>{}));CAM.pend[from]=[];
+    }else if(m.d&&m.d.type==='answer'&&x&&x.init){
+      await x.pc.setRemoteDescription(m.d);
+      (CAM.pend[from]||[]).forEach(c=>x.pc.addIceCandidate(c).catch(()=>{}));CAM.pend[from]=[];
+    }else if(m.c){
+      if(x&&x.pc.remoteDescription)await x.pc.addIceCandidate(m.c).catch(()=>{});
+      else (CAM.pend[from]=CAM.pend[from]||[]).push(m.c);
+    }
+  }catch(e){}
+}
+const camDirect=pid=>{const x=CAM.pcs[pid];return !!(x&&x.pc.connectionState==='connected')};
+function camFrameTick(){
+  if(!CAM.on||!net||!net.camFrame)return;
+  const need=camOthers().some(p=>!camDirect(p));
+  if(!need)return;
+  const v=$('#camT-self video');if(!v||v.readyState<2)return;
+  const c=CAM.canvas||(CAM.canvas=document.createElement('canvas'));c.width=176;c.height=132;
+  const g=c.getContext('2d'),vw=v.videoWidth||4,vh=v.videoHeight||3,sc=Math.max(176/vw,132/vh);
+  g.drawImage(v,(176-vw*sc)/2,(132-vh*sc)/2,vw*sc,vh*sc);
+  let img='';try{img=c.toDataURL('image/jpeg',.5)}catch(e){return}
+  if(img.length<60000)net.camFrame({pid:myPid,img,t:Date.now()});
+}
+function camFrameIn(d){
+  if(!d||typeof d.img!=='string'||!d.img.startsWith('data:image/jpeg;base64,')||d.img.length>70000)return;
+  const pid=String(d.pid||'');if(!S||S.ids.indexOf(pid)<0)return;
+  CAM.frames[pid]={img:d.img,at:Date.now()};
+  const im=$(`#camT-${pid} img`);if(im&&!camDirect(pid)){im.src=d.img;return}
+  camTiles();
+}
+function camRemote(pid,on){if(!!CAM.remote[pid]===!!on)return;CAM.remote[pid]=!!on;if(!on)delete CAM.frames[pid];camSync()}
+function camTiles(){
+  const box=$('#cams');if(!box)return;
+  if(!S||local){box.innerHTML='';box.hidden=true;return}
+  const tiles=[];
+  if(CAM.on)tiles.push({pid:'self',i:me,self:true});
+  S.ids.forEach((p,i)=>{if(!p||i===me||!online[i])return;const x=CAM.pcs[p],fr=CAM.frames[p];
+    const live=x&&x.stream&&x.pc.connectionState==='connected'&&CAM.remote[p],pic=fr&&Date.now()-fr.at<5000&&CAM.remote[p];
+    if(live||pic)tiles.push({pid:p,i,live,pic})});
+  box.hidden=!tiles.length;
+  const key=tiles.map(t=>t.pid+(t.live?'v':t.pic?'p':'s')).join('|');
+  if(box.dataset.k!==key){
+    box.dataset.k=key;
+    box.innerHTML=tiles.map(t=>`<div class="camt${CAM.big===t.pid?' big':''}${t.self?' self':''}" id="camT-${t.self?'self':t.pid}" data-p="${t.pid}" style="--pc:${COL[t.i]||'#1c1917'}">${t.self||t.live?'<video autoplay playsinline muted></video>':'<img alt="">'}<span class="camn"></span>${t.pic?'<span class="camq">foto a foto</span>':''}</div>`).join('');
+    box.querySelectorAll('.camt').forEach(el=>el.onclick=()=>{const p=el.dataset.p;CAM.big=CAM.big===p?'':p;box.querySelectorAll('.camt').forEach(e=>e.classList.toggle('big',e.dataset.p===CAM.big))});
+  }
+  tiles.forEach(t=>{
+    const el=$(`#camT-${t.self?'self':t.pid}`);if(!el)return;
+    el.querySelector('.camn').textContent=t.self?'Você':nm(t.i);
+    const v=el.querySelector('video'),im=el.querySelector('img');
+    if(v){const src=t.self?CAM.stream:CAM.pcs[t.pid].stream;if(src&&v.srcObject!==src){v.srcObject=src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}}
+    if(im&&CAM.frames[t.pid]&&im.src!==CAM.frames[t.pid].img)im.src=CAM.frames[t.pid].img;
+  });
+}
+setInterval(()=>{if(S&&!local&&net&&net.rtc){camSync()}},4000);
+$('#camBtn').onclick=camToggle;
 
 /* ---------- ligações ---------- */
 $('#bHost').onclick=hostRoom;$('#bJoin').onclick=joinRoom;$('#bLocal').onclick=localGame;
