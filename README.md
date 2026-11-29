@@ -15,3 +15,6 @@ Site estático: basta publicar o `index.html` (Vercel, Netlify, GitHub Pages).
 
 ## Modo TV
 Na tela inicial da TV ou do computador, toque em "Abrir na TV (tela grande)". A TV mostra o nome da sala; cada um entra pelo celular escrevendo esse nome em "Nome da sala". A TV só assiste: mostra o tabuleiro grande, o placar e quem está na sala, sem revelar cartas nem segredos.
+
+## Contra a máquina
+Na tela inicial, "Jogar contra a máquina" abre os jogos de um celular com a Máquina como adversária (Velha, Forca, Damas, Dominó, Xadrez, Ludo, Batalha Naval, Memória, Truco e Grita Galinha). O modo de duas pessoas no mesmo celular continua no link logo abaixo.
