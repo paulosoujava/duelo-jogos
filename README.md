@@ -10,3 +10,4 @@ Site estático: basta publicar o `index.html` (Vercel, Netlify, GitHub Pages).
 - Jogo da Memória (com fotos da família)
 - Quiz (Brasil, ciências, bichos, mundo)
 - Desenha e Adivinha
+- Truco Paulista (1x1 ou duplas)
