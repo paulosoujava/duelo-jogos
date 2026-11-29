@@ -520,7 +520,7 @@ button.nvc:active{background:#7cc8ef}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 22 · correção de quem está assistindo</p>
+  <p class="note" style="text-align:center">versão 23 · empates com placar da partida</p>
 </main>
 
 <!-- SALA -->
@@ -1018,13 +1018,19 @@ function openModal(html,kind){
 function closeModal(){$('#modal').hidden=true}
 const isP=w=>Number.isInteger(w)&&w>=0&&w<MAXP;
 function rankAdd(list,g){if(!S)return;S.rank=S.rank&&typeof S.rank==='object'?S.rank:{};list.forEach(i=>{const n=nm(i),k=plain(n).toLowerCase().trim();if(!k)return;const r=S.rank[k]||{n,w:0,g:{}};r.n=n;r.w=(r.w|0)+1;r.g[g]=(r.g[g]|0)+1;S.rank[k]=r});if(local)LS.set('duelo-rank-local',S.rank)}
+function resPts(P,ptsOf,g,unit,msgWin,d){
+  const L=P.map(p=>[p,ptsOf(p)|0]).sort((a,b)=>b[1]-a[1]),best=L.length?L[0][1]:0,W=L.filter(x=>x[1]===best).map(x=>x[0]);
+  const u=n=>n===1?unit[0]:unit[1];
+  setRes(W.length===1?W[0]:null,g,W.length===1?msgWin(best):`Empate com ${best} ${u(best)}.`,W.length===1?'':W.length===L.length?'Empate geral!':'Empate entre '+W.map(nm).join(' e ')+'!',d);
+  S.res.pts=L.map(([p,v])=>[p,v]);S.res.u=unit;
+}
 function setRes(w,g,m,title,d){if(isP(w)&&S.score[g][w]!==undefined){S.score[g][w]++;rankAdd([w],g)}S.res={id:rid(),w:isP(w)?w:null,g,m:String(m),t:title||'',d:d||700}}
 function showRes(r){
   const w=isP(r.w)?r.w:null,g=r.g;
   const title=r.t||(w===null?'Empate!':(!local&&w===me?'Você venceu!':nm(w)+' venceu!'));
   sfx.win();buzz([40,40,40]);
   confetti(w===null?['#ffd84d','#fff','#ff4b3e','#2f6bff']:[COL[w],'#ffd84d','#fff']);
-  const SE=seatOf(),sc=isMulti(g)?(S[g]&&S[g].pl||players()).map(i=>`${esc(nm(i))} <b>${S.score[g][i]||0}</b>`).join(' · '):`${esc(nm(SE[0]))} <b>${S.score[g][SE[0]]||0}</b> × <b>${S.score[g][SE[1]]||0}</b> ${esc(nm(SE[1]))}`;
+  const SE=seatOf(),sc=Array.isArray(r.pts)?r.pts.filter(x=>Array.isArray(x)&&isP(x[0])).map(([i,v])=>`${esc(nm(i))} <b>${v|0}</b>`).join(' · ')+`<br><small>Vitórias: ${r.pts.filter(x=>Array.isArray(x)&&isP(x[0])).map(([i])=>`${esc(nm(i))} ${S.score[g][i]||0}`).join(' · ')}</small>`:isMulti(g)?(S[g]&&S[g].pl||players()).map(i=>`${esc(nm(i))} <b>${S.score[g][i]||0}</b>`).join(' · '):`${esc(nm(SE[0]))} <b>${S.score[g][SE[0]]||0}</b> × <b>${S.score[g][SE[1]]||0}</b> ${esc(nm(SE[1]))}`;
   const inCamp=!!(S.camp&&S.camp.cur&&S.game===S.camp.g);
   const btns=inCamp?(w===null?'<button class="btn" id="again">Empate: jogar de novo</button>':'<button class="btn gold" id="cpBack">Voltar ao campeonato</button>'):'<button class="btn" id="again">Revanche</button><button class="btn ghost" id="tomenu">Trocar jogo</button>';
   openModal(`<div class="trophy">${face(w===null?'#ffd84d':COL[w],'happy',w===null?-1:w)}</div><h2>${esc(title)}</h2><p>${esc(r.m)}</p><p class="sc">${sc}</p><div class="row">${btns}</div>`);
@@ -1823,7 +1829,7 @@ function stopScore(){
   });
   const tot=X.tot.slice();P.forEach((p,k)=>{tot[p]=(tot[p]||0)+pts[k].reduce((s,x)=>s+x,0)});
   X.pts={P,pts};X.tot=tot;X.ph='result';
-  if(X.round>=STOP_ROUNDS){const best=Math.max(...P.map(p=>tot[p]||0)),w=P.filter(p=>(tot[p]||0)===best);setRes(w.length===1?w[0]:null,'stop',w.length===1?`Fez ${best} pontos em ${STOP_ROUNDS} rodadas.`:`Empate com ${best} pontos.`,w.length===1?'':'Empate!',1400)}
+  if(X.round>=STOP_ROUNDS){const best=Math.max(...P.map(p=>tot[p]||0)),w=P.filter(p=>(tot[p]||0)===best);resPts(P,p=>tot[p]||0,'stop',['ponto','pontos'],b=>`Fez ${b} pontos em ${STOP_ROUNDS} rodadas.`,1400)}
   commit();
 }
 setInterval(()=>{
@@ -2414,7 +2420,7 @@ function memFlip(i){
   if(X.open.length===2){
     const[a,b]=X.open;
     if(X.cards[a]===X.cards[b]){X.owner[a]=X.owner[b]=X.t;X.open=[];X.last={p:X.t,k:'pair'};
-      if(X.owner.every(o=>o>=0)){const P=memPl(),pts=P.map(p=>X.owner.filter(o=>o===p).length/2),best=Math.max(...pts),w=P.filter((p,k)=>pts[k]===best);setRes(w.length===1?w[0]:null,'memoria',w.length===1?`Achou ${best} pares.`:`Empate com ${best} pares.`,w.length===1?'':'Empate!',900)}}
+      if(X.owner.every(o=>o>=0)){resPts(memPl(),p=>X.owner.filter(o=>o===p).length/2,'memoria',['par','pares'],b=>`Achou ${b} ${b===1?'par':'pares'}.`,900)}}
     else{X.miss=1;X.last={p:X.t,k:'miss'};const n=X.n;setTimeout(()=>memHide(n),1300)}
   }
   commit();
@@ -2596,7 +2602,7 @@ function qzNext(){
   if(X.i+1>=X.list.length){
     X.ph='end';X.k++;
     const best=Math.max(...X.pl.map(p=>X.pts[p])),w=X.pl.filter(p=>X.pts[p]===best);
-    setRes(w.length===1?w[0]:null,'quiz',w.length===1?`${best} pontos!`:`Empate com ${best} pontos.`,w.length===1?'':'Empate!',900);
+    resPts(X.pl,p=>X.pts[p],'quiz',['ponto','pontos'],b=>`${b} pontos!`,900);
     commit();return;
   }
   X.i++;X.ph='q';X.k++;commit();
@@ -2672,7 +2678,7 @@ function drNext(){
   const X=S.draw;
   if(X.ri+1>=X.order.length){
     X.ph='end';X.k++;const best=Math.max(...X.pl.map(p=>X.pts[p])),W=X.pl.filter(p=>X.pts[p]===best);
-    setRes(W.length===1?W[0]:null,'desenho',W.length===1?`${best} pontos!`:`Empate com ${best} pontos.`,W.length===1?'':'Empate!',900);commit();return;
+    resPts(X.pl,p=>X.pts[p],'desenho',['ponto','pontos'],b=>`${b} pontos!`,900);commit();return;
   }
   X.ri++;drRound(X);commit();
 }
