@@ -533,6 +533,7 @@ body.tv #play.on{animation:none}
 .tvhow{max-width:640px;text-align:left;font-size:clamp(18px,2vw,26px)}.tvhow .L{font-size:1.4em;margin:0 0 6px;text-align:center}.tvhow ol{margin:0;padding-left:1.3em;display:grid;gap:4px}.tvhow .tvcode{font-size:1.2em}
 .tvpl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}.tvpl .tvp{display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:99px;padding:4px 16px 4px 4px;background:var(--card);font-weight:900;font-size:22px;animation:pop .4s}.tvpl .tvp .av{width:44px;height:44px}
 .tvhint{font-size:clamp(22px,2.4vw,34px);margin:4px 0}
+.cpulv{text-align:center;margin-top:18px}.cpulv .L{font-size:22px;margin:0 0 8px}.cpulv .row{justify-content:center;gap:8px}.cpulv .dsmall{margin:8px 0 0}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -573,7 +574,7 @@ body.tv #play.on{animation:none}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">31</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">32</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -595,6 +596,7 @@ body.tv #play.on{animation:none}
     <div class="row" style="justify-content:flex-start;margin-top:10px" id="retryRow" hidden><button class="btn ghost" id="retry">Tentar de novo</button></div>
   </section>
   <section class="panel rank" id="rank" hidden></section>
+  <section class="panel cpulv" id="cpuLv" hidden><p class="L">Nível da Máquina</p><div class="row" role="group" aria-label="Nível da Máquina"><button class="chip" data-lv="0">Fácil</button><button class="chip" data-lv="1">Médio</button><button class="chip" data-lv="2">Difícil</button></div><p class="dsmall" id="cpuLvTxt"></p></section>
   <h2 class="pick">Escolham o jogo</h2>
   <section class="games">
     <button class="game" data-g="velha"><span class="art a0"><svg viewBox="0 0 60 60" fill="none" stroke-linecap="round"><path d="M22 8V52M38 8V52M8 22H52M8 38H52" stroke="#fff" stroke-width="4"/><path d="M10 10l8 8M18 10l-8 8M42 42l8 8M50 42l-8 8" stroke="#1c1917" stroke-width="4.5"/><circle cx="30" cy="30" r="5" stroke="#ffd84d" stroke-width="4.5"/><circle cx="46" cy="14" r="5" stroke="#ffd84d" stroke-width="4.5"/></svg></span><span class="gt">Jogo da Velha</span><span class="gd">Três em linha e é seu. Rápido e nervoso.</span><span class="gx"></span><span class="gs" id="s-velha"></span></button>
@@ -672,7 +674,7 @@ const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
 let myName=LS.get('duelo-name','');
-let CPU=false,CPU_ACT=false;const hot=()=>local&&!CPU;
+let CPU=false,CPU_ACT=false,CPU_LV=(()=>{try{const v=localStorage.getItem('duelo-cpu-lv');return v==='0'||v==='2'?+v:1}catch(e){return 1}})();const hot=()=>local&&!CPU;
 let S=null,me=0,local=false,code='',net=null,peerOn=false,shownRes=0,netState='idle';
 const stage=$('#stage');
 const nm=i=>(S&&String(S.names[i]||'').trim())||('Jogador '+(i+1));
@@ -1034,6 +1036,7 @@ function gameWhy(g){
 }
 function scoreTxt(g){return players().map(i=>`${nm(i)} ${S.score[g][i]||0}`).join(' · ')}
 function renderLobby(){
+  {const box=$('#cpuLv');box.hidden=!(local&&CPU);if(!box.hidden){$$('[data-lv]').forEach(b=>{b.classList.toggle('sel',+b.dataset.lv===CPU_LV);b.onclick=()=>{CPU_LV=+b.dataset.lv;try{localStorage.setItem('duelo-cpu-lv',String(CPU_LV))}catch(e){}sfx.a();renderLobby()}});$('#cpuLvTxt').textContent=['Ela se distrai bastante e erra muito. Bom para as crianças.','Joga direitinho, mas de vez em quando vacila.','Joga sério, sem dar mole. Boa sorte!'][CPU_LV]}}
   $('#lobTitle').textContent=local?(CPU?'Contra a máquina':'Mesmo celular'):'Sala '+code.toUpperCase();
   const P=players(),box=$('#plist'),key=(local?'L':'R')+P.join('')+(amHost?'h':'');
   if(box.dataset.k!==key){
@@ -3052,25 +3055,42 @@ const CPU_AI={
     const win=(b,p)=>LINES.some(l=>l.every(k=>b[k]===p));
     const mm=(b,p,d)=>{if(win(b,1))return 10-d;if(win(b,0))return d-10;const fr=b.map((v,i)=>v<0?i:-1).filter(i=>i>=0);if(!fr.length)return 0;let best=p?-99:99;for(const i of fr){b[i]=p;const s=mm(b,1-p,d+1);b[i]=-1;best=p?Math.max(best,s):Math.min(best,s)}return best};
     const fr=V.b.map((v,i)=>v<0?i:-1).filter(i=>i>=0);let pick;
-    if(Math.random()<0.22)pick=rnd(fr);else{let bs=-99,L=[];const b=V.b.slice();fr.forEach(i=>{b[i]=1;const s=mm(b,0,0);b[i]=-1;if(s>bs){bs=s;L=[i]}else if(s===bs)L.push(i)});pick=rnd(L)}
+    if(Math.random()<[0.6,0.22,0][CPU_LV])pick=rnd(fr);else{let bs=-99,L=[];const b=V.b.slice();fr.forEach(i=>{b[i]=1;const s=mm(b,0,0);b[i]=-1;if(s>bs){bs=s;L=[i]}else if(s===bs)L.push(i)});pick=rnd(L)}
     cpuWait(650+Math.random()*500,()=>vPlay(pick));},
   forca(){const F=S.forca;if(F.over||(F.t===1?1:0)!==1)return;
     const ord='AEOSRIDMNUTCLPVGHQBFZJXKWY'.split('').filter(l=>!F.used.includes(l));if(!ord.length)return;
-    const L=Math.random()<0.7?ord[Math.min(ord.length-1,Math.floor(Math.random()*3))]:rnd(ord);
+    let L;
+    if(CPU_LV===0)L=rnd(ord);
+    else if(CPU_LV===2){const norm=F.ch.map(plain),pat=norm.map(c=>!isL(c)||F.used.includes(c)?c:'?'),bad=F.used.filter(l=>!norm.includes(l));
+      const cand=POOL.map(p=>[...p[0]].map(plain)).filter(w=>w.length===pat.length&&w.every((c,i)=>pat[i]==='?'?isL(c)&&!F.used.includes(c):c===pat[i])&&!bad.some(b=>w.includes(b)));
+      const cnt={};cand.forEach(w=>new Set(w.filter(c=>isL(c)&&!F.used.includes(c))).forEach(c=>cnt[c]=(cnt[c]||0)+1));
+      const best=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);L=best.length?best[0]:ord[0]}
+    else L=Math.random()<0.7?ord[Math.min(ord.length-1,Math.floor(Math.random()*3))]:rnd(ord);
     cpuWait(900+Math.random()*600,()=>guess(L));},
   damas(){const X=S.damas;if(X.t!==1||D.busy)return;
     loadD();const ms=allMoves(1);if(!ms.length)return;
     const risky=m=>{if(m.s[0].cap!==null)return 0;const pc=m.pc,st=m.s[m.s.length-1],or=pc.r,oc=pc.c;D.g[or][oc]=null;pc.r=st.r;pc.c=st.c;D.g[st.r][st.c]=pc;const opp=allMoves(0);const bad=opp.some(o=>o.s.some(x=>x.cap===pc.id));D.g[st.r][st.c]=null;pc.r=or;pc.c=oc;D.g[or][oc]=pc;return bad?1:0};
-    const sc=ms.map(m=>{const st=m.s[m.s.length-1];return(m.s.filter(x=>x.cap!==null).length*10)+(!m.pc.k&&st.r===7?6:0)-risky(m)*8+Math.random()*2});
+    const oppBest=m=>{const pc=m.pc,st=m.s[m.s.length-1],or=pc.r,oc=pc.c,capd=m.s.filter(x=>x.cap!==null).map(x=>D.pcs[x.cap]);
+      D.g[or][oc]=null;capd.forEach(q=>{q.dead=true;D.g[q.r][q.c]=null});pc.r=st.r;pc.c=st.c;D.g[st.r][st.c]=pc;
+      const o=allMoves(0),n=o.length&&o[0].s[0].cap!==null?o[0].s.length:0;
+      D.g[st.r][st.c]=null;pc.r=or;pc.c=oc;D.g[or][oc]=pc;capd.forEach(q=>{q.dead=false;D.g[q.r][q.c]=q});return n};
+    const sc=ms.map(m=>{const st=m.s[m.s.length-1],own=m.s.filter(x=>x.cap!==null).length;
+      if(CPU_LV===0)return Math.random();
+      if(CPU_LV===2)return own*10+(!m.pc.k&&st.r===7?7:0)-oppBest(m)*11+(m.pc.k?0:st.r*0.3)+Math.random()*0.5;
+      return own*10+(!m.pc.k&&st.r===7?6:0)-risky(m)*8+Math.random()*2});
     const best=ms[sc.indexOf(Math.max(...sc))];
-    cpuWait(700+Math.random()*500,()=>{loadD();const m=allMoves(1).find(x=>x.pc.id===best.pc.id&&x.s.length===best.s.length&&x.s.every((s,i)=>s.r===best.s[i].r&&s.c===best.s[i].c));if(!m)return;D.sel=D.pcs[m.pc.id];D.done=[];let i=0;const step=()=>{if(i>=m.s.length)return;CPU_ACT=true;dStep(m.s[i++]);CPU_ACT=false;if(i<m.s.length)setTimeout(step,330)};step()});},
+    cpuWait(700+Math.random()*500,()=>{loadD();const m=allMoves(1).find(x=>x.pc.id===best.pc.id&&x.s.length===best.s.length&&x.s.every((s,i)=>s.r===best.s[i].r&&s.c===best.s[i].c));if(!m)return;CPUB.busy=true;D.sel=D.pcs[m.pc.id];D.done=[];let i=0;const step=()=>{if(!D.sel||S.game!=='damas'){CPUB.busy=false;return}CPU_ACT=true;try{dStep(m.s[i++])}finally{CPU_ACT=false}if(i<m.s.length)setTimeout(step,330);else setTimeout(()=>{CPUB.busy=false},700)};step()});},
   domino(){const X=S.domino;if((X.t===1?1:0)!==1)return;
     const h=X.hands[1],ok=h.map((tl,i)=>[i,dSides(X,tl)]).filter(x=>x[1].length);
-    if(ok.length){ok.sort((a,b)=>(pv(h[b[0]][0])+pv(h[b[0]][1])+(h[b[0]][0]===h[b[0]][1]?3:0))-(pv(h[a[0]][0])+pv(h[a[0]][1])+(h[a[0]][0]===h[a[0]][1]?3:0)));const[i,s]=ok[0];cpuWait(800+Math.random()*500,()=>domPlay(i,s[0]))}
+    if(ok.length){
+      const val=([i,sd])=>{const tl=h[i],a=pv(tl[0]),b=pv(tl[1]);if(CPU_LV===0)return Math.random();let v=a+b+(a===b?3:0);
+        if(CPU_LV===2){const e=dEnds(X),side=sd[0];const left=h.filter((_,k)=>k!==i);const nend=!e?b:(side==='L'?(b===e[0]?a:b):(a===e[1]?b:a));v+=4*left.filter(t=>pv(t[0])===nend||pv(t[1])===nend).length}
+        return v};
+      ok.sort((x,y)=>val(y)-val(x));const[i,sd]=ok[0];cpuWait(800+Math.random()*500,()=>domPlay(i,sd[0]))}
     else if(X.pile.length)cpuWait(700,domBuy);else cpuWait(700,domPass);},
   xadrez(){const X=S.xadrez;if(xp(X,X.t===1?1:0)!==1)return;
     const L=legal(X);if(!L.length)return;let m;
-    if(Math.random()<0.25)m=rnd(L);else{const b=bestMove(X);m=b?b.m:rnd(L)}
+    if(Math.random()<[0.6,0.25,0][CPU_LV])m=rnd(L);else{const b=bestMove(X);m=b?b.m:rnd(L)}
     if(m.promo&&m.promo!=='Q')m=L.find(x=>x.f===m.f&&x.t===m.t&&x.promo==='Q')||m;
     cpuWait(900+Math.random()*700,()=>xMove(m));},
   naval(){const X=S.naval;
@@ -3079,22 +3099,25 @@ const CPU_AI={
     const sh=X.shots[1],N=NV_N,un=c=>sh[c]==='.',nb=c=>{const r=Math.floor(c/N),k=c%N,o=[];if(r>0)o.push(c-N);if(r<N-1)o.push(c+N);if(k>0)o.push(c-1);if(k<N-1)o.push(c+1);return o};
     const hits=[];for(let c=0;c<N*N;c++)if(sh[c]==='x')hits.push(c);
     let cand=[];
+    if(CPU_LV===0&&Math.random()<0.7)hits.length=0;
     if(hits.length>1){const sameRow=hits.every(h=>Math.floor(h/N)===Math.floor(hits[0]/N)),sameCol=hits.every(h=>h%N===hits[0]%N);hits.forEach(h=>nb(h).forEach(c=>{if(un(c)&&((sameRow&&Math.floor(c/N)===Math.floor(h/N))||(sameCol&&c%N===h%N)))cand.push(c)}))}
     if(!cand.length)hits.forEach(h=>nb(h).forEach(c=>{if(un(c))cand.push(c)}));
-    if(!cand.length){for(let c=0;c<N*N;c++)if(un(c)&&(Math.floor(c/N)+c%N)%2===0)cand.push(c);if(!cand.length)for(let c=0;c<N*N;c++)if(un(c))cand.push(c)}
+    const nearSunk=c=>CPU_LV===2&&nb(c).some(k=>sh[k]==='#');
+    if(!cand.length){for(let c=0;c<N*N;c++)if(un(c)&&!nearSunk(c)&&(CPU_LV===0||(Math.floor(c/N)+c%N)%2===0))cand.push(c);if(!cand.length)for(let c=0;c<N*N;c++)if(un(c))cand.push(c)}
     const c=rnd(cand);cpuWait(800+Math.random()*600,()=>nvShoot(c));},
   ludo(){const X=S.ludo;if(X.t!==1||LD.busy)return;
     if(!X.rolled){cpuWait(700,lRoll);return}
     const mv=lMoves(X);if(!mv.length)return;const s=X.seat[1];
-    const score=k=>{const from=X.pc[1][k],to=from<0?0:from+X.d;if(to===56)return 100;let sc=to;if(from<0)sc+=50;
+    const danger=a=>X.pl.some(q=>q!==1&&X.seat[q]>=0&&X.pc[q].some(p=>p>=0&&p<=50&&[1,2,3,4,5,6].some(d=>lAbs(X.seat[q],p+d)===a)));
+    const score=k=>{if(CPU_LV===0)return Math.random();const from=X.pc[1][k],to=from<0?0:from+X.d;if(to===56)return 100;let sc=to;if(from<0)sc+=50;if(CPU_LV===2&&to<=50&&!LSAFE.has(lAbs(s,to))&&danger(lAbs(s,to)))sc-=30;
       if(to<=50){const a=lAbs(s,to);if(!LSAFE.has(a)&&X.pl.some(q=>q!==1&&X.seat[q]>=0&&X.pc[q].some(p=>p>=0&&p<=50&&lAbs(X.seat[q],p)===a)))sc+=80;if(LSAFE.has(a))sc+=10}return sc+Math.random()*3};
     const k=mv.slice().sort((a,b)=>score(b)-score(a))[0];cpuWait(650,()=>lMove(1,k));},
   memoria(){const X=S.memoria;
     if(CPUB.memId!==X.id){CPUB.memId=X.id;CPUB.mem={}}
-    X.open.forEach(i=>{CPUB.mem[i]=X.cards[i]});
+    X.open.forEach(i=>{if(CPUB.mem[i]===undefined&&Math.random()<[0.45,0.9,1][CPU_LV])CPUB.mem[i]=X.cards[i]});
     if(X.ph!=='play'||X.t!==1||X.miss||X.open.length>=2)return;
     const free=X.cards.map((_,i)=>i).filter(i=>X.owner[i]<0&&!X.open.includes(i));if(!free.length)return;
-    const known=free.filter(i=>CPUB.mem[i]!==undefined&&Math.random()<0.85);
+    const known=free.filter(i=>CPUB.mem[i]!==undefined&&Math.random()<[0.6,0.85,1][CPU_LV]);
     let pick;
     const unk=free.filter(i=>CPUB.mem[i]===undefined);
     if(X.open.length===1){const a=X.open[0],m2=known.find(i=>CPUB.mem[i]===X.cards[a]);pick=m2!==undefined?m2:(unk.length?rnd(unk):rnd(free))}
@@ -3103,10 +3126,11 @@ const CPU_AI={
   truco(){const X=S.truco,M=X.m;if(X.ph!=='play'||!M||M.end)return;
     const h=M.h[1],pw=c=>trPow(c,M.vira,0),str=h.reduce((s,c)=>s+Math.min(13,pw(c)>=100?10+pw(c)-100:pw(c)),0)/Math.max(1,h.length);
     if(M.onze){if(M.onze.t===1)cpuWait(900,()=>trOnze(1,str>=6||Math.random()<0.3));return}
-    if(M.ask){if(M.ask.t===0){const r=str+Math.random()*3;cpuWait(1100,()=>trAnswer(1,r>10&&TR_NEXT[M.ask.to]?'up':r>5.5?'ok':'run'))}return}
+    if(M.ask){if(M.ask.t===0){const r=CPU_LV===0?Math.random()*12:str+Math.random()*(CPU_LV===2?1.5:3);cpuWait(1100,()=>trAnswer(1,r>10&&TR_NEXT[M.ask.to]?'up':r>5.5?'ok':'run'))}return}
     if(M.turn!==1)return;
-    if(TR_NEXT[M.val]&&M.raised!==1&&!M.ferro&&X.sc[0]!==11&&X.sc[1]!==11&&str+Math.random()*4>10.5&&Math.random()<0.5){cpuWait(800,()=>trAsk(1));return}
+    if(TR_NEXT[M.val]&&M.raised!==1&&!M.ferro&&X.sc[0]!==11&&X.sc[1]!==11&&((CPU_LV>0&&str+Math.random()*4>10.5&&Math.random()<0.5)||(CPU_LV===2&&Math.random()<0.08)||(CPU_LV===0&&Math.random()<0.12))){cpuWait(800,()=>trAsk(1));return}
     const idx=h.map((c,i)=>i).sort((a,b)=>pw(h[a])-pw(h[b]));let pick;
+    if(CPU_LV===0){cpuWait(900+Math.random()*500,()=>trPlay(rnd(idx)));return}
     if(!M.table.length)pick=idx[Math.min(idx.length-1,M.vz.length===0?Math.floor(idx.length/2):idx.length-1)];
     else{const top=Math.max(...M.table.map(x=>trPow(x.c,M.vira,x.cov))),beat=idx.filter(i=>pw(h[i])>top);pick=beat.length?beat[0]:idx[0]}
     cpuWait(900+Math.random()*500,()=>trPlay(pick));}
@@ -3352,7 +3376,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=31;let lastChk=0;
+  const APP_VER=32;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
