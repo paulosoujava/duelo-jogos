@@ -424,6 +424,34 @@ body.spect .status::after{content:' · você está assistindo';font-weight:800;o
 .cpvs{font:400 20px 'Lilita One',sans-serif}.cpbye,.cpwait{font-size:13px;font-weight:800;color:var(--soft)}
 .cpchamp{display:grid;justify-items:center;gap:6px;text-align:center;background:var(--gold);color:#1c1917;border:4px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 7px 0 var(--line)}
 .cpchamp p{margin:0}.cpchamp p.L{font-size:30px}
+.a10{background:#2f9ed8}
+.nvbox{margin-top:0;padding:12px;display:grid;gap:8px}
+.nvt{display:flex;justify-content:space-between;align-items:center;margin:0;font-size:14px}.nvt span{font-weight:800;color:var(--soft)}
+.nvg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;background:#1c1917;border:4px solid #1c1917;border-radius:14px;overflow:hidden;width:min(100%,400px);margin:0 auto}
+.nvg.nsm{width:min(70%,240px);gap:2px;border-width:3px}
+.nvc{aspect-ratio:1;background:#3fa9dd;border:0;padding:0;position:relative;display:block;min-height:0}
+button.nvc:active{background:#7cc8ef}
+.nvc.ship{background:#8b97a8}
+.nvc.miss::after{content:'';position:absolute;inset:32%;border-radius:50%;background:#fff;opacity:.9}
+.nvc.hit{background:#ff4b3e}.nvc.hit::after{content:'';position:absolute;inset:22%;background:radial-gradient(circle,#ffd84d 0 35%,transparent 40%)}
+.nvc.sunk{background:#1c1917}.nvc.sunk::after{content:'';position:absolute;inset:30%;border-radius:2px;background:#ff4b3e}
+.nvc.last{outline:3px solid #ffd84d;outline-offset:-3px;z-index:1;animation:pop .4s ease}
+.a11{background:var(--gold)}
+.mthumbs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.mth{width:64px;height:64px;border:3px solid var(--line);border-radius:14px;overflow:hidden;display:grid;place-items:center;background:var(--field);font-weight:900;font-size:13px;text-align:center}.mth img{width:100%;height:100%;object-fit:cover}
+.mth.add{cursor:pointer;border-style:dashed;background:var(--gold);color:#1c1917}
+.chip.sel{background:var(--p1);color:#fff}
+.mscore{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.msp{display:flex;align-items:center;gap:6px;border:3px solid var(--line);border-radius:99px;padding:3px 10px 3px 3px;background:var(--card);font-size:14px}.msp .av{width:30px;height:30px}.msp i{font-style:normal;font-size:20px}
+.msp.on{background:var(--pc);color:#fff;transform:translateY(-2px)}
+.mgrid{display:grid;gap:8px;width:min(100%,460px);margin:0 auto}
+.mcard{aspect-ratio:3/4;border:0;padding:0;background:none;perspective:600px;position:relative}
+.mback,.mfront{position:absolute;inset:0;border:3px solid var(--line);border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;transition:transform .4s cubic-bezier(.4,1.3,.6,1);box-shadow:0 4px 0 var(--line);overflow:hidden}
+.mback{background:repeating-linear-gradient(45deg,#ff4b3e 0 8px,#ff6a5f 8px 16px);color:#fff;font:400 34px 'Lilita One',sans-serif;text-shadow:0 3px 0 #1c1917}
+.mfront{background:#fffaf0;transform:rotateY(180deg)}.mfront svg{width:78%}.mfront img{width:100%;height:100%;object-fit:cover}
+.mcard.up .mback{transform:rotateY(180deg)}.mcard.up .mfront{transform:rotateY(0)}
+.mcard.got .mfront{border-color:var(--pc);box-shadow:0 4px 0 var(--pc),inset 0 0 0 3px var(--pc)}
+.mwait{font-size:11px;font-weight:800;color:var(--soft)}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -446,7 +474,7 @@ body.spect .status::after{content:' · você está assistindo';font-weight:800;o
 <main id="home" class="view on">
   <header class="hero">
     <h1 class="logo">Duelo<span>!</span></h1>
-    <p class="sub">Dez jogos, até 10 jogadores, cada um no seu celular.</p>
+    <p class="sub">Doze jogos, até 10 jogadores, cada um no seu celular.</p>
   </header>
   <div class="faces" aria-hidden="true"><img class="kid k1" src="img/jogadora1.webp" alt="" width="427" height="440"><span class="vs">VS</span><img class="kid k2" src="img/jogadora2.webp" alt="" width="244" height="440"></div>
   <section class="panel">
@@ -463,7 +491,7 @@ body.spect .status::after{content:' · você está assistindo';font-weight:800;o
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 16 · duplas, campeonato, sala fixa e ranking</p>
+  <p class="note" style="text-align:center">versão 17 · batalha naval e memória com fotos</p>
 </main>
 
 <!-- SALA -->
@@ -496,6 +524,8 @@ body.spect .status::after{content:' · você está assistindo';font-weight:800;o
     <button class="game" data-g="detetive"><span class="art a7"><svg viewBox="0 0 48 48" fill="none" stroke="#1c1917" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="#fff8e4"/><path d="M29 29l12 12"/><path d="M15 18h10M15 23h7" stroke-width="3"/></svg></span><span class="gt">Detetive</span><span class="gd">Alguém é o assassino. À noite ele ataca, o anjo protege e o detetive investiga. De dia, todos votam.</span><span class="gx"></span><span class="gs" id="s-detetive"></span></button>
     <button class="game" data-g="senha"><span class="art a8"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8" fill="none" stroke="#1c1917" stroke-width="5"/><rect x="12" y="28" width="40" height="28" rx="7" fill="#ffd84d" stroke="#1c1917" stroke-width="4"/><text x="32" y="48" text-anchor="middle" font-family="Lilita One,Impact,sans-serif" font-size="14" fill="#1c1917">123</text></svg></span><span class="gt">Senha</span><span class="gd">Cada um cria uma senha de 6 números. A mesa sorteia quem adivinha de quem. Acertou, continua; errou, passa a vez.</span><span class="gx"></span><span class="gs" id="s-senha"></span></button>
     <button class="game" data-g="camp"><span class="art a9"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#ffbf1f" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/><path d="M20 14h-8c0 8 4 12 9 12M44 14h8c0 8-4 12-9 12" fill="none" stroke="#1c1917" stroke-width="4"/><path d="M32 36v10M22 54h20l-3-8H25z" fill="#ffbf1f" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="gt">Campeonato</span><span class="gd">Chaveamento sorteado em qualquer jogo de 2. Quem perde sai, quem ganha avança até a final.</span><span class="gx"></span><span class="gs" id="s-camp"></span></button>
+    <button class="game" data-g="naval"><span class="art a10"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52l-8 12H14z" fill="#8b97a8" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/><path d="M20 40V26h16v14M36 32h10v8" fill="#d6dbe0" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/><path d="M28 26V12l10 6-10 4" fill="#ff4b3e" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><path d="M4 58q6-4 12 0t12 0 12 0 12 0 8 0" fill="none" stroke="#fff" stroke-width="3"/></svg></span><span class="gt">Batalha Naval</span><span class="gd">Navios escondidos num mar 8×8. Acertou, atira de novo. Afunde a frota toda!</span><span class="gx"></span><span class="gs" id="s-naval"></span></button>
+    <button class="game" data-g="memoria"><span class="art a11"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="26" height="36" rx="5" fill="#2f6bff" stroke="#1c1917" stroke-width="4" transform="rotate(-10 19 30)"/><rect x="30" y="14" width="26" height="36" rx="5" fill="#fff8e4" stroke="#1c1917" stroke-width="4" transform="rotate(8 43 32)"/><path d="M43 26c-4-5-11-1-7 5l7 6 7-6c4-6-3-10-7-5z" fill="#ff4b3e" stroke="#1c1917" stroke-width="2" transform="rotate(8 43 32)"/></svg></span><span class="gt">Memória</span><span class="gd">Ache os pares! Use fotos da família como cartas ou as figuras do jogo.</span><span class="gx"></span><span class="gs" id="s-memoria"></span></button>
   </section>
   <footer class="foot"><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
@@ -538,8 +568,8 @@ const mk=st=>({get(k,d){try{const v=st.getItem(k);return v?JSON.parse(v):d}catch
 let LS,SS;try{LS=mk(localStorage);SS=mk(sessionStorage)}catch(e){LS=SS={get:(k,d)=>d,set(){}}}
 const ART_URL='https://claude.ai/artifact/Cg5UZfm4NpQTAFUabdRpNj';
 const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f','#ff8a1f','#e05bb0','#8b5cf6','#14b8a6','#a3622b','#64748b'];
-const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato'};
-const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp'];
+const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória'};
+const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria'];
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
@@ -580,7 +610,7 @@ function face(col,mood,who){
 }
 
 /* ---------- estado compartilhado (sala de até 4) ---------- */
-const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp'];
+const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria'];
 const isMulti=g=>MULTI.includes(g);
 const myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
@@ -603,6 +633,8 @@ function valid(st){
   if(st.game==='stop'&&!(st.stop&&Array.isArray(st.stop.pl)&&Array.isArray(st.stop.cats)&&typeof st.stop.letter==='string'))return false;
   if(st.camp&&!(typeof st.camp==='object'&&Array.isArray(st.camp.rounds)&&Array.isArray(st.camp.pl)))st.camp=null;
   if(st.game==='camp'&&!st.camp)return false;
+  if(st.game==='memoria'&&!(st.memoria&&Array.isArray(st.memoria.cards)&&Array.isArray(st.memoria.owner)&&Array.isArray(st.memoria.open)&&Array.isArray(st.memoria.photos)&&st.memoria.photos.every(x=>typeof x==='string'&&/^[a-z0-9]{4,16}$/.test(x))))return false;
+  if(st.game==='naval'&&!(st.naval&&Array.isArray(st.naval.shots)&&st.naval.shots.length===2&&st.naval.shots.every(x=>typeof x==='string'&&/^[.ox#]{64}$/.test(x))))return false;
   if(st.game==='senha'&&!(st.senha&&Array.isArray(st.senha.pl)&&Array.isArray(st.senha.ord)&&Array.isArray(st.senha.tgt)&&Array.isArray(st.senha.prog)&&Array.isArray(st.senha.tried)))return false;
   if(st.game==='detetive'&&!(st.detetive&&Array.isArray(st.detetive.pl)&&Array.isArray(st.detetive.role)&&Array.isArray(st.detetive.alive)&&Array.isArray(st.detetive.log)&&Array.isArray(st.detetive.inv)))return false;
   if(st.game==='ludo'&&!(st.ludo&&Array.isArray(st.ludo.pl)&&Array.isArray(st.ludo.pc)&&st.ludo.pc.length===4&&Array.isArray(st.ludo.seat)))return false;
@@ -694,7 +726,7 @@ const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mq
 function loadMqtt(){return new Promise((ok,no)=>{if(window.mqtt)return ok();const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
 async function netRelay(){
   await loadMqtt();
-  const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v',tR=base+'/r/'+myPid,tF=base+'/f',tX=base+'/x',tA=base+'/a/';
+  const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v',tR=base+'/r/'+myPid,tF=base+'/f',tX=base+'/x',tA=base+'/a/',tI=base+'/img/';
   let closed=false,timer=0;const seen={};
   const up=()=>clients.some(c=>c.connected);
   const status=()=>{
@@ -714,6 +746,7 @@ async function netRelay(){
     if(!d||d.cid===cid)return;
     if(topic===tV){voiceIn(d);return}
     if(topic===tX){reactIn(d);return}
+    if(topic.startsWith(tI)){imgIn(d);return}
     if(topic.startsWith(tA)){if(d.pid!==myPid)avIn(d);return}
     if(topic===tF){camFrameIn(d);return}
     if(topic===tR){if(d.from&&d.from!==myPid)camSignal(String(d.from),d.m);return}
@@ -728,7 +761,7 @@ async function netRelay(){
   const clients=BROKERS.map(u=>{
     const c=mqtt.connect(u,{clientId:'duelo_'+cid+'_'+Math.random().toString(36).slice(2,6),clean:true,keepalive:20,connectTimeout:10000,reconnectPeriod:2000,
       will:{topic:tP,payload:JSON.stringify({on:0,cid,pid:myPid,t:0}),qos:1,retain:true}});
-    c.on('connect',()=>{c.subscribe([tSt,base+'/p/+',tV,tR,tF,tX,tA+'+'],{qos:1});hb();sendSt();if(myAvatar)c.publish(tA+myPid,JSON.stringify({cid,pid:myPid,img:myAvatar}),{qos:1,retain:true});status()});
+    c.on('connect',()=>{c.subscribe([tSt,base+'/p/+',tV,tR,tF,tX,tA+'+',tI+'+'],{qos:1});hb();sendSt();if(myAvatar)c.publish(tA+myPid,JSON.stringify({cid,pid:myPid,img:myAvatar}),{qos:1,retain:true});status()});
     c.on('message',onMsg);
     c.on('close',status);c.on('offline',status);c.on('error',()=>{});
     return c;
@@ -750,6 +783,7 @@ async function netRelay(){
     camFrame:f=>pub(tF,Object.assign({},f,{cid}),false,0),
     hb:()=>hb(),
     react:x=>pub(tX,Object.assign({},x,{cid}),false,0),
+    putImg:(id,img)=>pub(tI+id,{cid,id,img},true),
     avatar:img=>pub(tA+myPid,{cid,pid:myPid,img:img||''},true),
     close:()=>{closed=true;clearInterval(timer);document.removeEventListener('visibilitychange',onVis);removeEventListener('online',onVis);removeEventListener('pageshow',onVis);
       try{pub(tP,{on:0,cid,pid:myPid,t:0},true)}catch(e){}
@@ -826,7 +860,7 @@ function render(){
   if(!S)return;
   try{
     if(!S.game){if($('#modal').dataset.kind==='res')closeModal();show('lobby');renderLobby()}
-    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp})[S.game]()}
+    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem})[S.game]()}
     if(S.game!=='detetive')document.body.classList.remove('night');
     $('#restart').hidden=S.game==='camp'||(S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over');
     document.body.classList.toggle('spect',TWO.includes(S.game)&&!local&&pme()<0);
@@ -836,10 +870,10 @@ function render(){
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length>=2&&peerOn)};
-const gameOk=g=>g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
+const gameOk=g=>g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
 function gameWhy(g){
   if(gameOk(g)&&TWO.includes(g)&&!local&&players().length>2)return '2 jogadores · escolham a dupla';
-  if(gameOk(g))return g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
+  if(gameOk(g))return g==='memoria'?(local?'2 jogadores neste celular':'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
   if(g==='camp'&&players().length<3)return 'Precisa de 3 jogadores ou mais';
   if((g==='stop'||g==='detetive'||g==='senha'||g==='camp')&&local)return 'Só online, cada um no seu celular';
   const n=players().length;
@@ -873,7 +907,7 @@ function renderLobby(){
   $('#shareRow').hidden=!(navigator.share&&!inClaude());
   homeScores();rankUI();
 }
-const GT={camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
+const GT={memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
 function rankUI(){
   const box=$('#rank');if(!box||!S)return;
   const L=Object.values(S.rank||{}).filter(r=>r&&r.w>0).sort((a,b)=>b.w-a.w).slice(0,10);
@@ -888,8 +922,8 @@ function homeScores(){
 }
 function bar(){
   const g=S.game,multi=isMulti(g);
-  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp';
-  if(g==='detetive'||g==='senha'||g==='camp')return;
+  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria';
+  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria')return;
   if(multi){
     const P=(S[g]&&Array.isArray(S[g].pl)?S[g].pl:players()).filter(i=>S.ids[i]||local);
     const mb=$('#mbar');
@@ -950,6 +984,8 @@ function newGame(g){
   if(g==='ludo')S.ludo=newLudo(S.ludo);
   if(g==='detetive'){S.detetive=newDetetive();DT.open=false}
   if(g==='senha')S.senha=newSenha();
+  if(g==='naval')S.naval=newNaval();
+  if(g==='memoria'){const old=S.memoria;S.memoria=newMemoria();if(old&&Array.isArray(old.photos)){S.memoria.photos=old.photos.slice(0,10);S.memoria.pairs=old.pairs||8}}
   if(g==='camp'&&!(S.camp&&S.camp.champ<0))S.camp=campNew(TWO[0]);
 }
 function again(){if(!S||!S.game)return;if(!gameOk(S.game)){toast('Tem jogador desconectado');return}S.res=null;newGame(S.game);commit()}
@@ -988,7 +1024,7 @@ function tick(){
 }
 
 /* ---------- DUPLA: nos jogos de 2, "jogador 1 e 2" são os dois da partida; o resto da sala assiste ---------- */
-const TWO=['velha','forca','damas','domino','xadrez'];
+const TWO=['velha','forca','damas','domino','xadrez','naval'];
 const seatOf=()=>local?[0,1]:(S&&Array.isArray(S.seat)&&S.seat.length===2?S.seat:[0,1]);
 const seatSlot=i=>(i===0||i===1)?seatOf()[i]:i;
 const pme=()=>local?me:seatOf().indexOf(me);
@@ -2143,7 +2179,7 @@ function campOpen(){
   campChoose();
 }
 function campChoose(){
-  const opts=TWO.concat(typeof NAVAL_ON!=='undefined'&&NAVAL_ON?['naval']:[]);
+  const opts=TWO.slice();
   openModal(`<h2>Campeonato de quê?</h2><p>O chaveamento é sorteado entre os ${players().length} da sala. Quem perde sai, quem ganha avança até a final.</p><div class="pairs">${opts.map(g=>`<button class="dpick" data-g="${g}"><span class="dn">${esc(TITLES[g])}</span></button>`).join('')}</div>`,'ui');
   $$('.pairs .dpick').forEach(b=>b.onclick=()=>{closeModal();S.camp=campNew(b.dataset.g);S.game='camp';S.seat=null;S.res=null;sfx.join();commit()});
 }
@@ -2185,6 +2221,180 @@ function rCamp(){
   if(C.champ>=0&&CP.party!==C.id){CP.party=C.id;sfx.win();confetti([COL[C.champ],'#ffd84d','#fff']);narSay(`${nm(C.champ)} é o campeão!`)}
   turn(null);
   say(C.champ>=0?'Temos um campeão!':nx?`Próxima: ${nm(C.rounds[nx.r][nx.m].a)} x ${nm(C.rounds[nx.r][nx.m].b)}`:'Campeonato');
+}
+
+/* ---------- BATALHA NAVAL (2 jogadores) ---------- */
+const NAVAL_ON=true,NV_N=8,NV_SHIPS=[4,3,3,2,2],NV_NAMES={4:'Navio grande',3:'Navio médio',2:'Barquinho'};
+const NV={hostDone:{},seen:-1,draft:null,gid:0};
+function nvRandom(){
+  for(let tries=0;tries<500;tries++){
+    const occ=new Set(),ships=[];let ok=true;
+    for(const L of NV_SHIPS){
+      let placed=false;
+      for(let k=0;k<200&&!placed;k++){
+        const hor=Math.random()<.5,r=Math.floor(Math.random()*(hor?NV_N:NV_N-L+1)),c=Math.floor(Math.random()*(hor?NV_N-L+1:NV_N));
+        const cells=Array.from({length:L},(_,i)=>(hor?r:r+i)*NV_N+(hor?c+i:c));
+        const near=cells.some(x=>{const rr=Math.floor(x/NV_N),cc=x%NV_N;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const r2=rr+dr,c2=cc+dc;if(r2>=0&&r2<NV_N&&c2>=0&&c2<NV_N&&occ.has(r2*NV_N+c2))return true}return false});
+        if(!near){cells.forEach(x=>occ.add(x));ships.push(cells);placed=true}
+      }
+      if(!placed){ok=false;break}
+    }
+    if(ok)return ships;
+  }
+  return null;
+}
+function newNaval(){return{id:rid(),ph:'setup',t:Math.random()<.5?0:1,shots:['.'.repeat(NV_N*NV_N),'.'.repeat(NV_N*NV_N)],last:null,n:0}}
+const nvD=s=>{const X=S.naval,p=S.pd[seatSlot(s)]||{};return p.nav&&p.nav.g===X.id?p.nav:{}};
+const nvShips=s=>{const sh=nvD(s).ships;return Array.isArray(sh)&&sh.length===NV_SHIPS.length&&sh.every(a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x)&&x>=0&&x<NV_N*NV_N))?sh:null};
+function nvHostTick(){
+  if(!amHost||!S||S.game!=='naval'||!S.naval||S.res)return;
+  const X=S.naval,k=X.id+X.ph;if(NV.hostDone[k])return;
+  if(X.ph==='setup'&&nvShips(0)&&nvShips(1)){NV.hostDone[k]=1;X.ph='play';commit()}
+}
+setInterval(nvHostTick,800);
+function nvShoot(c){
+  const X=S.naval,s=pme();if(X.ph!=='play'||S.res||X.t!==s||!can2(s))return;
+  const str=X.shots[s];if(str[c]!=='.')return;
+  const ships=nvShips(1-s);if(!ships){toast('O mar do adversário ainda não chegou, tente de novo');return}
+  const ship=ships.find(a=>a.includes(c));let arr=str.split('');
+  let sunk=false;
+  if(ship){arr[c]='x';if(ship.every(x=>arr[x]==='x'||arr[x]==='#')){ship.forEach(x=>arr[x]='#');sunk=true}}else{arr[c]='o';X.t=1-s}
+  X.shots[s]=arr.join('');X.last={p:s,c,h:!!ship,sunk,L:ship?ship.length:0};X.n++;
+  if(ship&&ships.every(a=>a.every(x=>arr[x]==='#')))setRes2(s,'naval','Afundou todos os navios do adversário!','',1100);
+  commit();
+}
+const nvCellName=c=>'ABCDEFGH'[c%NV_N]+(Math.floor(c/NV_N)+1);
+function nvGrid(str,ships,opts){
+  const own=new Set((ships||[]).flat());
+  let h=`<div class="nvg${opts.small?' nsm':''}">`;
+  for(let c=0;c<NV_N*NV_N;c++){
+    const v=str?str[c]:'.',isShip=own.has(c),last=opts.last===c;
+    const cls=v==='x'?'hit':v==='#'?'sunk':v==='o'?'miss':isShip?'ship':'';
+    h+=opts.click&&v==='.'?`<button class="nvc ${cls}" data-c="${c}" aria-label="Atirar em ${nvCellName(c)}"></button>`:`<span class="nvc ${cls}${last?' last':''}"></span>`;
+  }
+  return h+'</div>';
+}
+function rNaval(){
+  const X=S.naval,s=pme(),inG=s===0||s===1;
+  if(NV.gid!==X.id){NV.gid=X.id;NV.draft=null;NV.seen=X.n}
+  let h='';
+  if(X.ph==='setup'){
+    const mine=inG?nvShips(s):null,ready=[0,1].filter(k=>nvShips(k)).length;
+    if(!inG)h=`<div class="panel sbox c"><h3 class="L">Posicionando os navios…</h3><p>${esc(nm2(0))} e ${esc(nm2(1))} estão arrumando a frota.</p><p class="dsmall">${ready} de 2 prontos</p></div>`;
+    else if(mine)h=`<div class="panel sbox c"><h3 class="L">Frota pronta!</h3>${nvGrid(null,mine,{})}<p class="dsmall">${ready} de 2 prontos · esperando ${esc(nm2(1-s))}</p></div>`;
+    else{
+      if(!NV.draft)NV.draft=nvRandom();
+      h=`<div class="panel sbox c"><h3 class="L">Arrume sua frota</h3><p>5 navios escondidos: ninguém vê o seu mar.</p>${nvGrid(null,NV.draft,{})}
+      <p class="dsmall">1 navio grande (4) · 2 médios (3) · 2 barquinhos (2)</p>
+      <div class="row" style="margin-top:4px"><button class="btn ghost" id="nvRnd">Sortear de novo</button><button class="btn" id="nvOk">Pronto!</button></div><p class="dsmall">${ready} de 2 prontos</p></div>`;
+    }
+  }else{
+    const L=X.last,isNew=X.n!==NV.seen;
+    if(isNew&&L){if(L.sunk){sfx.king();buzz([60,40,60])}else if(L.h){tone(140,.25,'sawtooth',.07);tone(90,.3,'square',.05,.05);buzz(40)}else tone(300,.18,'sine',.06)}
+    NV.seen=X.n;
+    const vs=inG?s:0,os=1-vs,my=inG&&X.t===s&&can2(s)&&!S.res;
+    const msg=L?`<p class="slast ${L.h?'ok':'no'}"><b>${esc(nm2(L.p))}</b> atirou em ${nvCellName(L.c)}: ${L.sunk?`<b>afundou um ${NV_NAMES[L.L]||'navio'}!</b>`:L.h?'<b>acertou!</b> Atira de novo.':'água! Passou a vez.'}</p>`:'';
+    const left=k=>{const sh=nvShips(k),str=X.shots[1-k];return sh?sh.filter(a=>!a.every(x=>str[x]==='#')).length:5};
+    h=`<div class="sen">${msg}
+      <div class="panel nvbox"><p class="nvt"><b>${inG?'Mar de '+esc(nm2(os)):esc(nm2(os))}</b><span>${left(os)} navio${left(os)===1?'':'s'} restando</span></p>${nvGrid(X.shots[vs],S.res?nvShips(os):null,{click:my,last:L&&L.p===vs?L.c:-1})}
+      ${my?'<p class="dsmall c">Sua vez: toque numa casa para atirar</p>':''}</div>
+      <div class="panel nvbox"><p class="nvt"><b>${inG?'Seu mar':'Mar de '+esc(nm2(vs))}</b><span>${left(vs)} navio${left(vs)===1?'':'s'} restando</span></p>${nvGrid(X.shots[os],inG?nvShips(vs):S.res?nvShips(vs):null,{small:true,last:L&&L.p===os?L.c:-1})}</div></div>`;
+  }
+  stage.innerHTML=h;stage.dataset.k='naval';
+  const rn=$('#nvRnd');if(rn)rn.onclick=()=>{NV.draft=nvRandom();sfx.a();rNaval()};
+  const ok=$('#nvOk');if(ok)ok.onclick=()=>{if(!NV.draft)return;S.pd[me]=Object.assign({},S.pd[me],{nav:{g:X.id,ships:NV.draft}});sfx.join();commitPd()};
+  $$('#stage .nvc[data-c]').forEach(b=>b.onclick=()=>nvShoot(+b.dataset.c));
+  if(X.ph==='setup'){turn(null);say('Arrumem as frotas');return}
+  if(S.res){turn(S.res.w===seatSlot(0)?0:1);say('Fim de jogo');return}
+  turn(X.t);sayTurn2(X.t,`${youOr2(X.t)}: escolha onde atirar`,`Vez de ${nm2(X.t)}`);
+}
+
+/* ---------- JOGO DA MEMÓRIA (fotos da família ou figuras) ---------- */
+const IMG={};
+const imgOk=s=>typeof s==='string'&&s.length<40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
+function imgIn(d){if(!d||typeof d.id!=='string'||!/^[a-z0-9]{4,16}$/.test(d.id)||!imgOk(d.img))return;if(IMG[d.id])return;IMG[d.id]=d.img;if(S&&S.game==='memoria')render()}
+const MEM_ICONS=[
+ ['Sol','<circle cx="32" cy="32" r="12" fill="#ffbf1f"/><g stroke="#ffbf1f" stroke-width="5" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M13 51l6-6M45 19l6-6"/></g>'],
+ ['Lua','<path d="M40 8a24 24 0 1 0 16 38A20 20 0 0 1 40 8z" fill="#ffe58a" stroke="#1c1917" stroke-width="3"/>'],
+ ['Estrela','<path d="M32 6l7.6 16 17.4 2.3-12.8 12 3.3 17.2L32 45l-15.5 8.5 3.3-17.2L7 24.3l17.4-2.3z" fill="#ffd84d" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/>'],
+ ['Coração','<path d="M32 54S8 40 8 22a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 18-24 32-24 32z" fill="#ff4b3e" stroke="#1c1917" stroke-width="3"/>'],
+ ['Peixe','<path d="M8 32c10-14 28-14 40 0-12 14-30 14-40 0z" fill="#2f9ed8" stroke="#1c1917" stroke-width="3"/><path d="M48 32l10-9v18z" fill="#2f9ed8" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="29" r="3" fill="#1c1917"/>'],
+ ['Flor','<g fill="#ff8fc8" stroke="#1c1917" stroke-width="3"><circle cx="32" cy="16" r="9"/><circle cx="46" cy="28" r="9"/><circle cx="40" cy="44" r="9"/><circle cx="24" cy="44" r="9"/><circle cx="18" cy="28" r="9"/></g><circle cx="32" cy="32" r="8" fill="#ffd84d" stroke="#1c1917" stroke-width="3"/>'],
+ ['Bola','<circle cx="32" cy="32" r="24" fill="#fff" stroke="#1c1917" stroke-width="3"/><path d="M32 20l10 7-4 12H26l-4-12z" fill="#1c1917"/><path d="M32 8v12M42 27l13-4M38 39l8 11M26 39l-8 11M22 27L9 23" stroke="#1c1917" stroke-width="3"/>'],
+ ['Casa','<path d="M10 30L32 12l22 18v24H10z" fill="#ff8a1f" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="16" fill="#fff8e4" stroke="#1c1917" stroke-width="3"/>'],
+ ['Árvore','<rect x="28" y="38" width="8" height="18" fill="#a3622b" stroke="#1c1917" stroke-width="3"/><circle cx="32" cy="26" r="18" fill="#1fa34a" stroke="#1c1917" stroke-width="3"/>'],
+ ['Foguete','<path d="M32 6c10 8 12 22 8 34H24c-4-12-2-26 8-34z" fill="#d6dbe0" stroke="#1c1917" stroke-width="3"/><circle cx="32" cy="24" r="5" fill="#2f6bff" stroke="#1c1917" stroke-width="2"/><path d="M24 40l-8 10 10-2M40 40l8 10-10-2" fill="#ff4b3e" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><path d="M28 44l4 12 4-12" fill="#ffbf1f"/>'],
+ ['Sorvete','<path d="M22 32l10 26 10-26z" fill="#e0a35a" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="24" r="13" fill="#ff8fc8" stroke="#1c1917" stroke-width="3"/><circle cx="32" cy="10" r="4" fill="#ff4b3e"/>'],
+ ['Gato','<path d="M14 20l6-12 8 10h8l8-10 6 12v16a18 18 0 0 1-36 0z" fill="#ff8a1f" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><circle cx="25" cy="32" r="3" fill="#1c1917"/><circle cx="39" cy="32" r="3" fill="#1c1917"/><path d="M29 40h6l-3 3z" fill="#1c1917"/>']];
+const MM={draft:[],hostDone:{},gid:0,seen:-1,busy:false};
+const memPl=()=>local?[0,1]:S.memoria.pl.filter(i=>S.ids[i]);
+function newMemoria(){return{id:rid(),ph:'setup',pl:players(),pairs:8,photos:[],cards:[],owner:[],open:[],t:-1,miss:0,n:0,last:null}}
+function memStart(){
+  const X=S.memoria,np=Math.max(6,Math.min(10,X.pairs|0));
+  const faces=X.photos.slice(0,np).map(id=>'p:'+id);
+  const icons=MEM_ICONS.map((_,i)=>'i:'+i).sort(()=>Math.random()-.5);
+  while(faces.length<np)faces.push(icons.shift());
+  const deck=faces.concat(faces);for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  X.cards=deck;X.owner=Array(deck.length).fill(-1);X.open=[];X.pl=local?[0,1]:players();X.t=X.pl[Math.floor(Math.random()*X.pl.length)];X.ph='play';X.miss=0;X.n++;commit();
+}
+function memNext(X){const P=memPl(),k=P.indexOf(X.t);return P[(k+1)%P.length]}
+function memFlip(i){
+  const X=S.memoria;if(X.ph!=='play'||S.res||MM.busy)return;
+  if(!can(X.t)){if(!local)toast(`Calma! É a vez de ${nm(X.t)}.`);return}
+  if(X.owner[i]>=0||X.open.includes(i)||X.open.length>=2||X.miss)return;
+  X.open=X.open.concat(i);X.n++;X.last={p:X.t,k:'flip'};
+  if(X.open.length===2){
+    const[a,b]=X.open;
+    if(X.cards[a]===X.cards[b]){X.owner[a]=X.owner[b]=X.t;X.open=[];X.last={p:X.t,k:'pair'};
+      if(X.owner.every(o=>o>=0)){const P=memPl(),pts=P.map(p=>X.owner.filter(o=>o===p).length/2),best=Math.max(...pts),w=P.filter((p,k)=>pts[k]===best);setRes(w.length===1?w[0]:null,'memoria',w.length===1?`Achou ${best} pares.`:`Empate com ${best} pares.`,w.length===1?'':'Empate!',900)}}
+    else{X.miss=1;X.last={p:X.t,k:'miss'};const n=X.n;setTimeout(()=>memHide(n),1300)}
+  }
+  commit();
+}
+function memHide(n){const X=S&&S.memoria;if(!X||X.n!==n||!X.miss)return;X.open=[];X.miss=0;X.t=memNext(X);X.n++;commit()}
+setInterval(()=>{if(!S||S.game!=='memoria'||!S.memoria||!amHost)return;const X=S.memoria;if(X.miss){const k=X.id+'-'+X.n;MM.hostDone[k]=MM.hostDone[k]||Date.now();if(Date.now()-MM.hostDone[k]>3500)memHide(X.n)}},1000);
+function memFace(c){
+  if(typeof c!=='string')return'';
+  if(c.startsWith('p:')){const im=IMG[c.slice(2)];return im?`<img src="${im}" alt="">`:'<span class="mwait">carregando…</span>'}
+  const ic=MEM_ICONS[+c.slice(2)];return ic?`<svg viewBox="0 0 64 64" aria-label="${ic[0]}">${ic[1]}</svg>`:'';
+}
+async function memAddPhotos(files){
+  let n=0;const ids=[];
+  for(const f of [...files].slice(0,10-S.memoria.photos.length)){
+    const data=await new Promise(ok=>{if(!/^image\//.test(f.type)){ok('');return}const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),N=150;c.width=N;c.height=N;const g=c.getContext('2d'),s=Math.min(im.width,im.height);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.7))};im.onerror=()=>{URL.revokeObjectURL(u);ok('')};im.src=u});
+    if(!imgOk(data))continue;
+    const id=Math.random().toString(36).slice(2,10);IMG[id]=data;if(net&&net.putImg)net.putImg(id,data);ids.push(id);n++;
+  }
+  const X=S&&S.memoria;if(!X)return;
+  if(n){X.photos=X.photos.concat(ids).slice(0,10);X.pairs=Math.max(X.pairs,Math.min(10,X.photos.length));commit();toast(n===1?'Foto adicionada':`${n} fotos adicionadas`)}else toast('Nenhuma foto adicionada');
+}
+function rMem(){
+  const X=S.memoria,P=memPl();
+  if(MM.gid!==X.id){MM.gid=X.id;MM.seen=X.n}
+  let h='';
+  if(X.ph==='setup'){
+    h=`<div class="panel sbox"><h3 class="L c">Jogo da Memória</h3><p class="c">Use fotos da família como cartas! Sem fotos, entram figuras desenhadas.</p>
+      <div class="mthumbs">${X.photos.map(id=>`<span class="mth">${IMG[id]?`<img src="${IMG[id]}" alt="">`:'…'}</span>`).join('')}${X.photos.length<10?`<label class="mth add">+ fotos<input type="file" id="memFiles" accept="image/*" multiple hidden></label>`:''}</div>
+      <p class="dsmall c">${X.photos.length} de até 10 fotos · cada foto vira um par</p>
+      <div class="row"><span class="L">Pares:</span>${[6,8,10].map(n=>`<button class="chip${X.pairs===n?' sel':''}" data-pairs="${n}">${n}</button>`).join('')}</div>
+      <button class="btn" id="memGo">Embaralhar e começar</button></div>`;
+  }else{
+    const L=X.last,isNew=X.n!==MM.seen;
+    if(isNew&&L){if(L.k==='pair'){sfx.king();buzz(30)}else if(L.k==='miss')sfx.bad();else sfx.a()}
+    MM.seen=X.n;
+    const cols=X.cards.length>16?5:4;
+    h=`<div class="sen"><div class="mscore">${P.map(p=>`<span class="msp${X.t===p&&!S.res?' on':''}" style="--pc:${COL[p]}"><span class="av">${face(COL[p],'ok',p)}</span><b>${esc(nm(p))}</b><i class="L">${X.owner.filter(o=>o===p).length/2}</i></span>`).join('')}</div>
+      <div class="mgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${X.cards.map((c,i)=>{const up=X.owner[i]>=0||X.open.includes(i),own=X.owner[i];return `<button class="mcard${up?' up':''}${own>=0?' got':''}" data-i="${i}" style="${own>=0?`--pc:${COL[own]}`:''}" aria-label="Carta ${i+1}"><span class="mback">?</span><span class="mfront">${up?memFace(c):''}</span></button>`}).join('')}</div></div>`;
+  }
+  stage.innerHTML=h;stage.dataset.k='mem';
+  const fi=$('#memFiles');if(fi)fi.onchange=e=>{const f=[...e.target.files];e.target.value='';if(f&&f.length)memAddPhotos(f)};
+  $$('[data-pairs]').forEach(b=>b.onclick=()=>{X.pairs=+b.dataset.pairs;sfx.a();commit()});
+  const go=$('#memGo');if(go)go.onclick=()=>{if(!local&&!peerOn){toast('Tem jogador desconectado');return}sfx.join();memStart()};
+  $$('.mcard').forEach(b=>b.onclick=()=>memFlip(+b.dataset.i));
+  turn(null);
+  if(X.ph==='setup'){say('Escolham as cartas');return}
+  if(S.res){say('Fim de jogo');return}
+  say(X.miss?'Não é par…':!local&&X.t===me?'Sua vez: vire duas cartas':`Vez de ${nm(X.t)}`,!local&&X.t!==me);
 }
 
 /* ---------- RÁDIO: aperte e fale ---------- */
