@@ -481,6 +481,16 @@ button.nvc:active{background:#7cc8ef}
 .drpick{display:grid;gap:8px}.drpick .btn{margin:0}
 .drwait{width:70px;height:70px;margin:0 auto 8px;animation:qok 1s infinite}
 .drword{font-size:34px;margin:4px 0 8px;color:var(--p1)}
+#home .faces{position:relative;z-index:0;margin:14px 0 calc(clamp(150px,46vw,240px)*-.34);gap:clamp(8px,5vw,40px);pointer-events:none}
+#home .faces .kid{animation:peek .9s cubic-bezier(.3,1.5,.5,1) both,peekbob 3s ease-in-out .9s infinite}
+#home .faces .k1{--r:-5deg;transform-origin:70% 100%}#home .faces .k2{--r:5deg;transform-origin:30% 100%;animation-delay:.15s,1.05s}
+#home .faces .vs{align-self:flex-start;margin:6px 0 0}
+#home>.panel{position:relative;z-index:1}
+@keyframes peek{from{transform:translateY(60%) rotate(0)}to{transform:translateY(0) rotate(var(--r))}}
+@keyframes peekbob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-7px) rotate(calc(var(--r)*1.4))}}
+.credit{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 24px}.credit .note{margin:0;text-align:center}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:900;font-size:15px;border:3px solid var(--line);border-radius:99px;padding:8px 16px 8px 10px;box-shadow:0 4px 0 var(--line)}.wa svg{width:24px;height:24px}.wa:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.upd{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 8px 8px 14px;box-shadow:0 5px 0 var(--line);font-weight:900;width:max-content;max-width:94vw;animation:pop .4s}.upd .btn{width:auto;margin:0;padding:8px 14px}.upd[hidden]{display:none}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -520,7 +530,8 @@ button.nvc:active{background:#7cc8ef}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 23 · empates com placar da partida</p>
+  <div class="credit"><p class="note">versão <span id="appVer">24</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
 <!-- SALA -->
@@ -3027,6 +3038,20 @@ $('#instBtn').onclick=async()=>{
   openModal(`<h2>Instalar no iPhone</h2><p style="text-align:left">1. Toque no botão <b>Compartilhar</b> do Safari (o quadrado com a seta para cima).<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.</p><p>Pronto: o Duelo! vira um ícone e abre em tela cheia.</p><div class="row"><button class="btn" id="iOk">Entendi</button></div>`,'ui');$('#iOk').onclick=closeModal;
 };
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+/* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
+{
+  const APP_VER=24;let lastChk=0;
+  const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
+  const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
+  const chk=async()=>{
+    if(location.protocol!=='https:'||Date.now()-lastChk<20000)return;lastChk=Date.now();
+    try{const v=await fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json());
+      if((v.v|0)>APP_VER){if(!busy()&&$('#home').classList.contains('on'))doUpd();else{$('#upd').hidden=false}}}catch(e){}
+  };
+  $('#updBtn').onclick=doUpd;
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});addEventListener('pageshow',chk);addEventListener('focus',chk);
+  setInterval(chk,5*60000);setTimeout(chk,3000);
+}
 installUI();
 
 /* ---------- REAÇÕES ---------- */
