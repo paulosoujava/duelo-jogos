@@ -8,3 +8,4 @@ Site estático: basta publicar o `index.html` (Vercel, Netlify, GitHub Pages).
 
 - Batalha Naval
 - Jogo da Memória (com fotos da família)
+- Quiz (Brasil, ciências, bichos, mundo)

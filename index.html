@@ -452,6 +452,23 @@ button.nvc:active{background:#7cc8ef}
 .mcard.up .mback{transform:rotateY(180deg)}.mcard.up .mfront{transform:rotateY(0)}
 .mcard.got .mfront{border-color:var(--pc);box-shadow:0 4px 0 var(--pc),inset 0 0 0 3px var(--pc)}
 .mwait{font-size:11px;font-weight:800;color:var(--soft)}
+.a12{background:#8a5cf6}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,460px);margin:0 auto;font-size:20px}
+.qcat{border:3px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--card);font-weight:800;font-size:13px}
+.qleft{width:42px;height:42px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;background:var(--gold);color:#1c1917}
+.qbar{width:min(100%,460px);height:12px;margin:8px auto 0;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
+.qbar i{display:block;height:100%;background:var(--p1);transform-origin:left;animation:qbar linear forwards}
+@keyframes qbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.qq{width:min(100%,460px);margin:10px auto;font-size:20px;font-weight:800;text-align:center;line-height:1.3}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,460px);margin:0 auto}
+.qo{min-height:66px;border:3px solid var(--line);border-radius:16px;color:#fff;font:800 16px Nunito,system-ui,sans-serif;padding:8px;box-shadow:0 4px 0 var(--line);text-shadow:0 1px 0 rgba(0,0,0,.35);transition:transform .15s,opacity .2s}
+.qo:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.q0{background:#ff4b3e}.q1{background:#2f6bff}.q2{background:#e0a400}.q3{background:#1fa34a}
+.qo:disabled{opacity:.45}.qo.qpick{opacity:1;outline:4px solid var(--line);outline-offset:2px}
+.qo.ok{opacity:1;animation:qok .5s}.qo.ok::after{content:' ✓'}.qo.no{opacity:1;text-decoration:line-through}
+@keyframes qok{50%{transform:scale(1.08)}}
+.qwho{display:flex;justify-content:center;gap:6px;margin:10px 0}.qwho .av{width:34px;height:34px;opacity:.35;transition:.2s}.qwho .av.done{opacity:1;transform:translateY(-3px)}
+.qme{font-size:24px;margin:10px 0}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -474,7 +491,7 @@ button.nvc:active{background:#7cc8ef}
 <main id="home" class="view on">
   <header class="hero">
     <h1 class="logo">Duelo<span>!</span></h1>
-    <p class="sub">Doze jogos, até 10 jogadores, cada um no seu celular.</p>
+    <p class="sub">Treze jogos, até 10 jogadores, cada um no seu celular.</p>
   </header>
   <div class="faces" aria-hidden="true"><img class="kid k1" src="img/jogadora1.webp" alt="" width="427" height="440"><span class="vs">VS</span><img class="kid k2" src="img/jogadora2.webp" alt="" width="244" height="440"></div>
   <section class="panel">
@@ -491,7 +508,7 @@ button.nvc:active{background:#7cc8ef}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 17 · batalha naval e memória com fotos</p>
+  <p class="note" style="text-align:center">versão 18 · quiz</p>
 </main>
 
 <!-- SALA -->
@@ -526,6 +543,7 @@ button.nvc:active{background:#7cc8ef}
     <button class="game" data-g="camp"><span class="art a9"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#ffbf1f" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/><path d="M20 14h-8c0 8 4 12 9 12M44 14h8c0 8-4 12-9 12" fill="none" stroke="#1c1917" stroke-width="4"/><path d="M32 36v10M22 54h20l-3-8H25z" fill="#ffbf1f" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/></svg></span><span class="gt">Campeonato</span><span class="gd">Chaveamento sorteado em qualquer jogo de 2. Quem perde sai, quem ganha avança até a final.</span><span class="gx"></span><span class="gs" id="s-camp"></span></button>
     <button class="game" data-g="naval"><span class="art a10"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 40h52l-8 12H14z" fill="#8b97a8" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/><path d="M20 40V26h16v14M36 32h10v8" fill="#d6dbe0" stroke="#1c1917" stroke-width="4" stroke-linejoin="round"/><path d="M28 26V12l10 6-10 4" fill="#ff4b3e" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><path d="M4 58q6-4 12 0t12 0 12 0 12 0 8 0" fill="none" stroke="#fff" stroke-width="3"/></svg></span><span class="gt">Batalha Naval</span><span class="gd">Navios escondidos num mar 8×8. Acertou, atira de novo. Afunde a frota toda!</span><span class="gx"></span><span class="gs" id="s-naval"></span></button>
     <button class="game" data-g="memoria"><span class="art a11"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="12" width="26" height="36" rx="5" fill="#2f6bff" stroke="#1c1917" stroke-width="4" transform="rotate(-10 19 30)"/><rect x="30" y="14" width="26" height="36" rx="5" fill="#fff8e4" stroke="#1c1917" stroke-width="4" transform="rotate(8 43 32)"/><path d="M43 26c-4-5-11-1-7 5l7 6 7-6c4-6-3-10-7-5z" fill="#ff4b3e" stroke="#1c1917" stroke-width="2" transform="rotate(8 43 32)"/></svg></span><span class="gt">Memória</span><span class="gd">Ache os pares! Use fotos da família como cartas ou as figuras do jogo.</span><span class="gx"></span><span class="gs" id="s-memoria"></span></button>
+    <button class="game" data-g="quiz"><span class="art a12"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fff8e4" stroke="#1c1917" stroke-width="4"/><path d="M24 25a8 8 0 1 1 11 7c-2 1-3 3-3 5v2" fill="none" stroke="#1c1917" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="47" r="3.5" fill="#1c1917"/></svg></span><span class="gt">Quiz</span><span class="gd">Perguntas de Brasil, ciências, bichos e mundo. Quem responde certo mais rápido ganha mais pontos!</span><span class="gx"></span><span class="gs" id="s-quiz"></span></button>
   </section>
   <footer class="foot"><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
@@ -568,8 +586,8 @@ const mk=st=>({get(k,d){try{const v=st.getItem(k);return v?JSON.parse(v):d}catch
 let LS,SS;try{LS=mk(localStorage);SS=mk(sessionStorage)}catch(e){LS=SS={get:(k,d)=>d,set(){}}}
 const ART_URL='https://claude.ai/artifact/Cg5UZfm4NpQTAFUabdRpNj';
 const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f','#ff8a1f','#e05bb0','#8b5cf6','#14b8a6','#a3622b','#64748b'];
-const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória'};
-const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria'];
+const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória',quiz:'Quiz'};
+const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria','quiz'];
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
@@ -610,7 +628,7 @@ function face(col,mood,who){
 }
 
 /* ---------- estado compartilhado (sala de até 4) ---------- */
-const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria'];
+const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria','quiz'];
 const isMulti=g=>MULTI.includes(g);
 const myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
@@ -633,6 +651,7 @@ function valid(st){
   if(st.game==='stop'&&!(st.stop&&Array.isArray(st.stop.pl)&&Array.isArray(st.stop.cats)&&typeof st.stop.letter==='string'))return false;
   if(st.camp&&!(typeof st.camp==='object'&&Array.isArray(st.camp.rounds)&&Array.isArray(st.camp.pl)))st.camp=null;
   if(st.game==='camp'&&!st.camp)return false;
+  if(st.game==='quiz'&&!(st.quiz&&Array.isArray(st.quiz.list)&&Array.isArray(st.quiz.pts)&&Array.isArray(st.quiz.pl)&&st.quiz.list.every(q=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4)))return false;
   if(st.game==='memoria'&&!(st.memoria&&Array.isArray(st.memoria.cards)&&Array.isArray(st.memoria.owner)&&Array.isArray(st.memoria.open)&&Array.isArray(st.memoria.photos)&&st.memoria.photos.every(x=>typeof x==='string'&&/^[a-z0-9]{4,16}$/.test(x))))return false;
   if(st.game==='naval'&&!(st.naval&&Array.isArray(st.naval.shots)&&st.naval.shots.length===2&&st.naval.shots.every(x=>typeof x==='string'&&/^[.ox#]{64}$/.test(x))))return false;
   if(st.game==='senha'&&!(st.senha&&Array.isArray(st.senha.pl)&&Array.isArray(st.senha.ord)&&Array.isArray(st.senha.tgt)&&Array.isArray(st.senha.prog)&&Array.isArray(st.senha.tried)))return false;
@@ -860,7 +879,7 @@ function render(){
   if(!S)return;
   try{
     if(!S.game){if($('#modal').dataset.kind==='res')closeModal();show('lobby');renderLobby()}
-    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem})[S.game]()}
+    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem,quiz:rQuiz})[S.game]()}
     if(S.game!=='detetive')document.body.classList.remove('night');
     $('#restart').hidden=S.game==='camp'||(S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over');
     document.body.classList.toggle('spect',TWO.includes(S.game)&&!local&&pme()<0);
@@ -870,12 +889,12 @@ function render(){
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length>=2&&peerOn)};
-const gameOk=g=>g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
+const gameOk=g=>g==='quiz'?qzOk():g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
 function gameWhy(g){
   if(gameOk(g)&&TWO.includes(g)&&!local&&players().length>2)return '2 jogadores · escolham a dupla';
-  if(gameOk(g))return g==='memoria'?(local?'2 jogadores neste celular':'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
+  if(gameOk(g))return g==='quiz'?'2 a 10 jogadores':g==='memoria'?(local?'2 jogadores neste celular':'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
   if(g==='camp'&&players().length<3)return 'Precisa de 3 jogadores ou mais';
-  if((g==='stop'||g==='detetive'||g==='senha'||g==='camp')&&local)return 'Só online, cada um no seu celular';
+  if((g==='stop'||g==='detetive'||g==='senha'||g==='camp'||g==='quiz')&&local)return 'Só online, cada um no seu celular';
   const n=players().length;
   if(g==='detetive'&&n<4)return `Precisa de 4 jogadores (faltam ${4-n})`;
   if((g==='stop'||g==='ludo')&&n>4)return 'Só até 4 jogadores na sala';
@@ -907,7 +926,7 @@ function renderLobby(){
   $('#shareRow').hidden=!(navigator.share&&!inClaude());
   homeScores();rankUI();
 }
-const GT={memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
+const GT={quiz:'Quiz',memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
 function rankUI(){
   const box=$('#rank');if(!box||!S)return;
   const L=Object.values(S.rank||{}).filter(r=>r&&r.w>0).sort((a,b)=>b.w-a.w).slice(0,10);
@@ -922,8 +941,8 @@ function homeScores(){
 }
 function bar(){
   const g=S.game,multi=isMulti(g);
-  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria';
-  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria')return;
+  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz';
+  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz')return;
   if(multi){
     const P=(S[g]&&Array.isArray(S[g].pl)?S[g].pl:players()).filter(i=>S.ids[i]||local);
     const mb=$('#mbar');
@@ -985,6 +1004,7 @@ function newGame(g){
   if(g==='detetive'){S.detetive=newDetetive();DT.open=false}
   if(g==='senha')S.senha=newSenha();
   if(g==='naval')S.naval=newNaval();
+  if(g==='quiz'){const old=S.quiz;S.quiz=newQuiz();if(old){S.quiz.cat=old.cat||'mix';S.quiz.n=old.n||10}}
   if(g==='memoria'){const old=S.memoria;S.memoria=newMemoria();if(old&&Array.isArray(old.photos)){S.memoria.photos=old.photos.slice(0,10);S.memoria.pairs=old.pairs||8}}
   if(g==='camp'&&!(S.camp&&S.camp.champ<0))S.camp=campNew(TWO[0]);
 }
@@ -2395,6 +2415,185 @@ function rMem(){
   if(X.ph==='setup'){say('Escolham as cartas');return}
   if(S.res){say('Fim de jogo');return}
   say(X.miss?'Não é par…':!local&&X.t===me?'Sua vez: vire duas cartas':`Vez de ${nm(X.t)}`,!local&&X.t!==me);
+}
+
+/* ---------- QUIZ ---------- */
+const QZ_CATS={geral:'Geral',brasil:'Brasil',ciencia:'Ciências',bichos:'Bichos',mundo:'Mundo'};
+// [pergunta, certa, errada, errada, errada]
+const QZ_BANK={
+ geral:[
+  ['Quantos dias tem um ano bissexto?','366','365','364','367'],
+  ['Quantas horas tem um dia?','24','12','36','48'],
+  ['Qual é a cor que se forma misturando azul e amarelo?','Verde','Roxo','Laranja','Marrom'],
+  ['Quantos lados tem um hexágono?','6','5','7','8'],
+  ['Quantos minutos tem uma hora?','60','100','30','90'],
+  ['Qual é o resultado de 7 × 8?','56','54','48','64'],
+  ['Quantas cores tem o arco-íris?','7','5','6','9'],
+  ['Em que mês se comemora o Natal?','Dezembro','Novembro','Janeiro','Outubro'],
+  ['Quantas letras tem o alfabeto português atual?','26','23','24','28'],
+  ['Qual instrumento tem teclas brancas e pretas?','Piano','Violão','Bateria','Flauta'],
+  ['Quantos jogadores um time de futebol tem em campo?','11','10','9','12'],
+  ['Qual é a metade de 150?','75','70','65','80'],
+  ['Quantos meses do ano têm 31 dias?','7','6','5','8'],
+  ['Qual é o número romano para 10?','X','V','L','C'],
+  ['Quanto é 12 × 12?','144','124','132','156'],
+  ['Qual peça do xadrez só anda em L?','Cavalo','Bispo','Torre','Rei'],
+  ['Quantas casas tem um tabuleiro de xadrez?','64','81','49','100'],
+  ['Qual é o maior número de dois algarismos?','99','90','98','100'],
+ ],
+ brasil:[
+  ['Qual é a capital do Brasil?','Brasília','Rio de Janeiro','São Paulo','Salvador'],
+  ['Em que ano o Brasil declarou a independência?','1822','1500','1889','1888'],
+  ['Qual é a capital de Santa Catarina?','Florianópolis','Joinville','Blumenau','Chapecó'],
+  ['Quantos estados tem o Brasil?','26','27','25','24'],
+  ['Qual é o maior estado do Brasil em área?','Amazonas','Pará','Mato Grosso','Bahia'],
+  ['Quantas Copas do Mundo de futebol masculino o Brasil já ganhou?','5','4','6','3'],
+  ['Em que ano Pedro Álvares Cabral chegou ao Brasil?','1500','1492','1530','1600'],
+  ['Qual é a capital da Bahia?','Salvador','Recife','Fortaleza','Ilhéus'],
+  ['Qual é o maior rio do Brasil em volume de água?','Amazonas','São Francisco','Paraná','Tietê'],
+  ['Qual cidade é famosa pelas Cataratas do Iguaçu?','Foz do Iguaçu','Curitiba','Campo Grande','Cuiabá'],
+  ['Quem assinou a Lei Áurea, que aboliu a escravidão?','Princesa Isabel','Dom Pedro I','Tiradentes','Getúlio Vargas'],
+  ['Qual é a capital do Rio Grande do Sul?','Porto Alegre','Pelotas','Caxias do Sul','Santa Maria'],
+  ['Quais são as cores da bandeira do Brasil?','Verde, amarelo, azul e branco','Verde, amarelo e vermelho','Azul, branco e vermelho','Verde, branco e preto'],
+  ['Qual festa típica tem quadrilha e fogueira?','Festa Junina','Carnaval','Oktoberfest','Réveillon'],
+  ['Em qual cidade fica a estátua do Cristo Redentor?','Rio de Janeiro','São Paulo','Salvador','Belo Horizonte'],
+  ['Qual é a moeda do Brasil?','Real','Peso','Cruzeiro','Dólar'],
+  ['Qual é a capital de Minas Gerais?','Belo Horizonte','Uberlândia','Juiz de Fora','Ouro Preto'],
+  ['Em que cidade de Santa Catarina acontece a famosa Oktoberfest?','Blumenau','Lages','Itajaí','Criciúma'],
+ ],
+ ciencia:[
+  ['Qual planeta é conhecido como Planeta Vermelho?','Marte','Júpiter','Vênus','Saturno'],
+  ['Qual é o maior planeta do Sistema Solar?','Júpiter','Saturno','Terra','Netuno'],
+  ['A água ferve a quantos graus Celsius ao nível do mar?','100','90','80','120'],
+  ['Qual gás as plantas absorvem do ar para fazer fotossíntese?','Gás carbônico','Oxigênio','Hélio','Nitrogênio'],
+  ['Quantos ossos tem o corpo de um adulto, aproximadamente?','206','150','300','106'],
+  ['Qual é o órgão que bombeia o sangue?','Coração','Pulmão','Fígado','Rim'],
+  ['Qual é a estrela mais próxima da Terra?','O Sol','Sirius','Alfa Centauri','Estrela Polar'],
+  ['Qual é a fórmula química da água?','H₂O','CO₂','O₂','NaCl'],
+  ['Quantos planetas tem o Sistema Solar?','8','9','7','10'],
+  ['Qual planeta tem os anéis mais famosos?','Saturno','Marte','Mercúrio','Vênus'],
+  ['Quanto tempo a Terra leva para dar uma volta completa em torno do Sol?','Cerca de 365 dias','24 horas','30 dias','7 dias'],
+  ['Qual é o maior órgão do corpo humano?','A pele','O fígado','O cérebro','O intestino'],
+  ['A água congela a quantos graus Celsius?','0','10','-10','4'],
+  ['Qual planeta é o mais próximo do Sol?','Mercúrio','Vênus','Terra','Marte'],
+  ['Quantos dentes tem um adulto, com os sisos?','32','28','30','36'],
+  ['Qual vitamina o corpo produz com a luz do sol?','Vitamina D','Vitamina C','Vitamina A','Vitamina B12'],
+  ['Como se chama o satélite natural da Terra?','Lua','Fobos','Europa','Titã'],
+  ['Qual sentido usamos com o nariz?','Olfato','Paladar','Tato','Audição'],
+ ],
+ bichos:[
+  ['Qual é o maior animal do mundo?','Baleia-azul','Elefante','Tubarão-baleia','Girafa'],
+  ['Quantas patas tem uma aranha?','8','6','10','4'],
+  ['Quantas patas tem um inseto?','6','8','4','10'],
+  ['Qual é o animal terrestre mais rápido?','Guepardo','Leão','Cavalo','Avestruz'],
+  ['O que a lagarta vira depois do casulo?','Borboleta','Abelha','Besouro','Libélula'],
+  ['Qual animal é conhecido como o rei da selva?','Leão','Tigre','Elefante','Gorila'],
+  ['A baleia é um…','Mamífero','Peixe','Réptil','Anfíbio'],
+  ['Qual destes animais é um anfíbio?','Sapo','Lagarto','Cobra','Tartaruga'],
+  ['Qual ave não voa e vive na Antártida?','Pinguim','Gaivota','Albatroz','Coruja'],
+  ['Qual é o animal mais alto do mundo?','Girafa','Elefante','Camelo','Avestruz'],
+  ['Qual animal produz o mel?','Abelha','Vespa','Formiga','Borboleta'],
+  ['Qual destes é o maior felino do mundo?','Tigre','Onça-pintada','Leopardo','Lince'],
+  ['O tubarão é um…','Peixe','Mamífero','Réptil','Anfíbio'],
+  ['Quantos corações tem um polvo?','3','1','2','4'],
+  ['Qual destes animais é símbolo do Pantanal e o maior felino das Américas?','Onça-pintada','Puma','Jaguatirica','Leão'],
+  ['Qual animal muda de cor para se camuflar?','Camaleão','Iguana','Jacaré','Tartaruga'],
+  ['O morcego é um…','Mamífero','Ave','Inseto','Réptil'],
+  ['Qual é o filhote da vaca?','Bezerro','Potro','Cabrito','Leitão'],
+ ],
+ mundo:[
+  ['Qual é a capital da França?','Paris','Lyon','Roma','Madri'],
+  ['Qual é o maior oceano do mundo?','Pacífico','Atlântico','Índico','Ártico'],
+  ['Em qual país ficam as pirâmides de Gizé?','Egito','México','Peru','Grécia'],
+  ['Qual é a capital da Argentina?','Buenos Aires','Montevidéu','Santiago','Córdoba'],
+  ['Qual é o país com a maior população do mundo hoje?','Índia','China','Estados Unidos','Indonésia'],
+  ['Qual é a montanha mais alta do mundo?','Everest','Aconcágua','K2','Kilimanjaro'],
+  ['Qual é o maior país do mundo em área?','Rússia','Canadá','China','Brasil'],
+  ['Em qual cidade fica a Torre Eiffel?','Paris','Londres','Berlim','Bruxelas'],
+  ['Qual é a capital do Japão?','Tóquio','Osaka','Pequim','Seul'],
+  ['Qual é o maior país da América do Sul?','Brasil','Argentina','Peru','Colômbia'],
+  ['Qual é o idioma oficial de Portugal?','Português','Espanhol','Galego','Francês'],
+  ['Qual é o maior deserto quente do mundo?','Saara','Atacama','Gobi','Kalahari'],
+  ['Em qual país fica a cidade de Roma?','Itália','Espanha','Grécia','França'],
+  ['Qual é a capital dos Estados Unidos?','Washington','Nova York','Los Angeles','Chicago'],
+  ['Qual destes países fica na América do Sul?','Chile','México','Cuba','Panamá'],
+  ['Qual é o país do canguru?','Austrália','Nova Zelândia','África do Sul','Índia'],
+  ['Qual é a capital da Inglaterra?','Londres','Manchester','Dublin','Liverpool'],
+  ['Em qual continente fica o Egito?','África','Ásia','Europa','Oceania'],
+ ]};
+const QZ_T=15000,QZ_REV=3800;
+const QZ={gid:0,shown:{},hostQ:{},hostR:{},tick:0,sel:-1};
+function newQuiz(){return{id:rid(),ph:'setup',cat:'mix',n:10,pl:players(),list:[],i:0,pts:Array(MAXP).fill(0),last:Array(MAXP).fill(-1),k:0}}
+function qzOk(){return !local&&players().length>=2&&peerOn}
+function qzBuild(cat,n){
+  const pool=[];Object.keys(QZ_BANK).forEach(c=>{if(cat==='mix'||cat===c)QZ_BANK[c].forEach(q=>pool.push([c].concat(q)))});
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  return pool.slice(0,n).map(([c,q,...o])=>{const ord=[0,1,2,3].sort(()=>Math.random()-.5);return{c,q,o:ord.map(k=>o[k]),a:ord.indexOf(0)}});
+}
+function qzStart(){const X=S.quiz;X.list=qzBuild(X.cat,X.n);X.pl=players();X.i=0;X.ph='q';X.pts=Array(MAXP).fill(0);X.last=Array(MAXP).fill(-1);X.k++;commit()}
+const qzAns=(p,X)=>{const d=S.pd[p]&&S.pd[p].qz;return d&&d.g===X.id&&d.i===X.i&&d.k===X.k?d:null};
+function qzPick(o){
+  const X=S.quiz;if(X.ph!=='q'||me<0||!X.pl.includes(me)||qzAns(me,X))return;
+  const key=X.id+'-'+X.i,t0=QZ.shown[key]||performance.now(),ms=Math.max(0,Math.min(QZ_T,Math.round(performance.now()-t0)));
+  S.pd[me]=Object.assign({},S.pd[me],{qz:{g:X.id,i:X.i,k:X.k,a:o,ms}});sfx.a();buzz(15);commitPd();
+}
+function qzReveal(){
+  const X=S.quiz,Q=X.list[X.i];if(!Q)return;
+  X.last=Array(MAXP).fill(-1);
+  X.pl.forEach(p=>{const d=qzAns(p,X);if(d&&d.a===Q.a){const g=500+Math.round(500*(1-d.ms/QZ_T));X.pts[p]+=g;X.last[p]=g}else X.last[p]=d?0:-2});
+  X.ph='rev';X.k++;commit();
+}
+function qzNext(){
+  const X=S.quiz;
+  if(X.i+1>=X.list.length){
+    X.ph='end';X.k++;
+    const best=Math.max(...X.pl.map(p=>X.pts[p])),w=X.pl.filter(p=>X.pts[p]===best);
+    setRes(w.length===1?w[0]:null,'quiz',w.length===1?`${best} pontos!`:`Empate com ${best} pontos.`,w.length===1?'':'Empate!',900);
+    commit();return;
+  }
+  X.i++;X.ph='q';X.k++;commit();
+}
+setInterval(()=>{
+  if(!S||S.game!=='quiz'||!S.quiz)return;const X=S.quiz,key=X.id+'-'+X.k;
+  if(X.ph==='q'){
+    const sk=X.id+'-'+X.i;if(!QZ.shown[sk])QZ.shown[sk]=performance.now();
+    const left=Math.max(0,Math.ceil((QZ_T-(performance.now()-QZ.shown[sk]))/1000)),el=$('#qzLeft');if(el)el.textContent=left;
+  }
+  if(!amHost||S.res)return;
+  if(X.ph==='q'){QZ.hostQ[key]=QZ.hostQ[key]||Date.now();const P=X.pl.filter(p=>S.ids[p]&&online[p]);if(P.every(p=>qzAns(p,X))||Date.now()-QZ.hostQ[key]>QZ_T+1200)qzReveal()}
+  else if(X.ph==='rev'){QZ.hostR[key]=QZ.hostR[key]||Date.now();if(Date.now()-QZ.hostR[key]>QZ_REV)qzNext()}
+},250);
+function rQuiz(){
+  const X=S.quiz,P=X.pl.filter(p=>S.ids[p]);let h='';
+  if(QZ.gid!==X.id){QZ.gid=X.id;QZ.shown={}}
+  const board=`<div class="mscore">${P.slice().sort((a,b)=>X.pts[b]-X.pts[a]).map(p=>`<span class="msp" style="--pc:${COL[p]}"><span class="av">${face(COL[p],'ok',p)}</span><b>${esc(nm(p))}</b><i class="L">${X.pts[p]}</i></span>`).join('')}</div>`;
+  if(X.ph==='setup'){
+    h=`<div class="panel sbox"><h3 class="L c">Quiz</h3><p class="c">Todo mundo responde ao mesmo tempo. Acertar rápido vale mais pontos!</p>
+      <div class="row"><span class="L">Tema:</span></div><div class="row">${[['mix','Misturado']].concat(Object.entries(QZ_CATS)).map(([k,v])=>`<button class="chip${X.cat===k?' sel':''}" data-qcat="${k}">${v}</button>`).join('')}</div>
+      <div class="row"><span class="L">Perguntas:</span>${[5,10,15].map(n=>`<button class="chip${X.n===n?' sel':''}" data-qn="${n}">${n}</button>`).join('')}</div>
+      <button class="btn" id="qzGo">Começar o quiz</button></div>`;
+  }else if(X.ph==='q'||X.ph==='rev'){
+    const Q=X.list[X.i],sk=X.id+'-'+X.i;if(X.ph==='q'&&!QZ.shown[sk])QZ.shown[sk]=performance.now();
+    const mine=qzAns(me,X),el=performance.now()-(QZ.shown[sk]||performance.now()),rev=X.ph==='rev';
+    const mineRev=rev?S.pd[me]&&S.pd[me].qz&&S.pd[me].qz.g===X.id&&S.pd[me].qz.i===X.i?S.pd[me].qz.a:-1:mine?mine.a:-1;
+    h=`<div class="sen"><div class="qhead"><span class="L">${X.i+1}/${X.list.length}</span><span class="qcat">${QZ_CATS[Q.c]||''}</span>${rev?'':`<span class="qleft L" id="qzLeft">${Math.max(0,Math.ceil((QZ_T-el)/1000))}</span>`}</div>
+      ${rev?'':`<div class="qbar"><i style="animation-duration:${QZ_T}ms;animation-delay:-${Math.round(el)}ms"></i></div>`}
+      <div class="panel qq">${esc(Q.q)}</div>
+      <div class="qopts">${Q.o.map((o,k)=>`<button class="qo q${k}${mineRev===k?' qpick':''}${rev&&k===Q.a?' ok':''}${rev&&mineRev===k&&k!==Q.a?' no':''}" data-o="${k}"${rev||mine?' disabled':''}>${esc(o)}</button>`).join('')}</div>
+      ${rev?`<p class="c qme L">${X.last[me]>0?`Acertou! +${X.last[me]}`:X.last[me]===0?'Errou!':'Não respondeu'}</p>`:`<div class="qwho">${P.map(p=>`<span class="av${qzAns(p,X)?' done':''}" title="${esc(nm(p))}">${face(COL[p],qzAns(p,X)?'happy':'ok',p)}</span>`).join('')}</div>`}
+      ${board}</div>`;
+    if(rev&&QZ.tick!==X.k){QZ.tick=X.k;X.last[me]>0?(sfx.king(),buzz(30)):sfx.bad()}
+  }else h=`<div class="sen">${board}</div>`;
+  stage.innerHTML=h;stage.dataset.k='quiz';
+  $$('[data-qcat]').forEach(b=>b.onclick=()=>{X.cat=b.dataset.qcat;sfx.a();commit()});
+  $$('[data-qn]').forEach(b=>b.onclick=()=>{X.n=+b.dataset.qn;sfx.a();commit()});
+  const go=$('#qzGo');if(go)go.onclick=()=>{if(!qzOk()){toast('Tem jogador desconectado');return}sfx.join();qzStart()};
+  $$('.qo').forEach(b=>b.onclick=()=>qzPick(+b.dataset.o));
+  turn(null);
+  if(X.ph==='setup')say('Escolham o tema');
+  else if(S.res||X.ph==='end')say('Fim do quiz');
+  else if(X.ph==='rev')say('Resposta certa!');
+  else say(qzAns(me,X)?'Esperando os outros…':'Responda rápido!',!!qzAns(me,X));
 }
 
 /* ---------- RÁDIO: aperte e fale ---------- */
