@@ -520,7 +520,7 @@ button.nvc:active{background:#7cc8ef}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 19 · quiz e desenha e adivinha</p>
+  <p class="note" style="text-align:center">versão 20 · batalha naval no mesmo celular</p>
 </main>
 
 <!-- SALA -->
@@ -2291,8 +2291,9 @@ function nvHostTick(){
   if(X.ph==='setup'&&nvShips(0)&&nvShips(1)){NV.hostDone[k]=1;X.ph='play';commit()}
 }
 setInterval(nvHostTick,800);
+const nvSeat=()=>{const X=S.naval;if(!local)return pme();return X.ph==='setup'?(nvShips(0)?1:0):X.t};
 function nvShoot(c){
-  const X=S.naval,s=pme();if(X.ph!=='play'||S.res||X.t!==s||!can2(s))return;
+  const X=S.naval,s=nvSeat();if(X.ph!=='play'||S.res||X.t!==s||!can2(s))return;
   const str=X.shots[s];if(str[c]!=='.')return;
   const ships=nvShips(1-s);if(!ships){toast('O mar do adversário ainda não chegou, tente de novo');return}
   const ship=ships.find(a=>a.includes(c));let arr=str.split('');
@@ -2314,9 +2315,16 @@ function nvGrid(str,ships,opts){
   return h+'</div>';
 }
 function rNaval(){
-  const X=S.naval,s=pme(),inG=s===0||s===1;
-  if(NV.gid!==X.id){NV.gid=X.id;NV.draft=null;NV.seen=X.n}
+  const X=S.naval,s=nvSeat(),inG=s===0||s===1;
+  if(NV.gid!==X.id){NV.gid=X.id;NV.draft=null;NV.seen=X.n;NV.vis=-1}
   let h='';
+  if(local&&!S.res&&NV.vis!==s){
+    const L=X.last,miss=X.ph==='play'&&L&&!L.h;
+    stage.innerHTML=`<div class="panel sbox c nvcover">${miss?`<p class="slast no"><b>${esc(nm2(L.p))}</b> atirou em ${nvCellName(L.c)}: água!</p>`:''}<div class="drwait">${face(COL2[s],'happy',seatSlot(s))}</div><h3 class="L">Passe o celular para ${esc(nm2(s))}</h3><p>${X.ph==='setup'?'Hora de arrumar a frota. O outro jogador não pode olhar!':'Sua vez de atirar. Nada de espiar o mar do outro!'}</p><button class="btn" id="nvVis">Sou ${esc(nm2(s))}, pode mostrar</button></div>`;
+    stage.dataset.k='naval-cover';
+    $('#nvVis').onclick=()=>{NV.vis=s;sfx.a();rNaval()};
+    turn(s);say(`Vez de ${nm2(s)}`);return;
+  }
   if(X.ph==='setup'){
     const mine=inG?nvShips(s):null,ready=[0,1].filter(k=>nvShips(k)).length;
     if(!inG)h=`<div class="panel sbox c"><h3 class="L">Posicionando os navios…</h3><p>${esc(nm2(0))} e ${esc(nm2(1))} estão arrumando a frota.</p><p class="dsmall">${ready} de 2 prontos</p></div>`;
@@ -2335,13 +2343,13 @@ function rNaval(){
     const msg=L?`<p class="slast ${L.h?'ok':'no'}"><b>${esc(nm2(L.p))}</b> atirou em ${nvCellName(L.c)}: ${L.sunk?`<b>afundou um ${NV_NAMES[L.L]||'navio'}!</b>`:L.h?'<b>acertou!</b> Atira de novo.':'água! Passou a vez.'}</p>`:'';
     const left=k=>{const sh=nvShips(k),str=X.shots[1-k];return sh?sh.filter(a=>!a.every(x=>str[x]==='#')).length:5};
     h=`<div class="sen">${msg}
-      <div class="panel nvbox"><p class="nvt"><b>${inG?'Mar de '+esc(nm2(os)):esc(nm2(os))}</b><span>${left(os)} navio${left(os)===1?'':'s'} restando</span></p>${nvGrid(X.shots[vs],S.res?nvShips(os):null,{click:my,last:L&&L.p===vs?L.c:-1})}
+      <div class="panel nvbox"><p class="nvt"><b>${'Mar de '+esc(nm2(os))}</b><span>${left(os)} navio${left(os)===1?'':'s'} restando</span></p>${nvGrid(X.shots[vs],S.res?nvShips(os):null,{click:my,last:L&&L.p===vs?L.c:-1})}
       ${my?'<p class="dsmall c">Sua vez: toque numa casa para atirar</p>':''}</div>
-      <div class="panel nvbox"><p class="nvt"><b>${inG?'Seu mar':'Mar de '+esc(nm2(vs))}</b><span>${left(vs)} navio${left(vs)===1?'':'s'} restando</span></p>${nvGrid(X.shots[os],inG?nvShips(vs):S.res?nvShips(vs):null,{small:true,last:L&&L.p===os?L.c:-1})}</div></div>`;
+      <div class="panel nvbox"><p class="nvt"><b>${inG&&!local?'Seu mar':'Mar de '+esc(nm2(vs))}</b><span>${left(vs)} navio${left(vs)===1?'':'s'} restando</span></p>${nvGrid(X.shots[os],inG?nvShips(vs):S.res?nvShips(vs):null,{small:true,last:L&&L.p===os?L.c:-1})}</div></div>`;
   }
   stage.innerHTML=h;stage.dataset.k='naval';
   const rn=$('#nvRnd');if(rn)rn.onclick=()=>{NV.draft=nvRandom();sfx.a();rNaval()};
-  const ok=$('#nvOk');if(ok)ok.onclick=()=>{if(!NV.draft)return;S.pd[me]=Object.assign({},S.pd[me],{nav:{g:X.id,ships:NV.draft}});sfx.join();commitPd()};
+  const ok=$('#nvOk');if(ok)ok.onclick=()=>{if(!NV.draft)return;if(local){const sl=seatSlot(s);S.pd[sl]=Object.assign({},S.pd[sl],{nav:{g:X.id,ships:NV.draft},v:(S.pd[sl].v|0)+1});NV.draft=null;sfx.join();if(nvShips(0)&&nvShips(1))X.ph='play';commit();return}S.pd[me]=Object.assign({},S.pd[me],{nav:{g:X.id,ships:NV.draft}});sfx.join();commitPd()};
   $$('#stage .nvc[data-c]').forEach(b=>b.onclick=()=>nvShoot(+b.dataset.c));
   if(X.ph==='setup'){turn(null);say('Arrumem as frotas');return}
   if(S.res){turn(S.res.w===seatSlot(0)?0:1);say('Fim de jogo');return}
