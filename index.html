@@ -533,6 +533,10 @@ body.tv #play.on{animation:none}
 .tvhow{max-width:640px;text-align:left;font-size:clamp(18px,2vw,26px)}.tvhow .L{font-size:1.4em;margin:0 0 6px;text-align:center}.tvhow ol{margin:0;padding-left:1.3em;display:grid;gap:4px}.tvhow .tvcode{font-size:1.2em}
 .tvpl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}.tvpl .tvp{display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:99px;padding:4px 16px 4px 4px;background:var(--card);font-weight:900;font-size:22px;animation:pop .4s}.tvpl .tvp .av{width:44px;height:44px}
 .tvhint{font-size:clamp(22px,2.4vw,34px);margin:4px 0}
+.a15{background:#8fd3ff}
+.grw{position:relative;width:min(100%,460px);margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.grcv{display:block;width:100%;aspect-ratio:360/520;border:4px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);touch-action:none;background:#8fd3ff}
+.grov{position:absolute;left:8%;right:8%;top:22%;background:var(--card);border:4px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line);padding:16px;text-align:center;animation:pop .35s}.grov .L{font-size:30px;margin:0}.grov p{margin:6px 0}.grov .btn{margin-top:8px}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -555,7 +559,7 @@ body.tv #play.on{animation:none}
 <main id="home" class="view on">
   <header class="hero">
     <h1 class="logo">Duelo<span>!</span></h1>
-    <p class="sub">Quinze jogos, até 10 jogadores, cada um no seu celular.</p>
+    <p class="sub">Dezesseis jogos, até 10 jogadores, cada um no seu celular.</p>
   </header>
   <div class="faces" aria-hidden="true"><img class="kid k1" src="img/jogadora1.webp" alt="" width="427" height="440"><span class="vs">VS</span><img class="kid k2" src="img/jogadora2.webp" alt="" width="244" height="440"></div>
   <section class="panel">
@@ -573,7 +577,7 @@ body.tv #play.on{animation:none}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">27</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">28</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -612,6 +616,7 @@ body.tv #play.on{animation:none}
     <button class="game" data-g="quiz"><span class="art a12"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="#fff8e4" stroke="#1c1917" stroke-width="4"/><path d="M24 25a8 8 0 1 1 11 7c-2 1-3 3-3 5v2" fill="none" stroke="#1c1917" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="47" r="3.5" fill="#1c1917"/></svg></span><span class="gt">Quiz</span><span class="gd">Perguntas de Brasil, ciências, bichos e mundo. Quem responde certo mais rápido ganha mais pontos!</span><span class="gx"></span><span class="gs" id="s-quiz"></span></button>
     <button class="game" data-g="desenho"><span class="art a13"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="48" height="38" rx="5" fill="#fffdf6" stroke="#1c1917" stroke-width="4"/><path d="M16 38c6-14 10-14 14-4s8 8 12-8" fill="none" stroke="#ff4b3e" stroke-width="4" stroke-linecap="round"/><path d="M40 52l14-22 5 3-14 22-6 2z" fill="#ffbf1f" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/></svg></span><span class="gt">Desenha e Adivinha</span><span class="gd">Um desenha no celular e os outros tentam adivinhar o que é. Vale rir dos desenhos!</span><span class="gx"></span><span class="gs" id="s-desenho"></span></button>
     <button class="game" data-g="truco"><span class="art a14"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="26" height="38" rx="5" fill="#fffaf0" stroke="#1c1917" stroke-width="4" transform="rotate(-12 21 33)"/><rect x="30" y="12" width="26" height="38" rx="5" fill="#fffaf0" stroke="#1c1917" stroke-width="4" transform="rotate(10 43 31)"/><path d="M43 22c-3 4-7 6-7 10a4 4 0 0 0 7 2l-2 6h4l-2-6a4 4 0 0 0 7-2c0-4-4-6-7-10z" fill="#1c1917" transform="rotate(10 43 31)"/><text x="14" y="30" font-family="Lilita One,sans-serif" font-size="13" fill="#ff4b3e" transform="rotate(-12 21 33)">3</text></svg></span><span class="gt">Truco</span><span class="gd">Truco paulista com vira e manilha. Um contra um ou dupla contra dupla. TRUCO, ladrão!</span><span class="gx"></span><span class="gs" id="s-truco"></span></button>
+    <button class="game" data-g="grita"><span class="art a15"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="36" rx="17" ry="14" fill="#fff" stroke="#1c1917" stroke-width="4"/><circle cx="31" cy="19" r="5" fill="#ff4b3e" stroke="#1c1917" stroke-width="3"/><path d="M45 33l12 4-12 5z" fill="#ffbf1f" stroke="#1c1917" stroke-width="3" stroke-linejoin="round"/><circle cx="38" cy="31" r="2.6" fill="#1c1917"/><path d="M8 14l6 5M5 24h7M10 6l5 7" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="gt">Grita Galinha</span><span class="gd">A galinha voa com a sua voz! Pó, pópó, pópópó… passe entre as cercas sem bater.</span><span class="gx"></span><span class="gs" id="s-grita"></span></button>
   </section>
   <footer class="foot"><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
@@ -666,8 +671,8 @@ const mk=st=>({get(k,d){try{const v=st.getItem(k);return v?JSON.parse(v):d}catch
 let LS,SS;try{LS=mk(localStorage);SS=mk(sessionStorage)}catch(e){LS=SS={get:(k,d)=>d,set(){}}}
 const ART_URL='https://claude.ai/artifact/Cg5UZfm4NpQTAFUabdRpNj';
 const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f','#ff8a1f','#e05bb0','#8b5cf6','#14b8a6','#a3622b','#64748b'];
-const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória',quiz:'Quiz',desenho:'Desenha e Adivinha',truco:'Truco'};
-const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria','quiz','desenho','truco'];
+const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória',quiz:'Quiz',desenho:'Desenha e Adivinha',truco:'Truco',grita:'Grita Galinha'};
+const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria','quiz','desenho','truco','grita'];
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
@@ -708,7 +713,7 @@ function face(col,mood,who){
 }
 
 /* ---------- estado compartilhado (sala de até 4) ---------- */
-const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria','quiz','desenho','truco'];
+const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria','quiz','desenho','truco','grita'];
 const isMulti=g=>MULTI.includes(g);
 const myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
@@ -731,6 +736,7 @@ function valid(st){
   if(st.game==='stop'&&!(st.stop&&Array.isArray(st.stop.pl)&&Array.isArray(st.stop.cats)&&typeof st.stop.letter==='string'))return false;
   if(st.camp&&!(typeof st.camp==='object'&&Array.isArray(st.camp.rounds)&&Array.isArray(st.camp.pl)))st.camp=null;
   if(st.game==='camp'&&!st.camp)return false;
+  if(st.game==='grita'&&!(st.grita&&Array.isArray(st.grita.pl)&&Array.isArray(st.grita.sc)))return false;
   if(st.game==='truco'&&!(st.truco&&Array.isArray(st.truco.seats)&&Array.isArray(st.truco.sc)&&Array.isArray(st.truco.pick)&&(!st.truco.m||(Array.isArray(st.truco.m.h)&&st.truco.m.h.every(a=>Array.isArray(a)&&a.every(trOkCard))&&trOkCard(st.truco.m.vira)&&Array.isArray(st.truco.m.table)&&Array.isArray(st.truco.m.vz)))))return false;
   if(st.game==='desenho'&&!(st.draw&&Array.isArray(st.draw.order)&&Array.isArray(st.draw.pts)&&Array.isArray(st.draw.pl)))return false;
   if(st.game==='quiz'&&!(st.quiz&&Array.isArray(st.quiz.list)&&Array.isArray(st.quiz.pts)&&Array.isArray(st.quiz.pl)&&st.quiz.list.every(q=>q&&typeof q.q==='string'&&Array.isArray(q.o)&&q.o.length===4)))return false;
@@ -1010,7 +1016,7 @@ function render(){
   if(!S)return;
   try{
     if(!S.game){if($('#modal').dataset.kind==='res')closeModal();if(tvMode)show('tvwait');else{show('lobby');renderLobby()}}
-    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem,quiz:rQuiz,desenho:rDraw,truco:rTruco})[S.game]()}
+    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem,quiz:rQuiz,desenho:rDraw,truco:rTruco,grita:()=>rGrita()})[S.game]()}
     if(S.game!=='detetive')document.body.classList.remove('night');
     $('#restart').hidden=S.game==='camp'||(S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over');
     document.body.classList.toggle('spect',TWO.includes(S.game)&&!local&&pme()<0);
@@ -1020,10 +1026,10 @@ function render(){
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length>=2&&peerOn)};
-const gameOk=g=>g==='truco'?(local||(players().length>=2&&peerOn)):g==='desenho'?drOk():g==='quiz'?qzOk():g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
+const gameOk=g=>g==='grita'?grOk():g==='truco'?(local||(players().length>=2&&peerOn)):g==='desenho'?drOk():g==='quiz'?qzOk():g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
 function gameWhy(g){
   if(gameOk(g)&&TWO.includes(g)&&!local&&players().length>2)return '2 jogadores · escolham a dupla';
-  if(gameOk(g))return g==='truco'?(local?'2 jogadores neste celular':'2 ou 4 jogadores (duplas)'):g==='quiz'||g==='desenho'?'2 a 10 jogadores':g==='memoria'?(local?'2 jogadores neste celular':'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
+  if(gameOk(g))return g==='grita'?(local?'2 jogadores, um de cada vez':'2 a 10 jogadores'):g==='truco'?(local?'2 jogadores neste celular':'2 ou 4 jogadores (duplas)'):g==='quiz'||g==='desenho'?'2 a 10 jogadores':g==='memoria'?(local?'2 jogadores neste celular':'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
   if(g==='camp'&&players().length<3)return 'Precisa de 3 jogadores ou mais';
   if((g==='stop'||g==='detetive'||g==='senha'||g==='camp'||g==='quiz'||g==='desenho')&&local)return 'Só online, cada um no seu celular';
   const n=players().length;
@@ -1057,7 +1063,7 @@ function renderLobby(){
   $('#shareRow').hidden=!(navigator.share&&!inClaude());
   homeScores();rankUI();
 }
-const GT={truco:'Truco',desenho:'Desenha e Adivinha',quiz:'Quiz',memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
+const GT={grita:'Grita Galinha',truco:'Truco',desenho:'Desenha e Adivinha',quiz:'Quiz',memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
 function rankUI(){
   const box=$('#rank');if(!box||!S)return;
   const L=Object.values(S.rank||{}).filter(r=>r&&r.w>0).sort((a,b)=>b.w-a.w).slice(0,10);
@@ -1072,8 +1078,8 @@ function homeScores(){
 }
 function bar(){
   const g=S.game,multi=isMulti(g);
-  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco';
-  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco')return;
+  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco'||g==='grita';
+  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco'||g==='grita')return;
   if(multi){
     const P=(S[g]&&Array.isArray(S[g].pl)?S[g].pl:players()).filter(i=>S.ids[i]||local);
     const mb=$('#mbar');
@@ -1141,6 +1147,7 @@ function newGame(g){
   if(g==='detetive'){S.detetive=newDetetive();DT.open=false}
   if(g==='senha')S.senha=newSenha();
   if(g==='naval')S.naval=newNaval();
+  if(g==='grita'){if(GR.run)grStop();S.grita=newGrita()}
   if(g==='truco'){const old=S.truco;S.truco=newTruco();if(old&&Array.isArray(old.pick))S.truco.pick=old.pick.slice(0,4)}
   if(g==='desenho'){const old=S.draw;S.draw=newDraw();if(old)S.draw.per=old.per||1}
   if(g==='quiz'){const old=S.quiz;S.quiz=newQuiz();if(old){S.quiz.cat=old.cat||'mix';S.quiz.n=old.n||10}}
@@ -3037,6 +3044,129 @@ function rTruco(){
   say(myTurn?'Sua vez: escolha uma carta':`Vez de ${nm(X.seats[M.turn])}`,!myTurn);
 }
 
+/* ---------- GRITA GALINHA: a voz faz a galinha voar entre as cercas ---------- */
+const GR_W=360,GR_H=520,GR_GROUND=GR_H-56,GR_X=92;
+const GR={run:null,mic:null,an:null,buf:null,floor:0.01,lvl:0,raf:0,gid:0,sentAt:0,tapUp:0,useTap:false,fin:{}};
+function newGrita(){return{id:rid(),ph:'setup',pl:local?[0,1]:players(),r:0,turn:0,sc:Array(MAXP).fill(0),k:0}}
+const grOk=()=>local||(players().length>=2&&peerOn);
+const grRes=(X,p)=>{if(local)return{sc:X.sc[p]|0,dead:X.turn>X.pl.indexOf(p)?1:0};const d=S.pd[p]&&S.pd[p].gr;return d&&d.g===X.id&&d.r===X.r?d:{sc:0,dead:0,none:1}};
+async function grMicOn(){
+  if(GR.an)return true;
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')await ac.resume();
+    const src=ac.createMediaStreamSource(st),an=ac.createAnalyser();an.fftSize=1024;src.connect(an);
+    GR.mic=st;GR.an=an;GR.buf=new Float32Array(an.fftSize);return true;
+  }catch(e){return false}
+}
+function grMicOff(){try{GR.mic&&GR.mic.getTracks().forEach(t=>t.stop())}catch(e){}GR.mic=null;GR.an=null}
+function grLevel(){
+  if(!GR.an){const t=performance.now()-GR.tapUp;return t<150?0.3:0}
+  GR.an.getFloatTimeDomainData(GR.buf);let s=0;for(let i=0;i<GR.buf.length;i++)s+=GR.buf[i]*GR.buf[i];const rms=Math.sqrt(s/GR.buf.length);
+  const R=GR.run;if(R&&R.cal<45){GR.floor=R.cal?GR.floor*0.9+rms*0.1:rms;R.cal++;return 0}
+  const thr=Math.max(0.015,GR.floor*2.6),l=Math.max(0,Math.min(1,(rms-thr)/0.11));
+  GR.lvl=Math.max(l,GR.lvl*0.82);return GR.lvl;
+}
+function grNewRun(who){
+  return{who,y:GR_H*0.42,vy:0,t:0,dist:0,spd:120,cols:[],nextX:GR_W+60,sc:0,dead:false,cal:0,grace:1.6,flap:0,last:performance.now(),feathers:[]};
+}
+function grAddCol(R){const gap=Math.max(128,178-R.sc*2.2),c=gap/2+70+Math.random()*(GR_GROUND-gap-140);R.cols.push({x:R.nextX,c,gap,w:46,pass:false});R.nextX+=Math.max(170,230-R.sc*2)}
+function grStep(R,dt){
+  const L=grLevel();R.flap=L;
+  if(R.grace>0){R.grace-=dt;R.vy=Math.sin(R.t*6)*20;R.y+=R.vy*dt;R.t+=dt;if(L>0.05)R.grace=0;return}
+  R.t+=dt;R.vy+=880*dt;if(GR.an&&L>0.04)R.vy-=(400+1900*L)*dt;R.vy=Math.max(-430,Math.min(520,R.vy));R.y+=R.vy*dt;
+  if(R.y<22){R.y=22;R.vy=Math.max(0,R.vy)}
+  R.spd=Math.min(230,120+R.sc*4);const dx=R.spd*dt;R.dist+=dx;
+  R.cols.forEach(c=>c.x-=dx);R.nextX-=dx;R.cols=R.cols.filter(c=>c.x>-60);while(R.nextX<GR_W+60)grAddCol(R);
+  R.cols.forEach(c=>{if(!c.pass&&c.x+c.w<GR_X-14){c.pass=true;R.sc++;tone(880,.06,'square',.04);tone(1320,.08,'square',.035,.06)}});
+  const hitCol=R.cols.some(c=>GR_X+13>c.x&&GR_X-13<c.x+c.w&&(R.y-12<c.c-c.gap/2||R.y+12>c.c+c.gap/2));
+  if(hitCol||R.y+14>GR_GROUND){R.dead=true;R.y=Math.min(R.y,GR_GROUND-14);sfx.bad();buzz([80,40,80]);for(let i=0;i<14;i++)R.feathers.push({x:GR_X,y:R.y,vx:(Math.random()-.5)*220,vy:-Math.random()*240,a:Math.random()*6})}
+}
+function grDraw(cv,R){
+  const g=cv.getContext('2d');g.save();g.scale(cv.width/GR_W,cv.height/GR_H);
+  const sky=g.createLinearGradient(0,0,0,GR_H);sky.addColorStop(0,'#8fd3ff');sky.addColorStop(1,'#e6f7ff');g.fillStyle=sky;g.fillRect(0,0,GR_W,GR_H);
+  const off=R?R.dist:0;g.fillStyle='rgba(255,255,255,.9)';[[60,80],[230,130],[380,60]].forEach(([x,y])=>{const X=((x-off*0.2)%460+460)%460-60;g.beginPath();g.arc(X,y,18,0,7);g.arc(X+20,y-8,22,0,7);g.arc(X+42,y,16,0,7);g.fill()});
+  g.lineWidth=4;g.strokeStyle='#1c1917';
+  (R?R.cols:[]).forEach(c=>{const top=c.c-c.gap/2,bot=c.c+c.gap/2;
+    [[0,top],[bot,GR_GROUND-bot]].forEach(([y,h])=>{g.fillStyle='#c9893f';g.fillRect(c.x,y,c.w,h);g.strokeRect(c.x,y,c.w,h);g.fillStyle='#a3622b';for(let k=y+14;k<y+h-6;k+=26)g.fillRect(c.x+6,k,c.w-12,6)});
+    g.fillStyle='#e9a14f';g.fillRect(c.x-6,top-16,c.w+12,16);g.strokeRect(c.x-6,top-16,c.w+12,16);g.fillRect(c.x-6,bot,c.w+12,16);g.strokeRect(c.x-6,bot,c.w+12,16)});
+  g.fillStyle='#4cc26a';g.fillRect(0,GR_GROUND,GR_W,GR_H-GR_GROUND);g.fillStyle='#2f9e4f';for(let x=-((off)%24);x<GR_W;x+=24)g.fillRect(x,GR_GROUND,12,8);g.beginPath();g.moveTo(0,GR_GROUND);g.lineTo(GR_W,GR_GROUND);g.stroke();
+  if(R){
+    const y=R.y,rot=Math.max(-0.5,Math.min(0.9,R.vy/600));g.save();g.translate(GR_X,y);g.rotate(R.dead?1.2:rot);
+    g.fillStyle='#fff';g.beginPath();g.ellipse(0,0,19,16,0,0,7);g.fill();g.stroke();
+    g.fillStyle='#ff4b3e';g.beginPath();g.arc(2,-17,5,0,7);g.arc(8,-16,5,0,7);g.fill();g.stroke();
+    g.fillStyle='#ffbf1f';g.beginPath();g.moveTo(17,-2);g.lineTo(29,2);g.lineTo(17,6);g.closePath();g.fill();g.stroke();
+    g.fillStyle='#1c1917';if(R.dead){g.lineWidth=2;g.beginPath();g.moveTo(5,-8);g.lineTo(11,-2);g.moveTo(11,-8);g.lineTo(5,-2);g.stroke();g.lineWidth=4}else{g.beginPath();g.arc(8,-5,2.8,0,7);g.fill()}
+    const wing=R.flap>0.05&&!R.dead?Math.sin(performance.now()/40)*10-8:4;g.fillStyle='#ffe7c2';g.beginPath();g.ellipse(-5,wing*.4+2,11,7,-0.3+wing*0.04,0,7);g.fill();g.stroke();
+    g.restore();
+    R.feathers.forEach(f=>{g.save();g.translate(f.x,f.y);g.rotate(f.a);g.fillStyle='#fff';g.beginPath();g.ellipse(0,0,6,2.5,0,0,7);g.fill();g.lineWidth=1.5;g.stroke();g.restore()});
+    g.fillStyle='#fff';g.font="400 54px 'Lilita One',sans-serif";g.textAlign='center';g.lineWidth=7;g.strokeText(String(R.sc),GR_W/2,70);g.fillText(String(R.sc),GR_W/2,70);
+    g.fillStyle='rgba(28,25,23,.2)';g.fillRect(GR_W-22,GR_GROUND-160,12,150);g.fillStyle=R.flap>0.6?'#ff4b3e':'#ffbf1f';const lh=150*R.flap;g.fillRect(GR_W-22,GR_GROUND-10-lh,12,lh);g.lineWidth=3;g.strokeRect(GR_W-22,GR_GROUND-160,12,150);
+    if(R.grace>0&&!R.dead){g.fillStyle='#1c1917';g.font="400 34px 'Lilita One',sans-serif";g.lineWidth=6;g.strokeStyle='#fff';g.strokeText(GR.an?'GRITA! Pó, pópó…':'TOQUE PARA VOAR',GR_W/2,GR_H*0.62);g.fillText(GR.an?'GRITA! Pó, pópó…':'TOQUE PARA VOAR',GR_W/2,GR_H*0.62)}
+  }
+  g.restore();
+}
+function grLoop(){
+  const R=GR.run;if(!R)return;
+  if(!S||S.game!=='grita'){grStop();return}
+  const now=performance.now(),dt=Math.min(0.033,(now-R.last)/1000);R.last=now;
+  if(!R.dead)grStep(R,dt);else{R.feathers.forEach(f=>{f.vy+=500*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.a+=dt*4});R.deadT=(R.deadT||0)+dt;if(R.deadT>1.4&&!R.done){R.done=true;grFinish(R)}}
+  const cv=$('#grCv');if(cv)grDraw(cv,R);
+  if(!local&&!R.dead&&now-GR.sentAt>1500&&S.pd[me]){const d=S.pd[me].gr;if(!d||d.sc!==R.sc){GR.sentAt=now;S.pd[me]=Object.assign({},S.pd[me],{gr:{g:S.grita.id,r:S.grita.r,sc:R.sc,dead:0}});commitPd()}}
+  GR.raf=requestAnimationFrame(grLoop);
+}
+function grStop(){cancelAnimationFrame(GR.raf);GR.run=null;grMicOff()}
+async function grGo(){
+  const X=S.grita;if(GR.run)return;
+  const who=local?X.pl[X.turn]:me;
+  const ok=await grMicOn();GR.useTap=!ok;
+  if(!ok)toast('Sem microfone: toque na tela para voar');
+  GR.lvl=0;GR.run=grNewRun(who);rGrita(true);GR.raf=requestAnimationFrame(grLoop);
+}
+function grFinish(R){
+  const X=S.grita;grStop();
+  if(local){X.sc[R.who]=R.sc;X.turn++;X.k++;if(X.turn>=X.pl.length)grEnd(X);commit();return}
+  S.pd[me]=Object.assign({},S.pd[me],{gr:{g:X.id,r:X.r,sc:R.sc,dead:1}});commitPd();rGrita(true);
+}
+function grEnd(X){X.ph='end';X.k++;resPts(X.pl,p=>grRes(X,p).sc,'grita',['cerca','cercas'],b=>`Passou ${b} ${b===1?'cerca':'cercas'}!`,600)}
+setInterval(()=>{
+  if(!S||S.game!=='grita'||!S.grita||local||!amHost||S.res)return;const X=S.grita;if(X.ph!=='play')return;
+  const k=X.id+'-'+X.r;GR.fin[k]=GR.fin[k]||Date.now();
+  const P=X.pl.filter(p=>S.ids[p]&&online[p]);
+  if((P.length&&P.every(p=>grRes(X,p).dead))||Date.now()-GR.fin[k]>180000){grEnd(X);commit()}
+},700);
+function grBoard(X){
+  const P=X.pl.filter(p=>S.ids[p]),L=P.map(p=>[p,grRes(X,p)]).sort((a,b)=>b[1].sc-a[1].sc);
+  return`<div class="mscore">${L.map(([p,d])=>`<span class="msp${d.dead?'':' on'}" style="--pc:${COL[p]}"><span class="av">${face(COL[p],d.dead?'sad':'happy',p)}</span><b>${esc(nm(p))}</b><i class="L">${d.sc|0}</i></span>`).join('')}</div>`;
+}
+function rGrita(force){
+  const X=S.grita;
+  if(GR.gid!==X.id){GR.gid=X.id;if(GR.run)grStop()}
+  const R=GR.run;
+  if(R&&!force&&$('#grCv')){const b=$('#grBoard');if(b)b.innerHTML=grBoard(X);return}
+  let h='';
+  if(X.ph==='setup'){
+    h=`<div class="panel sbox"><h3 class="L c">Grita Galinha</h3><p class="c">A galinha voa com a sua voz! Fala <b>"pó"</b> pra dar um pulinho, <b>"pópópó"</b> pra subir, e fica quieto pra ela cair. Passe entre as cercas sem bater!</p>
+      <p class="c dsmall">${local?'Um de cada vez, passando o celular.':'Cada um joga no seu celular ao mesmo tempo. Quem passar mais cercas ganha.'} Precisa liberar o microfone.</p><button class="btn" id="grStart">Bora gritar!</button></div>`;
+  }else{
+    const mine=local?X.pl[X.turn]:me,inG=X.pl.includes(mine),d=inG?grRes(X,mine):null;
+    const canPlay=X.ph==='play'&&inG&&!R&&(local?true:!d.dead);
+    h=`<div class="grw"><canvas id="grCv" class="grcv" width="720" height="1040"></canvas>
+      ${canPlay?`<div class="grov"><p class="L">${local?`Vez de ${esc(nm(mine))}`:'Sua vez!'}</p><p>Fala "pó" pra pular. Silêncio, a galinha cai.</p><button class="btn" id="grGo">Começar</button></div>`:''}
+      ${!R&&X.ph==='play'&&inG&&!local&&d.dead?`<div class="grov"><p class="L">Você fez ${d.sc|0}!</p><p>Esperando os outros terminarem…</p></div>`:''}
+      <div id="grBoard">${grBoard(X)}</div></div>`;
+  }
+  stage.innerHTML=h;stage.dataset.k='grita';
+  const st=$('#grStart');if(st)st.onclick=()=>{if(!grOk()){toast('Tem jogador desconectado');return}sfx.join();X.ph='play';X.r++;X.pl=local?[0,1]:players();X.turn=0;X.sc=Array(MAXP).fill(0);X.k++;commit()};
+  const go=$('#grGo');if(go)go.onclick=()=>{sfx.a();grGo()};
+  const cv=$('#grCv');if(cv){grDraw(cv,GR.run);cv.onpointerdown=e=>{if(GR.run&&!GR.an&&!GR.run.dead){e.preventDefault();GR.tapUp=performance.now();GR.run.grace=0;GR.run.vy=-300;tone(520,.05,'triangle',.04)}}}
+  turn(null);
+  if(X.ph==='setup')say('Grita Galinha');
+  else if(S.res||X.ph==='end')say('Fim de jogo');
+  else if(R)say(GR.an?'Grita pra voar!':'Toque pra voar!');
+  else say(local?`Vez de ${nm(X.pl[X.turn]||0)}`:'Cada um no seu celular!');
+}
+
 /* ---------- RÁDIO: aperte e fale ---------- */
 const VMAX=10000,VSILENT='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 const V={stream:null,rec:null,chunks:[],t0:0,dur:0,timer:0,rel:0,queue:[],playing:false,seen:new Set(),el:null,unlocked:false,holding:false,pending:null,listen:LS.get('duelo-voz',true),mime:''};
@@ -3276,7 +3406,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=27;let lastChk=0;
+  const APP_VER=28;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
@@ -3294,7 +3424,14 @@ installUI();
 const REACTS=[{k:'kkk',t:'KKKKK',c:'#ffbf1f',f:[700,900,700,900]},{k:'boa',t:'Boa!',c:'#1fa34a',f:[523,784]},{k:'uau',t:'Uau!',c:'#2f6bff',f:[400,800]},{k:'ai',t:'Ai!',c:'#ff4b3e',f:[600,300]},{k:'vai',t:'Vai perder!',c:'#8b5cf6',f:[300,250,200]},{k:'gg',t:'Bom jogo!',c:'#14b8a6',f:[523,659,784]}];
 let reactLast=0;
 const reactCan=()=>!!(S&&(local||me>=0)&&!detSilent(local?0:me));
-function reactUI(){const b=$('#reactBtn');if(!b)return;b.hidden=!reactCan();if(b.hidden)$('#reactTray').hidden=true}
+function reactUI(){const b=$('#reactBtn');if(!b)return;b.hidden=!reactCan();if(b.hidden)$('#reactTray').hidden=true;floatStack()}
+/* botões flutuantes (microfone, câmera, reações) empilhados de baixo para cima, sem buracos */
+function floatStack(){
+  const base='max(18px, env(safe-area-inset-bottom))',mic=$('#mic'),cam=$('#camBtn'),rx=$('#reactBtn'),tray=$('#reactTray');
+  let y=mic&&!mic.hidden?88:0;
+  if(cam){cam.style.bottom=`calc(${base} + ${y}px)`;if(!cam.hidden)y+=70}
+  if(rx){rx.style.bottom=`calc(${base} + ${y+4}px)`;if(tray)tray.style.bottom=`calc(${base} + ${Math.max(0,y-56)}px)`}
+}
 function reactShow(who,k){
   const R=REACTS.find(r=>r.k===k);if(!R||!S)return;
   const el=document.createElement('div');el.className='rx';el.style.setProperty('--rc',R.c);el.style.left=(12+Math.random()*58)+'%';
