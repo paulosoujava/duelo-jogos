@@ -411,7 +411,7 @@ body.hasmic .view{padding-bottom:max(240px,calc(var(--camh,0px) + 50px))}
 .medal.m0{background:#ffbf1f;color:#1c1917}.medal.m1{background:#d6dbe0;color:#1c1917}.medal.m2{background:#d98a4a;color:#fff}
 .rkn{grid-area:n;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkg{grid-area:g;font-size:12px;color:var(--soft)}.rkw{grid-area:w;font-size:26px}
 .pairs{display:grid;gap:8px;margin-top:12px;text-align:left;max-height:50vh;overflow:auto;padding:4px}
-body.spect .status::after{content:' · você está assistindo';font-weight:800;opacity:.7}
+body.spect .status::after,body.spect .status.wait::after{content:'você está assistindo';display:block;width:auto;animation:none;text-align:center;font-size:13px;font-weight:800;opacity:.7;margin-top:2px}
 .a9{background:#2f6bff}
 .camp{display:grid;gap:10px}.cpr{margin:8px 0 0;font-size:22px}
 .cpround{display:grid;gap:8px}
@@ -520,7 +520,7 @@ button.nvc:active{background:#7cc8ef}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 21 · servidor próprio (Supabase)</p>
+  <p class="note" style="text-align:center">versão 22 · correção de quem está assistindo</p>
 </main>
 
 <!-- SALA -->
