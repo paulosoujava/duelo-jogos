@@ -520,7 +520,7 @@ button.nvc:active{background:#7cc8ef}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 20 · batalha naval no mesmo celular</p>
+  <p class="note" style="text-align:center">versão 21 · servidor próprio (Supabase)</p>
 </main>
 
 <!-- SALA -->
@@ -758,7 +758,7 @@ async function netRoom(){
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 function loadMqtt(){return new Promise((ok,no)=>{if(window.mqtt)return ok();const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
 /* servidor próprio (Supabase Realtime): roda junto com os servidores públicos; se um cair, o outro segura */
-const SUPA={url:'https://npvwkxvgmtkgtrpoeidd.supabase.co',key:''};
+const SUPA={url:'https://npvwkxvgmtkgtrpoeidd.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wdndreHZnbXRrZ3RycG9laWRkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODMwODkzMjUsImV4cCI6MjA5ODY2NTMyNX0.Pd-8dbkuxvG1GunSyVz05KGCqz5DsKyyIiBO0R9MsdE'};
 const SUPA_SKIP=/\/(f|d|v)$/;
 function loadSupa(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
 function supaClient(base,myCid){
