@@ -757,6 +757,26 @@ async function netRoom(){
    Todos da sala ouvem todos: estado da sala retido em /st, presença de cada jogador em /p/<id>. */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 function loadMqtt(){return new Promise((ok,no)=>{if(window.mqtt)return ok();const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
+/* servidor próprio (Supabase Realtime): roda junto com os servidores públicos; se um cair, o outro segura */
+const SUPA={url:'https://npvwkxvgmtkgtrpoeidd.supabase.co',key:''};
+const SUPA_SKIP=/\/(f|d|v)$/;
+function loadSupa(){return new Promise((ok,no)=>{if(window.supabase&&window.supabase.createClient)return ok();const s=document.createElement('script');s.src='https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
+function supaClient(base,myCid){
+  const h={},ret={},emit=(e,...a)=>(h[e]||[]).forEach(f=>{try{f(...a)}catch(x){console.error(x)}});
+  const c={connected:false,reconnecting:false,on:(e,f)=>{(h[e]=h[e]||[]).push(f);return c},subscribe:()=>{},
+    publish:(t,m,o)=>{if(SUPA_SKIP.test(t))return;if(o&&o.retain)ret[t]=m;if(c.connected)ch.send({type:'broadcast',event:'m',payload:{t,m}}).catch(()=>{})},
+    reconnect:()=>{},end:()=>{c.connected=false;try{sb.removeChannel(ch)}catch(e){}}};
+  const sb=window.supabase.createClient(SUPA.url,SUPA.key,{auth:{persistSession:false,autoRefreshToken:false},realtime:{params:{eventsPerSecond:20}}});
+  const ch=sb.channel('duelo-'+base.replace(/[^a-z0-9]/gi,'-'),{config:{broadcast:{self:false,ack:false},presence:{key:myCid}}});
+  ch.on('broadcast',{event:'m'},({payload:p})=>{if(p&&typeof p.t==='string'&&typeof p.m==='string'&&p.t.startsWith(base))emit('message',p.t,{toString:()=>p.m},{retain:!!p.r})});
+  ch.on('broadcast',{event:'hello'},()=>{Object.keys(ret).forEach(t=>ch.send({type:'broadcast',event:'m',payload:{t,m:ret[t],r:1}}).catch(()=>{}))});
+  ch.on('presence',{event:'leave'},({leftPresences:L})=>{(L||[]).forEach(x=>{if(x&&x.pid)emit('message',base+'/p/'+x.pid,{toString:()=>JSON.stringify({on:0,cid:'sb-'+myCid,pid:x.pid,t:0})},{retain:false})})});
+  ch.subscribe(st=>{
+    if(st==='SUBSCRIBED'){c.connected=true;ch.track({pid:myPid}).catch(()=>{});ch.send({type:'broadcast',event:'hello',payload:{}}).catch(()=>{});emit('connect')}
+    else if(st==='CLOSED'||st==='CHANNEL_ERROR'||st==='TIMED_OUT'){const was=c.connected;c.connected=false;if(was)emit('close')}
+  });
+  return c;
+}
 async function netRelay(){
   await loadMqtt();
   const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v',tR=base+'/r/'+myPid,tF=base+'/f',tX=base+'/x',tA=base+'/a/',tI=base+'/img/',tD=base+'/d',tDS=base+'/ds';
@@ -801,6 +821,7 @@ async function netRelay(){
     c.on('close',status);c.on('offline',status);c.on('error',()=>{});
     return c;
   });
+  if(SUPA.key){loadSupa().then(()=>{if(closed)return;const c=supaClient(base,cid);c.on('connect',()=>{hb();sendSt();if(myAvatar)c.publish(tA+myPid,JSON.stringify({cid,pid:myPid,img:myAvatar}),{retain:true});status()});c.on('message',onMsg);c.on('close',status);clients.push(c)}).catch(()=>{})}
   const tick=()=>{
     if(closed)return;
     hb();
