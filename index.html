@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Duelo! Jogos para dois</title>
+<title>Duelo! Jogos para jogar junto</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Duelo!">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Jogo da Velha, Forca, Damas, Dominó, Xadrez com professor, Stop, Ludo, Detetive e Senha para até 10 jogadores, cada um no seu celular. Crie a sala e mande o link.">
 <meta property="og:title" content="Duelo! Bora jogar?">
 <meta property="og:description" content="Te chamaram para jogar: Velha, Forca, Damas, Dominó, Xadrez, Stop ou Ludo. Toque no link, coloque seu nome e jogue.">
@@ -381,6 +387,20 @@ body.night #camBtn,body.night #micTip{display:none!important}
 .slast{margin:0;text-align:center;font-size:15px;border:3px solid var(--line);border-radius:16px;padding:8px 12px;background:var(--card)}.slast.ok{background:#d7f5df;color:#1c1917}.slast.no{background:#ffd6d2;color:#1c1917}
 .smine{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:0;padding:10px;font-weight:900;font-size:14px}
 .sslot.mine{width:30px;height:38px;font-size:20px}.sslot.mine.found{background:var(--p0);color:#fff}
+.avimg{width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:3px solid #1c1917;object-fit:cover;display:block;box-sizing:border-box;background:#fff}
+.avimg.dead{filter:grayscale(1);opacity:.55}
+.avrow{display:flex;align-items:center;gap:12px;margin-top:14px}
+.avprev{width:64px;height:64px;flex:none;display:block}.avprev svg{width:100%;height:100%}
+.avbtns{display:grid;gap:6px}.avlbl{font-weight:900}.avopts{display:flex;gap:6px;flex-wrap:wrap}.avopts .chip{display:inline-flex;align-items:center;min-height:40px;cursor:pointer;font-size:14px}
+.rxbtn{position:fixed;right:max(30px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 156px);z-index:18;width:48px;height:48px;border-radius:50%;border:4px solid var(--line);background:var(--gold);color:#1c1917;box-shadow:0 4px 0 var(--line);display:grid;place-items:center;padding:0}
+.rxbtn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.rxtray{position:fixed;right:max(88px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 100px);z-index:19;display:grid;gap:6px;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
+.rbtn{min-height:44px;padding:0 16px;border:3px solid #1c1917;border-radius:99px;background:var(--rc);color:#fff;font-size:19px;box-shadow:0 4px 0 #1c1917;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.rx{position:fixed;bottom:120px;z-index:25;display:flex;align-items:center;gap:8px;pointer-events:none;animation:rxup 2.6s cubic-bezier(.2,.7,.3,1) forwards}
+.rx .av{width:46px;height:46px;flex:none}.rx b{background:var(--rc);color:#fff;border:3px solid #1c1917;border-radius:18px;padding:4px 14px;font-size:24px;box-shadow:0 4px 0 #1c1917;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+@keyframes rxup{0%{transform:translateY(40px) scale(.4);opacity:0}12%{transform:translateY(0) scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-280px) rotate(-6deg);opacity:0}}
+body.night #reactBtn{display:none!important}
+body.hasmic .view{padding-bottom:max(240px,calc(var(--camh,0px) + 50px))}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -409,6 +429,7 @@ body.night #camBtn,body.night #micTip{display:none!important}
   <section class="panel">
     <p class="invite" id="invite" hidden></p>
     <label class="field">Seu nome<input id="myname" maxlength="12" placeholder="Como te chamam?" autocomplete="off" enterkeyhint="go"></label>
+    <div class="avrow"><span class="avprev" id="avPrev"></span><div class="avbtns"><span class="avlbl">Seu avatar</span><div class="avopts"><label class="chip">Foto<input type="file" id="avFile" accept="image/*" hidden></label><label class="chip">Selfie<input type="file" id="avCam" accept="image/*" capture="user" hidden></label><button class="chip" id="avClear" hidden>Usar bonequinho</button></div></div></div>
     <p class="err" id="herr"></p>
     <div class="stackb">
       <button class="btn" id="bHost">Criar sala e chamar um amigo</button>
@@ -416,8 +437,8 @@ body.night #camBtn,body.night #micTip{display:none!important}
       <button class="btn ghost" id="bLocal">Jogar os dois neste celular</button>
     </div>
   </section>
-  <footer class="foot"><button class="chip" id="mute1">Som ligado</button></footer>
-  <p class="note" style="text-align:center">versão 13 · Senha</p>
+  <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
+  <p class="note" style="text-align:center">versão 14 · app, reações, narrador e avatar</p>
 </main>
 
 <!-- SALA -->
@@ -471,6 +492,8 @@ body.night #camBtn,body.night #micTip{display:none!important}
 </main>
 
 <div class="cams" id="cams" hidden></div>
+<button class="rxbtn" id="reactBtn" hidden aria-label="Mandar reação"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8 14.5c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/></svg></button>
+<div class="rxtray" id="reactTray" hidden></div>
 <button class="cambtn" id="camBtn" hidden aria-label="Ligar câmera"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <button class="mic" id="mic" hidden aria-label="Segure para falar"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="mict" id="mict"></span></button>
 <span class="mictip" id="micTip" hidden>Segure para falar</span>
@@ -516,6 +539,8 @@ let tt=0;function toast(t){const el=$('#toast');el.textContent=t;el.classList.ad
 
 /* ---------- bonequinhos ---------- */
 function face(col,mood,who){
+  const avi=typeof avatarFor==='function'?avatarFor(who):'';
+  if(avi)return `<img class="avimg${mood==='happy'?' hap':''}" src="${avi}" alt="">`;
   const h=Number.isInteger(who)&&who>=0?who%4:-1;
   const px=h===0?1.6:h===1?-1.6:h===2?1.2:h===3?-1.2:0;
   const mouth=mood==='happy'?'<path d="M20 41 Q32 58 44 41 Z" fill="#1c1917"/><path d="M26 49 Q32 54 38 49" fill="#ff8f8f"/>'
@@ -628,7 +653,7 @@ const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mq
 function loadMqtt(){return new Promise((ok,no)=>{if(window.mqtt)return ok();const s=document.createElement('script');s.src='https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.appendChild(s)})}
 async function netRelay(){
   await loadMqtt();
-  const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v',tR=base+'/r/'+myPid,tF=base+'/f';
+  const base='duelo-jogos/v3/'+code,cid=Math.random().toString(36).slice(2,10),tSt=base+'/st',tP=base+'/p/'+myPid,tV=base+'/v',tR=base+'/r/'+myPid,tF=base+'/f',tX=base+'/x',tA=base+'/a/';
   let closed=false,timer=0;const seen={};
   const up=()=>clients.some(c=>c.connected);
   const status=()=>{
@@ -647,6 +672,8 @@ async function netRelay(){
     let d;try{d=JSON.parse(buf.toString())}catch(e){return}
     if(!d||d.cid===cid)return;
     if(topic===tV){voiceIn(d);return}
+    if(topic===tX){reactIn(d);return}
+    if(topic.startsWith(tA)){if(d.pid!==myPid)avIn(d);return}
     if(topic===tF){camFrameIn(d);return}
     if(topic===tR){if(d.from&&d.from!==myPid)camSignal(String(d.from),d.m);return}
     if(topic.startsWith(base+'/p/')){
@@ -660,7 +687,7 @@ async function netRelay(){
   const clients=BROKERS.map(u=>{
     const c=mqtt.connect(u,{clientId:'duelo_'+cid+'_'+Math.random().toString(36).slice(2,6),clean:true,keepalive:20,connectTimeout:10000,reconnectPeriod:2000,
       will:{topic:tP,payload:JSON.stringify({on:0,cid,pid:myPid,t:0}),qos:1,retain:true}});
-    c.on('connect',()=>{c.subscribe([tSt,base+'/p/+',tV,tR,tF],{qos:1});hb();sendSt();status()});
+    c.on('connect',()=>{c.subscribe([tSt,base+'/p/+',tV,tR,tF,tX,tA+'+'],{qos:1});hb();sendSt();if(myAvatar)c.publish(tA+myPid,JSON.stringify({cid,pid:myPid,img:myAvatar}),{qos:1,retain:true});status()});
     c.on('message',onMsg);
     c.on('close',status);c.on('offline',status);c.on('error',()=>{});
     return c;
@@ -681,6 +708,8 @@ async function netRelay(){
     rtc:(to,m)=>pub(base+'/r/'+to,{cid,from:myPid,m},false,1),
     camFrame:f=>pub(tF,Object.assign({},f,{cid}),false,0),
     hb:()=>hb(),
+    react:x=>pub(tX,Object.assign({},x,{cid}),false,0),
+    avatar:img=>pub(tA+myPid,{cid,pid:myPid,img:img||''},true),
     close:()=>{closed=true;clearInterval(timer);document.removeEventListener('visibilitychange',onVis);removeEventListener('online',onVis);removeEventListener('pageshow',onVis);
       try{pub(tP,{on:0,cid,pid:myPid,t:0},true)}catch(e){}
       clients.forEach(c=>{try{c.end(false)}catch(e){}})}
@@ -714,7 +743,7 @@ function enterRoom(host){
 function hostRoom(){if(!readName())return;sfx.a();code=Math.random().toString(36).slice(2,7).padEnd(5,'x');enterRoom(true)}
 function joinRoom(){if(!readName())return;sfx.a();const r=SS.get('duelo-room-'+code,null);enterRoom(!!(r&&(r.host||r.me===0)))}
 function localGame(){if(!readName())return;sfx.a();if(net)net.close();net=null;local=true;amHost=true;me=0;code='';S=blank();S.names=[myName,LS.get('duelo-p2',''),'',''];S.ids=['L0','L1','',''];refreshOn();show('lobby');render()}
-function leave(){try{camReset()}catch(e){}if(net)net.close();net=null;try{radioStop();V.queue=[];radioBubble(-1);document.body.classList.remove('hasmic');$('#mic').hidden=true}catch(e){}S=null;local=false;amHost=false;peerOn=false;onPids=[];code='';closeModal();try{location.hash=''}catch(e){}bootHome();show('home')}
+function leave(){try{camReset();$('#reactBtn').hidden=true;$('#reactTray').hidden=true}catch(e){}if(net)net.close();net=null;try{radioStop();V.queue=[];radioBubble(-1);document.body.classList.remove('hasmic');$('#mic').hidden=true}catch(e){}S=null;local=false;amHost=false;peerOn=false;onPids=[];code='';closeModal();try{location.hash=''}catch(e){}bootHome();show('home')}
 function bootHome(){
   $('#myname').value=myName;
   const m=/^sala-([a-z0-9]{5})$/.exec(location.hash.slice(1));
@@ -732,7 +761,7 @@ function render(){
     $('#restart').hidden=S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over';
     if(S.res&&S.res.id!==shownRes){const r=S.res;shownRes=r.id;setTimeout(()=>{if(S&&S.res&&S.res.id===r.id)showRes(r)},Number(r.d)||700)}
     if(!S.res&&!$('#modal').hidden&&$('#modal').dataset.kind==='res')closeModal();
-    radioUI();camUI();
+    radioUI();camUI();reactUI();
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length===2&&P[0]===0&&P[1]===1&&peerOn)};
@@ -1798,7 +1827,14 @@ function detHostTick(){
   else if(X.ph==='verdict'){if(el>DET_T.verdict)go(()=>{if(X.win)detFinish();else{X.ph='night';X.n++;X.verdict=null;commit()}})}
 }
 setInterval(()=>{if(S&&S.game==='detetive'&&S.detetive){detHostTick();const t=$('#detT');if(t){const l=detLeft();t.textContent=l?mmss(l):''}}},1000);
-const detFace=(i,dead)=>dead?face('#9b97b8','ok',i).replace(/<ellipse cx="23" cy="32"[^>]*\/><ellipse cx="41" cy="32"[^>]*\/><circle[^>]*\/><circle[^>]*\/>/,'<path d="M18 28l9 9M27 28l-9 9M37 28l9 9M46 28l-9 9" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>'):face(COL[i],'ok',i);
+function detNarrate(X){
+  const D=X.dawn||{},V=X.verdict||{};
+  const t={roles:'Os papéis foram sorteados. Toque no cartão para ver o seu, sem mostrar para ninguém.',night:`Noite ${X.n}. A cidade dorme. Assassino, anjo e detetive, façam suas escolhas.`,
+    dawn:D.killed>=0?`A cidade acorda. ${nm(D.killed)} foi encontrado eliminado.`:D.saved?'A cidade acorda. Houve um ataque, mas o anjo salvou alguém.':'A cidade acorda. A noite foi tranquila.',
+    day:'Hora de discutir. Quem é o assassino?',vote:'Hora de votar.',verdict:V.out>=0?`${nm(V.out)} foi expulso da cidade.`:'Ninguém foi expulso.',over:X.win==='A'?'O assassino venceu!':'A cidade venceu!'}[X.ph];
+  narSay(t);
+}
+const detFace=(i,dead)=>dead&&avatarFor(i)?face(COL[i],'ok',i).replace('class="avimg','class="avimg dead'):dead?face('#9b97b8','ok',i).replace(/<ellipse cx="23" cy="32"[^>]*\/><ellipse cx="41" cy="32"[^>]*\/><circle[^>]*\/><circle[^>]*\/>/,'<path d="M18 28l9 9M27 28l-9 9M37 28l9 9M46 28l-9 9" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>'):face(COL[i],'ok',i);
 function detPeople(list,opts){
   return list.map(i=>{const dis=opts.disabled?opts.disabled(i):'',sel=opts.sel===i,note=opts.note?opts.note(i):'';
     return `<button class="dpick${sel?' on':''}${dis?' dis':''}" data-k="${i}" ${dis?'disabled':''} style="--pc:${COL[i]}"><span class="av">${detFace(i,!S.detetive.alive[i])}</span><span class="dn">${esc(nm(i))}${i===me?' (você)':''}</span><span class="dnote">${esc(dis||note)}</span></button>`}).join('');
@@ -1814,6 +1850,7 @@ function rDet(){
     if(X.ph==='verdict'&&X.verdict&&X.verdict.out===me)buzz([200,100,200]);
     if(X.ph==='vote')sfx.join();
     void prev;
+    detNarrate(X);
   }
   const head=(t,s)=>`<div class="dhead"><div><p class="dsub">${s}</p><h3 class="L dtit">${t}</h3></div><b class="L dtimer" id="detT">${DET_T[X.ph]?mmss(detLeft()):''}</b></div>`;
   let h='';
@@ -1874,7 +1911,9 @@ function rDet(){
       <div class="dgrid">${P.map(i=>`<div class="dp${X.alive[i]?'':' dead'}" style="--pc:${COL[i]}"><span class="av">${detFace(i,!X.alive[i])}</span><span class="dn">${esc(nm(i))}</span><span class="drole" style="background:${DET_R[X.role[i]].c};color:${DET_R[X.role[i]].ink}">${DET_R[X.role[i]].n}</span></div>`).join('')}</div>
       <div class="dlog"><b class="L">O que aconteceu</b>${X.log.map(L=>`<p><b>Noite ${L.n}:</b> ${L.atk>=0?`o assassino atacou ${esc(nm(L.atk))}`:'o assassino não atacou'}${L.prot>=0?` · o anjo protegeu ${esc(nm(L.prot))}${L.saved?' (salvou!)':''}`:''}${L.inv.map(([d,t])=>` · o detetive investigou ${esc(nm(t))}`).join('')}.${L.out>=0?` <b>Votação:</b> ${esc(nm(L.out))} foi expulso.`:L.out===-1?' <b>Votação:</b> ninguém saiu.':''}</p>`).join('')}</div></div>`;
   }
+  h=h.replace(/<\/div>$/,`<button class="chip" id="detNar" style="justify-self:center">Narrador: ${NAR.on?'ligado':'desligado'}</button></div>`);
   stage.innerHTML=h;stage.dataset.k='det';
+  const nb=$('#detNar');if(nb)nb.onclick=()=>{NAR.on=!NAR.on;LS.set('duelo-narr',NAR.on);if(!NAR.on)try{speechSynthesis.cancel()}catch(e){}else narSay('Narrador ligado.');rDet()};
   const c=$('#detCard');if(c)c.onclick=()=>{DT.open=!DT.open;sfx.a();rDet()};
   const rd=$('#detReady');if(rd)rd.onclick=()=>{DT.open=false;detSet({rd:true});sfx.join()};
   stage.querySelectorAll('.dpick').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(X.ph==='night')DT.sel={n:X.n,k};else DT.sel={v:X.n,k};sfx.a();if(X.ph==='night'&&r==='A')tone(90,.12,'sine',.08);rDet()});
@@ -2187,6 +2226,81 @@ document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.active
 addEventListener('resize',()=>{const b=$('#cams');if(b&&!b.hidden)camLayout(b.children.length)});
 setInterval(()=>{if(S&&!local&&net&&net.rtc){camSync()}},4000);
 $('#camBtn').onclick=camToggle;
+
+/* ---------- APP INSTALÁVEL ---------- */
+let installEvt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installUI(){const b=$('#instBtn');if(b)b.hidden=isStandalone()||!(installEvt||isIOS)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;installUI()});
+addEventListener('appinstalled',()=>{installEvt=null;installUI();toast('Duelo! instalado na sua tela inicial')});
+$('#instBtn').onclick=async()=>{
+  if(installEvt){installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;installUI();return}
+  openModal(`<h2>Instalar no iPhone</h2><p style="text-align:left">1. Toque no botão <b>Compartilhar</b> do Safari (o quadrado com a seta para cima).<br>2. Escolha <b>Adicionar à Tela de Início</b>.<br>3. Toque em <b>Adicionar</b>.</p><p>Pronto: o Duelo! vira um ícone e abre em tela cheia.</p><div class="row"><button class="btn" id="iOk">Entendi</button></div>`,'ui');$('#iOk').onclick=closeModal;
+};
+if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+installUI();
+
+/* ---------- REAÇÕES ---------- */
+const REACTS=[{k:'kkk',t:'KKKKK',c:'#ffbf1f',f:[700,900,700,900]},{k:'boa',t:'Boa!',c:'#1fa34a',f:[523,784]},{k:'uau',t:'Uau!',c:'#2f6bff',f:[400,800]},{k:'ai',t:'Ai!',c:'#ff4b3e',f:[600,300]},{k:'vai',t:'Vai perder!',c:'#8b5cf6',f:[300,250,200]},{k:'gg',t:'Bom jogo!',c:'#14b8a6',f:[523,659,784]}];
+let reactLast=0;
+const reactCan=()=>!!(S&&(local||me>=0)&&!detSilent(local?0:me));
+function reactUI(){const b=$('#reactBtn');if(!b)return;b.hidden=!reactCan();if(b.hidden)$('#reactTray').hidden=true}
+function reactShow(who,k){
+  const R=REACTS.find(r=>r.k===k);if(!R||!S)return;
+  const el=document.createElement('div');el.className='rx';el.style.setProperty('--rc',R.c);el.style.left=(12+Math.random()*58)+'%';
+  el.innerHTML=`<span class="av">${face(COL[who]||'#ffd84d','happy',who)}</span><b class="L"></b>`;el.querySelector('b').textContent=R.t;
+  document.body.appendChild(el);setTimeout(()=>el.remove(),2600);
+  R.f.forEach((f,i)=>tone(f,.1,'triangle',.06,i*.09));
+}
+function reactSend(k){
+  if(!reactCan())return;const now=Date.now();if(now-reactLast<900)return;reactLast=now;
+  const who=local?0:me;reactShow(who,k);buzz(15);
+  if(!local&&net&&net.react)net.react({pid:myPid,k,id:String(rid())});
+  $('#reactTray').hidden=true;
+}
+const reactSeen=new Set();
+function reactIn(d){if(!d||!S)return;const id=String(d.id||'');if(!id||reactSeen.has(id))return;reactSeen.add(id);const who=S.ids.indexOf(String(d.pid||''));if(who<0||detSilent(who))return;if(REACTS.some(r=>r.k===d.k))reactShow(who,d.k)}
+$('#reactTray').innerHTML=REACTS.map(r=>`<button class="rbtn L" data-k="${r.k}" style="--rc:${r.c}">${r.t}</button>`).join('');
+$$('#reactTray .rbtn').forEach(b=>b.onclick=()=>reactSend(b.dataset.k));
+$('#reactBtn').onclick=()=>{$('#reactTray').hidden=!$('#reactTray').hidden;sfx.a()};
+
+/* ---------- NARRADOR (voz do próprio celular) ---------- */
+const NAR={on:LS.get('duelo-narr',true),voice:null,unlocked:false};
+function narVoice(){try{const vs=speechSynthesis.getVoices();NAR.voice=vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}catch(e){}}
+if('speechSynthesis'in window){narVoice();speechSynthesis.onvoiceschanged=narVoice}
+function narSay(t){
+  if(!NAR.on||muted||!('speechSynthesis'in window)||!t)return;
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';if(NAR.voice)u.voice=NAR.voice;u.rate=.95;u.pitch=.9;speechSynthesis.speak(u)}catch(e){}
+}
+document.addEventListener('pointerdown',()=>{if(NAR.unlocked||!('speechSynthesis'in window))return;NAR.unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{capture:true});
+
+/* ---------- AVATAR PRÓPRIO ---------- */
+const AV={};let myAvatar=LS.get('duelo-avatar','');
+const avOk=s=>typeof s==='string'&&s.length<60000&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+if(!avOk(myAvatar))myAvatar='';
+function avatarFor(who){
+  if(!Number.isInteger(who)||who<0)return'';
+  if(!S)return who===0?myAvatar:'';
+  if(local)return who===0?myAvatar:'';
+  const pid=S.ids[who];if(!pid)return'';
+  return pid===myPid?myAvatar:(AV[pid]||'');
+}
+function avIn(d){if(!d||typeof d.pid!=='string')return;const ok=avOk(d.img);if(ok)AV[d.pid]=d.img;else delete AV[d.pid];render()}
+function avProcess(file){
+  return new Promise((ok,no)=>{
+    if(!file||!/^image\//.test(file.type)){no(new Error('tipo'));return}
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const c=document.createElement('canvas'),N=128;c.width=N;c.height=N;const g=c.getContext('2d'),s=Math.min(im.width,im.height);
+      g.fillStyle='#fff';g.fillRect(0,0,N,N);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.72))};
+    im.onerror=()=>{URL.revokeObjectURL(url);no(new Error('img'))};im.src=url;
+  });
+}
+function avSet(img){myAvatar=img||'';LS.set('duelo-avatar',myAvatar);avUI();if(net&&net.avatar)net.avatar(myAvatar);render()}
+function avUI(){const p=$('#avPrev');if(p)p.innerHTML=myAvatar?`<img class="avimg" src="${myAvatar}" alt="Seu avatar">`:face(COL[0],'happy',-1);$('#avClear').hidden=!myAvatar}
+['#avFile','#avCam'].forEach(id=>{$(id).onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{avSet(await avProcess(f));sfx.join();toast('Avatar atualizado!')}catch(err){toast('Não deu para usar essa imagem')}}});
+$('#avClear').onclick=()=>{avSet('');sfx.a()};
+avUI();
 
 /* ---------- ligações ---------- */
 $('#bHost').onclick=hostRoom;$('#bJoin').onclick=joinRoom;$('#bLocal').onclick=localGame;
