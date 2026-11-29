@@ -519,20 +519,6 @@ button.nvc:active{background:#7cc8ef}
 .tmine{display:flex;justify-content:center;gap:10px}.tbtn{border:0;background:none;padding:0;transition:transform .15s}.tbtn .tcard{width:78px;height:112px;border-radius:12px}.tbtn .tcard b{font-size:38px}.tbtn .tcard i{font-size:34px}.tbtn .tcard em{font-size:10px;padding:2px 0}
 .tbtn:not(:disabled):hover,.tbtn:not(:disabled):focus-visible{transform:translateY(-8px)}.tbtn:disabled{opacity:.8}
 .tacts{justify-content:center;gap:8px;min-height:10px}.tacts .btn{width:auto;margin:0;font-size:22px;padding:8px 22px}.tacts .chip.tcov{cursor:pointer;font-size:15px;padding:8px 14px}
-.tvb{display:inline-flex;align-items:center;justify-content:center;gap:8px}.tvb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
-body.tv{overflow:hidden}body.tv .mic,body.tv .rxbtn,body.tv .rxtray,body.tv #play .tools,body.tv #back,body.tv .upd{display:none!important}
-body.tv #stage{pointer-events:none}body.tv .status::after{display:none!important}
-body.tv #play{max-width:560px;margin:0 auto 0 calc((100vw - 360px - 560px)/2);transform-origin:top left}
-body.tv #play.on{animation:none}
-.tvside{position:fixed;right:0;top:0;bottom:0;width:340px;box-sizing:border-box;padding:24px 20px;background:#fff8e4;color:#1c1917;border-left:4px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:40;overflow:auto}
-.tvside[hidden]{display:none}.tvlogo{font-size:54px;margin:0;line-height:1}.tvlogo span{color:var(--p0)}
-.tvs1{margin:10px 0 0;font-weight:900;opacity:.7}.tvcode{font-size:44px;margin:0;color:var(--p1);word-break:break-all;text-align:center;line-height:1.05}.tvs2{margin:0;text-align:center;font-size:14px}
-.tvlist{display:flex;flex-direction:column;gap:6px;width:100%;margin:14px 0}.tvlist .tvp{display:flex;align-items:center;gap:10px;border:3px solid var(--line);border-radius:14px;padding:4px 10px 4px 4px;background:#ffd84d;color:#1c1917;font-weight:900}.tvlist .tvp .av{width:36px;height:36px}.tvlist .tvp i{margin-left:auto;font-style:normal;font-size:13px;opacity:.75}.tvlist .tvp.off{opacity:.45}
-.tvw{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.tvw .logo{font-size:clamp(90px,11vw,170px)}.tvfaces{margin:0}.tvfaces .kid{height:clamp(160px,24vh,280px)}
-.tvhow{max-width:640px;text-align:left;font-size:clamp(18px,2vw,26px)}.tvhow .L{font-size:1.4em;margin:0 0 6px;text-align:center}.tvhow ol{margin:0;padding-left:1.3em;display:grid;gap:4px}.tvhow .tvcode{font-size:1.2em}
-.tvpl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}.tvpl .tvp{display:flex;align-items:center;gap:8px;border:3px solid var(--line);border-radius:99px;padding:4px 16px 4px 4px;background:var(--card);font-weight:900;font-size:22px;animation:pop .4s}.tvpl .tvp .av{width:44px;height:44px}
-.tvhint{font-size:clamp(22px,2.4vw,34px);margin:4px 0}
 .cpulv{text-align:center;margin-top:18px}.cpulv .L{font-size:22px;margin:0 0 8px}.cpulv .row{justify-content:center;gap:8px}.cpulv .dsmall{margin:8px 0 0}
 .a15{background:#ff8a1f}
 .bqring{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}
@@ -591,11 +577,10 @@ body.boomfx{animation:bqflash .8s}body.boomfx #stage{animation:bqquake .5s}
       <button class="btn" id="bHost">Criar sala e chamar a galera</button>
       <button class="btn blue" id="bJoin" hidden>Entrar no duelo</button>
       <button class="btn ghost" id="bCpu">Jogar contra a máquina</button>
-      <button class="btn ghost tvb" id="bTv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Abrir na TV (tela grande)</button>
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">33</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">34</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -640,17 +625,6 @@ body.boomfx{animation:bqflash .8s}body.boomfx #stage{animation:bqquake .5s}
   <footer class="foot"><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
 
-<!-- MODO TV: esperando -->
-<main id="tvwait" class="view">
-  <div class="tvw">
-    <h1 class="logo">Duelo<span>!</span></h1>
-    <div class="faces tvfaces" aria-hidden="true"><img class="kid k1" src="img/jogadora1.webp" alt="" width="427" height="440"><span class="vs">VS</span><img class="kid k2" src="img/jogadora2.webp" alt="" width="244" height="440"></div>
-    <div class="panel tvhow"><p class="L">Entre pelo celular</p><ol><li>Abra <b>duelo-jogos.vercel.app</b></li><li>Em <b>Nome da sala</b>, escreva <b class="tvcode" id="tvCode1"></b></li><li>Toque em <b>Criar sala e chamar a galera</b></li></ol></div>
-    <div class="tvpl" id="tvPl"></div>
-    <p class="tvhint L" id="tvHint">Esperando a galera entrar…</p>
-  </div>
-</main>
-
 <!-- JOGO -->
 <main id="play" class="view">
   <div class="top">
@@ -669,7 +643,6 @@ body.boomfx{animation:bqflash .8s}body.boomfx #stage{animation:bqquake .5s}
   <div class="tools"><button class="btn ghost" id="restart">Nova partida</button><button class="btn ghost" id="toLobby">Trocar jogo</button></div>
 </main>
 
-<aside class="tvside" id="tvSide" hidden><p class="tvlogo L">Duelo<span>!</span></p><p class="tvs1">Sala</p><p class="tvcode L" id="tvCode2"></p><p class="tvs2">Para entrar: <b>duelo-jogos.vercel.app</b>, nome da sala acima</p><div class="tvlist" id="tvList"></div><button class="chip" id="tvExit" style="color:#1c1917;background:#fff">Sair do modo TV</button></aside>
 <div class="cams" id="cams" hidden></div>
 <button class="rxbtn" id="reactBtn" hidden aria-label="Mandar reação"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8 14.5c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4"/></svg></button>
 <div class="rxtray" id="reactTray" hidden></div>
@@ -964,7 +937,7 @@ function enterRoom(host){
   joinAt=Date.now();rememberRoom();
   refreshOn();saveS();
   SS.set('duelo-room-'+code,{host});
-  try{location.hash=(tvMode?'tv-':'sala-')+code}catch(e){}
+  try{location.hash='sala-'+code}catch(e){}
   $('#link').value=linkFor();
   show('lobby');render();connect();
 }
@@ -976,34 +949,11 @@ function hostRoom(){
   if(fixed){code=fixed;LS.set('duelo-fixa',$('#roomName').value.trim());enterRoom(false);return}
   code=Math.random().toString(36).slice(2,7).padEnd(5,'x');enterRoom(true);
 }
-let joinAt=0,tvMode=false;
-function tvRoom(){
-  sfx.a();const fixed=slugRoom($('#roomName').value);
-  if($('#roomName').value.trim()&&fixed.length<3){$('#herr').textContent='O nome da sala precisa de pelo menos 3 letras ou números.';return}
-  tvEnter(fixed||Math.random().toString(36).slice(2,7).padEnd(5,'x'));
-}
-function tvEnter(c){code=c;tvMode=true;myName='';document.body.classList.add('tv');enterRoom(false);try{location.hash='tv-'+code}catch(e){}}
-function tvExit(){tvMode=false;document.body.classList.remove('tv');$('#tvSide').hidden=true;myName=LS.get('duelo-name','');leave()}
-function tvRender(){
-  if(!tvMode||!S)return;
-  $('#tvSide').hidden=!S.game;
-  const P=players(),pl=P.map(i=>`<span class="tvp${online[i]?'':' off'}"><span class="av">${face(COL[i],'happy',i)}</span>${esc(nm(i))}${S.game&&S.score[S.game]?`<i>${S.score[S.game][i]||0} vit.</i>`:''}</span>`).join('');
-  $('#tvCode1').textContent=code;$('#tvCode2').textContent=code;
-  $('#tvList').innerHTML=pl;$('#tvPl').innerHTML=pl;
-  $('#tvHint').textContent=P.length?(P.length<2?'Falta pelo menos mais um jogador…':'Escolham o jogo pelo celular!'):'Esperando a galera entrar…';
-  if(S.game){$$('#stage p,#stage span,#stage div').forEach(e=>{if(e.children.length===0&&/Você entrou no meio/.test(e.textContent))e.textContent='Acompanhe a partida aqui na telona!'});requestAnimationFrame(tvFit)}
-}
-function tvFit(){
-  const el=$('#play');if(!tvMode||!el.classList.contains('on'))return;
-  el.style.transform='';const h=el.scrollHeight,w=Math.max(el.offsetWidth,560);
-  const z=Math.max(1,Math.min(2.6,(innerHeight-10)/h,(innerWidth-360-20)/w));
-  el.style.marginLeft=Math.max(0,(innerWidth-360-w*z)/2)+'px';el.style.transform=`scale(${z})`;
-}
-addEventListener('resize',()=>{if(tvMode)tvFit()});
+let joinAt=0;
 function rememberRoom(){if(!code)return;const L=LS.get('duelo-salas',[]).filter(r=>r&&r.c!==code);L.unshift({c:code,at:Date.now()});L.slice(4).forEach(r=>{try{localStorage.removeItem('duelo-S-'+r.c)}catch(e){}});LS.set('duelo-salas',L.slice(0,4))}
 /* sala sem ninguém online: quem chegou pega uma vaga sozinho e vira anfitrião */
 setInterval(()=>{
-  if(tvMode||local||!S||!net||me>=0||!joinAt||Date.now()-joinAt<4500)return;
+  if(local||!S||!net||me>=0||!joinAt||Date.now()-joinAt<4500)return;
   if(players().some(i=>online[i]))return;
   let i=S.ids.findIndex(x=>!x);if(i<0)i=slotReusable();if(i<0)return;
   S.ids[i]=myPid;S.names[i]=myName;me=i;refreshOn();commit();
@@ -1022,7 +972,6 @@ function localGame(){if(!readName())return;CPU=false;sfx.a();if(net)net.close();
 function leave(){CPU=false;try{camReset();$('#reactBtn').hidden=true;$('#reactTray').hidden=true}catch(e){}if(net)net.close();net=null;try{radioStop();V.queue=[];radioBubble(-1);document.body.classList.remove('hasmic');$('#mic').hidden=true}catch(e){}S=null;local=false;amHost=false;peerOn=false;onPids=[];code='';closeModal();try{location.hash=''}catch(e){}bootHome();show('home')}
 function bootHome(){
   $('#myname').value=myName;
-  const tvm=/^tv-([a-z0-9-]{3,24})$/.exec(location.hash.slice(1));if(tvm&&!S){tvEnter(tvm[1]);return}
   const m=/^sala-([a-z0-9-]{3,24})$/.exec(location.hash.slice(1));
   const rf=LS.get('duelo-fixa','');if(rf&&!$('#roomName').value)$('#roomName').value=rf;
   const recent=LS.get('duelo-salas',[]).filter(r=>r&&typeof r.c==='string'&&/^[a-z0-9-]{3,24}$/.test(r.c)&&(!m||r.c!==m[1]));
@@ -1035,14 +984,14 @@ function bootHome(){
 function render(){
   if(!S)return;
   try{
-    if(!S.game){if($('#modal').dataset.kind==='res')closeModal();if(tvMode)show('tvwait');else{show('lobby');renderLobby()}}
+    if(!S.game){if($('#modal').dataset.kind==='res')closeModal();show('lobby');renderLobby()}
     else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem,quiz:rQuiz,desenho:rDraw,truco:rTruco,batata:rBatata})[S.game]()}
     if(S.game!=='detetive')document.body.classList.remove('night');
     $('#restart').hidden=S.game==='camp'||(S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over');
     document.body.classList.toggle('spect',TWO.includes(S.game)&&!local&&pme()<0);
     if(S.res&&S.res.id!==shownRes){const r=S.res;shownRes=r.id;setTimeout(()=>{if(S&&S.res&&S.res.id===r.id)showRes(r)},Number(r.d)||700)}
     if(!S.res&&!$('#modal').hidden&&$('#modal').dataset.kind==='res')closeModal();
-    radioUI();camUI();reactUI();tvRender();
+    radioUI();camUI();reactUI();
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length>=2&&peerOn)};
@@ -3497,7 +3446,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=33;let lastChk=0;
+  const APP_VER=34;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
@@ -3580,7 +3529,7 @@ $('#avClear').onclick=()=>{avSet('');sfx.a()};
 avUI();
 
 /* ---------- ligações ---------- */
-$('#bHost').onclick=hostRoom;$('#bTv').onclick=tvRoom;$('#tvExit').onclick=tvExit;$('#bJoin').onclick=joinRoom;$('#bCpu').onclick=cpuGame;
+$('#bHost').onclick=hostRoom;$('#bJoin').onclick=joinRoom;$('#bCpu').onclick=cpuGame;
 $('#myname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();(code?joinRoom:hostRoom)()}};
 $('#leave').onclick=leave;
 $('#back').onclick=toLobby;$('#toLobby').onclick=toLobby;
