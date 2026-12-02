@@ -15,7 +15,6 @@ Site estático: basta publicar o `index.html` (Vercel, Netlify, GitHub Pages).
 - Quebra-cabeça (com fotos da família)
 - Caça-palavras
 - Genius
-- Quem Sou Eu? (celular na testa)
 
 ## Contra a máquina
 Na tela inicial, "Jogar contra a máquina" abre os jogos de um celular com a Máquina como adversária (Velha, Forca, Damas, Dominó, Xadrez, Ludo, Batalha Naval, Memória e Truco).
