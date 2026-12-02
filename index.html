@@ -596,7 +596,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">37</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">38</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -697,7 +697,9 @@ const mine=p=>local||p===me;
 
 /* ---------- som, vibração, aviso ---------- */
 let ac=null;
-function tone(f,d,type,v,delay){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+(delay||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.1));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+(d||.1)+.03)}catch(e){}}
+function acWake(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}}
+['touchend','click','keydown'].forEach(ev=>addEventListener(ev,acWake,{passive:true}));
+function tone(f,d,type,v,delay){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+(delay||0);const o=ac.createOscillator(),g=ac.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.1));o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+(d||.1)+.03)}catch(e){}}
 const sfx={
   a:()=>tone(560,.08,'square',.05),b:()=>tone(400,.08,'square',.05),
   bad:()=>{tone(200,.2,'sawtooth',.045);tone(150,.25,'sawtooth',.04,.1)},
@@ -3303,7 +3305,9 @@ const gnOk=()=>local||(players().length>=2&&peerOn);
 const gnRes=X=>kidPd('gn',X);
 const gnSeq=(X,n)=>{const R=seedRnd(X.seed);return Array.from({length:n},()=>Math.floor(R()*4))};
 function gnStart(){const X=S.genius;X.pl=local?[0,1]:players();X.r++;X.seed=rid();X.ph='play';X.loc={};X.cpu=-1;X.k++;commit()}
-function gnLight(c,ms){const b=$(`.gnb[data-c="${c}"]`);if(b){b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),ms)}tone(GN_F[c],ms/1000*.9,'triangle',.09)}
+const GN_V=[['sine',.22,2],['square',.07,1.5],['triangle',.2,2],['sawtooth',.06,1.5]];
+function gnSound(c,ms){const[t,v,h]=GN_V[c],d=Math.max(.18,ms/1000*.9);tone(GN_F[c],d,t,v);tone(GN_F[c]*h,d*.7,'sine',v*.35);}
+function gnLight(c,ms){const b=$(`.gnb[data-c="${c}"]`);if(b){b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),ms)}gnSound(c,ms)}
 function gnPlayRound(){
   const X=S.genius;GN.show=true;GN.i=0;const seq=gnSeq(X,GN.lv),sp=Math.max(260,620-GN.lv*25);gnStatus();
   seq.forEach((c,k)=>setTimeout(()=>{if(S.game==='genius')gnLight(c,sp*.75)},500+k*sp));
@@ -3311,8 +3315,8 @@ function gnPlayRound(){
 }
 function gnStatus(){const t=$('#gnTxt');if(t)t.textContent=GN.dead?`Fim! Você chegou ao nível ${Math.max(0,GN.lv-1)}`:GN.show?'Preste atenção…':`Sua vez! Repita ${GN.lv} ${GN.lv===1?'cor':'cores'}`;const l=$('#gnLv');if(l)l.textContent=GN.lv;const w=$('#gnPad');if(w)w.classList.toggle('wait',GN.show||GN.dead)}
 function gnTap(c){
-  if(GN.show||GN.dead||!GN.lv)return;const X=S.genius,seq=gnSeq(X,GN.lv);
-  gnLight(c,220);
+  acWake();if(GN.show)return;if(GN.dead||!GN.lv){gnLight(c,160);return}const X=S.genius,seq=gnSeq(X,GN.lv);
+  gnLight(c,260);buzz(12);
   if(seq[GN.i]!==c){GN.dead=true;sfx.bad();buzz([120,60,120]);const lv=GN.lv-1;gnStatus();kidSend('gn',X,{lv,dead:1});return}
   GN.i++;
   if(GN.i>=seq.length){GN.lv++;sfx.king();if(!local&&GN.lv%2===0)kidSend('gn',X,{lv:GN.lv-1,dead:0});setTimeout(()=>{if(S.game==='genius'&&!GN.dead)gnPlayRound()},800)}
@@ -3693,7 +3697,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=37;let lastChk=0;
+  const APP_VER=38;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
