@@ -12,6 +12,9 @@ Site estático: basta publicar o `index.html` (Vercel, Netlify, GitHub Pages).
 - Desenha e Adivinha
 - Truco Paulista (1x1 ou duplas)
 - Batata Quente
+- Quebra-cabeça (com fotos da família)
+- Caça-palavras
+- Genius
 
 ## Contra a máquina
 Na tela inicial, "Jogar contra a máquina" abre os jogos de um celular com a Máquina como adversária (Velha, Forca, Damas, Dominó, Xadrez, Ludo, Batalha Naval, Memória e Truco).
