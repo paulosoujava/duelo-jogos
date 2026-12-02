@@ -313,7 +313,7 @@ text-shadow:3px 0 var(--line),-3px 0 var(--line),0 3px var(--line),0 -3px var(--
 .mic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;pointer-events:none}.mic svg rect{fill:#fff}
 .mic.rec{transform:scale(1.18);background:#c2271b;box-shadow:0 0 0 10px rgba(255,75,62,.35),0 0 0 22px rgba(255,75,62,.15);animation:pulse .8s ease-in-out infinite}
 .mict{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--line);color:#fff;font-weight:900;font-size:14px;padding:2px 10px;border-radius:99px;pointer-events:none}.mict:empty{display:none}
-.mictip{position:fixed;right:98px;bottom:40px;z-index:18;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;padding:6px 12px;border-radius:12px;pointer-events:none;animation:bob 1.6s ease-in-out infinite}
+.mictip{position:fixed;right:16px;bottom:104px;z-index:18;background:var(--ink);color:var(--bg);font-weight:900;font-size:14px;padding:6px 12px;border-radius:12px;pointer-events:none;animation:bob 1.6s ease-in-out infinite}
 body.hasmic .view{padding-bottom:120px}
 .vbub{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:19;display:flex;align-items:center;gap:10px;background:var(--pc);color:#fff;border:3px solid var(--line);border-radius:99px;box-shadow:0 5px 0 var(--line);padding:5px 16px 5px 5px;font-weight:900;animation:popin .35s cubic-bezier(.3,1.6,.5,1);max-width:92vw}
 .vbub .av{width:40px;height:40px;flex:none}.vbub .vtx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -401,12 +401,12 @@ body.night #camBtn,body.night #micTip{display:none!important}
 .rx .av{width:46px;height:46px;flex:none}.rx b{background:var(--rc);color:#fff;border:3px solid #1c1917;border-radius:18px;padding:4px 14px;font-size:24px;box-shadow:0 4px 0 #1c1917;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 @keyframes rxup{0%{transform:translateY(40px) scale(.4);opacity:0}12%{transform:translateY(0) scale(1.15);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{transform:translateY(-280px) rotate(-6deg);opacity:0}}
 body.night #reactBtn{display:none!important}
-body.hasmic .view{padding-bottom:max(240px,calc(var(--camh,0px) + 50px))}
+body.hasmic .view{padding-bottom:max(130px,calc(var(--camh,0px) + 50px))}
 .field.fixa small{font-weight:600;color:var(--soft);font-size:13px}
 .recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:900;font-size:14px}.recent:empty{display:none}.recent a{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
 .rank{display:grid;gap:6px;margin-top:22px}.rank h3{margin:0 0 4px;font-size:26px}.rank .chip{justify-self:center;margin-top:6px}
-.rk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"m n w" "m g w";align-items:center;column-gap:10px;padding:6px 8px;border-radius:14px}
-.rk.top{background:color-mix(in srgb,var(--gold) 45%,transparent)}
+.rkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"m n w" "m g w";align-items:center;column-gap:10px;padding:6px 8px;border-radius:14px}
+.rkrow.rktop{background:color-mix(in srgb,var(--gold) 45%,transparent)}
 .medal{grid-area:m;width:34px;height:34px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:400 18px 'Lilita One',sans-serif;background:var(--field)}
 .medal.m0{background:#ffbf1f;color:#1c1917}.medal.m1{background:#d6dbe0;color:#1c1917}.medal.m2{background:#d98a4a;color:#fff}
 .rkn{grid-area:n;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rkg{grid-area:g;font-size:12px;color:var(--soft)}.rkw{grid-area:w;font-size:26px}
@@ -580,7 +580,7 @@ body.boomfx{animation:bqflash .8s}body.boomfx #stage{animation:bqquake .5s}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">34</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">35</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -708,7 +708,7 @@ function face(col,mood,who){
 /* ---------- estado compartilhado (sala de até 4) ---------- */
 const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria','quiz','desenho','truco','batata'];
 const isMulti=g=>MULTI.includes(g);
-const myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
+let myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
 const pad=(a,n,f)=>{a=Array.isArray(a)?a.slice(0,n):[];while(a.length<n)a.push(f());return a};
 const blank=()=>({v:0,names:Array(MAXP).fill(''),ids:Array(MAXP).fill(''),game:null,score:Object.fromEntries(GAMES.map(g=>[g,Array(MAXP).fill(0)])),res:null,pd:Array.from({length:MAXP},()=>({v:0}))});
@@ -772,11 +772,12 @@ function slotReusable(){
   for(let i=0;i<MAXP;i++)if(S.ids[i]&&i!==me&&!online[i]&&(!S.game||!busy.has(i)))return i;
   return -1;
 }
+const sameNameSlot=(name,pid)=>{const n=String(name||'').trim().toLowerCase();if(!n||!S)return -1;return S.ids.findIndex((x,j)=>x&&x!==pid&&!online[j]&&String(S.names[j]||'').trim().toLowerCase()===n)};
 function hostHello(pid,name){
   if(!amHost||local||!S)return true;
   pid=String(pid||'').slice(0,16);name=String(name||'').trim().slice(0,12);if(!pid)return true;
   let i=S.ids.indexOf(pid);
-  if(i<0){i=S.ids.findIndex(x=>!x);if(i<0)i=slotReusable();if(i<0)return false}
+  if(i<0){i=sameNameSlot(name,pid);if(i<0)i=S.ids.findIndex(x=>!x);if(i<0)i=slotReusable();if(i<0)return false}
   if(S.ids[i]!==pid||S.names[i]!==name){S.ids[i]=pid;S.names[i]=name;refreshOn();commit()}
   return true;
 }
@@ -931,6 +932,8 @@ const linkFor=()=>(inClaude()?ART_URL:location.href.split('#')[0])+'#sala-'+code
 function readName(){const v=$('#myname').value.trim();if(!v){$('#herr').textContent='Coloca seu nome primeiro!';sfx.bad();$('#myname').focus();return null}$('#herr').textContent='';myName=v.slice(0,12);LS.set('duelo-name',myName);return myName}
 function enterRoom(host){
   amHost=host;local=false;peerOn=false;onPids=[];
+  /* mesma pessoa (mesmo nome) voltando à mesma sala usa a mesma identidade: nada de vaga duplicada */
+  if(myName){const k='duelo-pid-'+code+'-'+myName.trim().toLowerCase(),keep=LS.get(k,null);if(typeof keep==='string'&&/^p[a-z0-9]{4,12}$/.test(keep))myPid=keep;else LS.set(k,myPid)}
   const saved=SS.get('duelo-S-'+code,null)||LS.get('duelo-S-'+code,null);
   S=saved&&valid(saved)?saved:blank();
   if(host){me=0;S.ids[0]=myPid;S.names[0]=myName;S.v++}else me=S.ids.indexOf(myPid);
@@ -955,7 +958,7 @@ function rememberRoom(){if(!code)return;const L=LS.get('duelo-salas',[]).filter(
 setInterval(()=>{
   if(local||!S||!net||me>=0||!joinAt||Date.now()-joinAt<4500)return;
   if(players().some(i=>online[i]))return;
-  let i=S.ids.findIndex(x=>!x);if(i<0)i=slotReusable();if(i<0)return;
+  let i=sameNameSlot(myName,myPid);if(i<0)i=S.ids.findIndex(x=>!x);if(i<0)i=slotReusable();if(i<0)return;
   S.ids[i]=myPid;S.names[i]=myName;me=i;refreshOn();commit();
 },1500);
 /* no saguão, o anfitrião libera a vaga de quem está fora há mais de 25 s */
@@ -1039,7 +1042,7 @@ function rankUI(){
   const L=Object.values(S.rank||{}).filter(r=>r&&r.w>0).sort((a,b)=>b.w-a.w).slice(0,10);
   box.hidden=!L.length;if(!L.length)return;
   const medal=k=>k<3?`<span class="medal m${k}">${k+1}</span>`:`<span class="medal">${k+1}</span>`;
-  box.innerHTML=`<h3 class="L">Ranking da sala</h3>${L.map((r,k)=>{const best=Object.entries(r.g||{}).sort((a,b)=>b[1]-a[1])[0];return `<div class="rk${k===0?' top':''}">${medal(k)}<b class="rkn">${esc(r.n)}</b><span class="rkg">${best?`melhor em ${esc(GT[best[0]]||best[0])}`:''}</span><b class="L rkw">${r.w}</b></div>`}).join('')}${amHost||local?'<button class="chip" id="rankClr">Zerar ranking</button>':''}`;
+  box.innerHTML=`<h3 class="L">Ranking da sala</h3>${L.map((r,k)=>{const best=Object.entries(r.g||{}).sort((a,b)=>b[1]-a[1])[0];return `<div class="rkrow${k===0?' rktop':''}">${medal(k)}<b class="rkn">${esc(r.n)}</b><span class="rkg">${best?`melhor em ${esc(GT[best[0]]||best[0])}`:''}</span><b class="L rkw">${r.w}</b></div>`}).join('')}${amHost||local?'<button class="chip" id="rankClr">Zerar ranking</button>':''}`;
   const c=$('#rankClr');if(c)c.onclick=()=>{openModal('<h2>Zerar o ranking?</h2><p>As vitórias acumuladas de todo mundo nesta sala serão apagadas.</p><div class="row"><button class="btn" id="rcY">Zerar</button><button class="btn ghost" id="rcN">Cancelar</button></div>','ui');$('#rcN').onclick=closeModal;$('#rcY').onclick=()=>{closeModal();S.rank={};if(local)LS.set(CPU?'duelo-rank-cpu':'duelo-rank-local',{});commit()}};
 }
 function homeScores(){
@@ -3219,7 +3222,7 @@ function radioUI(){
   const vb=$('#vozBtn');if(vb){vb.hidden=local||!net||!net.sendVoice;vb.textContent=V.listen?'Vozes ligadas':'Vozes desligadas'}
 }
 function radioUnlock(){
-  if(V.unlocked)return;V.unlocked=true;
+  if(V.unlocked)return;V.unlocked=true;V.askedTap=false;
   try{V.el=V.el||new Audio();V.el.src=VSILENT;const p=V.el.play();if(p&&p.catch)p.catch(()=>{V.unlocked=false})}catch(e){V.unlocked=false}
   if(V.pending){const it=V.pending;V.pending=null;V.queue.unshift(it);setTimeout(radioPlay,200)}
 }
@@ -3284,7 +3287,9 @@ function radioPlay(){
   const done=()=>{if(ended)return;ended=true;clearTimeout(guard);V.playing=false;radioBubble(-1);a.onended=a.onerror=null;setTimeout(()=>{try{URL.revokeObjectURL(it.url)}catch(e){}},2000);setTimeout(radioPlay,200)};
   const guard=setTimeout(done,it.dur+4000);
   a.onended=done;a.onerror=done;a.src=it.url;radioBubble(it.who);buzz(15);
-  try{const p=a.play();if(p&&p.catch)p.catch(()=>{V.pending=it;V.unlocked=false;ended=true;clearTimeout(guard);V.playing=false;radioBubble(-1);toast(`${nm(it.who)} mandou um áudio. Toque na tela para ouvir.`)})}catch(e){done()}
+  try{const p=a.play();if(p&&p.catch)p.catch(err=>{it.tries=(it.tries||0)+1;
+    if(err&&err.name==='NotAllowedError'&&it.tries<2){V.pending=it;V.unlocked=false;ended=true;clearTimeout(guard);V.playing=false;radioBubble(-1);if(!V.askedTap){V.askedTap=true;toast(`${nm(it.who)} mandou um áudio. Toque na tela para ouvir.`)}}
+    else{if(!V.badFmt){V.badFmt=true;toast('Um áudio não pôde tocar neste celular.')}done()}})}catch(e){done()}
 }
 {
   const m=$('#mic');
@@ -3446,7 +3451,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=34;let lastChk=0;
+  const APP_VER=35;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
@@ -3467,11 +3472,12 @@ const reactCan=()=>!!(S&&(local||me>=0)&&!detSilent(local?0:me));
 function reactUI(){const b=$('#reactBtn');if(!b)return;b.hidden=!reactCan();if(b.hidden)$('#reactTray').hidden=true;floatStack()}
 /* botões flutuantes (microfone, câmera, reações) empilhados de baixo para cima, sem buracos */
 function floatStack(){
-  const base='max(18px, env(safe-area-inset-bottom))',mic=$('#mic'),cam=$('#camBtn'),rx=$('#reactBtn'),tray=$('#reactTray');
-  let y=mic&&!mic.hidden?88:0;
-  if(cam){cam.style.bottom=`calc(${base} + ${y}px)`;if(!cam.hidden)y+=70}
-  if(rx){rx.style.bottom=`calc(${base} + ${y+4}px)`;if(tray)tray.style.bottom=`calc(${base} + ${Math.max(0,y-56)}px)`}
+  const base='max(18px, env(safe-area-inset-bottom))',edge='max(16px, env(safe-area-inset-right))',mic=$('#mic'),cam=$('#camBtn'),rx=$('#reactBtn'),tray=$('#reactTray');
+  let x=mic&&!mic.hidden?84:0;
+  if(cam){cam.style.right=`calc(${edge} + ${x}px)`;cam.style.bottom=`calc(${base} + ${x?8:0}px)`;if(!cam.hidden)x+=66}
+  if(rx){rx.style.right=`calc(${edge} + ${x}px)`;rx.style.bottom=`calc(${base} + ${x?12:0}px)`;if(tray){tray.style.right=`calc(${edge} + ${Math.max(0,x-60)}px)`;tray.style.bottom=`calc(${base} + 70px)`}}
 }
+
 function reactShow(who,k){
   const R=REACTS.find(r=>r.k===k);if(!R||!S)return;
   const el=document.createElement('div');el.className='rx';el.style.setProperty('--rc',R.c);el.style.left=(12+Math.random()*58)+'%';
