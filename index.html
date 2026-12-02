@@ -35,7 +35,7 @@ body{margin:0;min-height:100vh;background:radial-gradient(var(--dot) 1.7px,trans
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:not-allowed}
 :focus-visible{outline:3px dashed var(--p1);outline-offset:3px}
-.view{display:none;max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+.view{display:none;max-width:980px;margin:0 auto;padding:18px max(4vw,14px) 110px}
 .view.on{display:block;animation:enter .35s ease}
 #play,#home{max-width:560px}#lobby{max-width:760px}
 .L{font-family:'Lilita One',Impact,sans-serif;font-weight:400}
@@ -561,24 +561,27 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
 .game{position:relative}.game[hidden]{display:none}
 .fav{position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;cursor:pointer;z-index:2}.fav svg{width:26px;height:26px;fill:none;stroke:var(--line);stroke-width:2;stroke-linejoin:round;opacity:.45;transition:transform .2s}.fav.on svg{fill:#ffbf1f;opacity:1;transform:scale(1.15)}.fav:focus-visible{outline:3px solid var(--p1)}
 .howbtn{font:400 26px 'Lilita One',sans-serif;line-height:1}
-#play .top{gap:8px}
+#play .top{gap:8px}#gtitle{font-size:clamp(20px,6.2vw,30px);min-width:0}
 .howg{font-size:22px;margin:0 0 6px;color:var(--p1)}.howl{text-align:left;margin:6px 0 16px;padding-left:1.3em;display:grid;gap:10px;font-size:17px;line-height:1.35}.howl li::marker{font-family:'Lilita One',sans-serif;color:var(--p0)}
 .medg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-height:60vh;overflow:auto;padding:2px}
 .med{border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--field);opacity:.55}.med.on{opacity:1;background:var(--gold);color:#1c1917}.med b{font-size:14px;line-height:1.15}.med small{font-size:11.5px;line-height:1.2}.medi{font-size:30px;line-height:1.1}
 .a20{background:#1c3f8f}
-.mlw{display:flex;flex-direction:column;gap:10px;width:min(100%,460px);margin:0 auto}
+.mlw{display:flex;flex-direction:column;gap:14px;width:min(100%,460px);margin:0 auto}
+.mlbox{display:flex;flex-direction:column;gap:14px}
 .mlbig{font-size:34px;margin:0;color:var(--p1)}
 .mltop{display:flex;justify-content:space-between;align-items:center;gap:8px}.mlq{font-size:22px}.mlval{background:#1c3f8f;color:#ffd84d;border:3px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:900}.mlval b{color:#fff}
-.mlcard{font-size:21px;line-height:1.25;text-align:center;background:#1c3f8f;color:#fff;padding:18px 14px}
-.mlopts{display:grid;gap:8px}.mlo{display:flex;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:10px 12px;font:800 17px Nunito,system-ui,sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer}
+.mlcard{margin:0 0 4px;font-size:21px;line-height:1.25;text-align:center;background:#1c3f8f;color:#fff;padding:18px 14px}
+.mlopts{display:grid;gap:12px}.mlo{display:flex;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:10px 12px;font:800 17px Nunito,system-ui,sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer}
 .mlo b{flex:none;width:32px;height:32px;border-radius:50%;background:#1c3f8f;color:#ffd84d;display:grid;place-items:center;font:400 18px 'Lilita One',sans-serif}
-.mlo.gone{visibility:hidden}.mlo.picked{background:#ffbf1f;color:#1c1917;animation:pulse .8s infinite}.mlo.right{background:#1fa34a;color:#fff;animation:qok .5s}.mlo.wrongp{background:#ff4b3e;color:#fff}.mlo:disabled{cursor:default}
+.mlo.gone{display:none}.mlo.picked{background:#ffbf1f;color:#1c1917;animation:mlblink .8s infinite}@keyframes mlblink{50%{background:#ffe08a}}.mlo.right{background:#1fa34a;color:#fff}.mlo.wrongp{background:#ff4b3e;color:#fff}.mlo:disabled{cursor:default}
 .mlconf{text-align:center;border:3px solid var(--line);border-radius:18px;background:var(--gold);color:#1c1917;padding:10px;animation:pop .3s}.mlconf .L{font-size:24px;margin:0 0 8px}.mlconf .row{justify-content:center;gap:8px}.mlconf .btn{width:auto;margin:0;padding:10px 16px}
 .mlsus{text-align:center;font-size:28px;margin:4px 0;animation:pop .4s}.mlsus.ok{color:#1fa34a}.mlsus.no{color:#d62b20}
 .mlhelp{border:3px dashed var(--line);border-radius:14px;padding:8px 12px;background:var(--field);margin:0;font-size:15px}.mlhelp p{margin:2px 0}
 .mlbars{display:grid;gap:4px}.mlbars span{display:flex;align-items:center;gap:8px;font-weight:900}.mlbars i{display:block;height:14px;background:var(--p1);border-radius:8px;min-width:4px}
-.mlhelps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mlhelps .chip:disabled{opacity:.35;text-decoration:line-through}
-.mlmoney{display:flex;justify-content:space-between;gap:6px;font-size:13px;text-align:center}.mlmoney span{flex:1;border:2px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}.mlmoney b{display:block;font-size:14px}
+.mlhelps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}.mlhelps .chip{width:100%;margin:0;padding:10px 6px;font-size:15px}.mlhelps .dsmall{grid-column:1/-1;text-align:center}.mlhelps .chip:disabled{opacity:.35;text-decoration:line-through}
+.mlmoney{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;text-align:center}.mlmoney span{flex:1;border:2px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}.mlmoney b{display:block;font-size:14px}
+.mlw #mlStop{width:100%;margin:0}
+.mlw .mscore{margin-top:4px}
 .mlladder{border:3px solid var(--line);border-radius:14px;background:var(--card);padding:6px 10px}.mlladder summary{font-weight:900;cursor:pointer}.mlladder div{display:flex;flex-direction:column;gap:2px;margin-top:6px}
 .mlr{font-weight:800;font-size:14px;padding:2px 8px;border-radius:8px}.mlr.ok{opacity:.45}.mlr.mark{border-bottom:2px dashed var(--line)}.mlr.cur{background:#ffbf1f;color:#1c1917}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
@@ -620,7 +623,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">41</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">42</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -3517,7 +3520,7 @@ function rMilhao(){
   if(X.ph==='setup')h=`<div class="panel sbox c"><p class="L mlbig">Rumo ao Milhão</p><p>16 perguntas, do fácil ao muito difícil. Cada acerto aumenta o prêmio até <b>R$ 1 milhão</b>!</p><p class="dsmall">Parou, leva o que tem. Errou, leva a metade. Na última pergunta, errou perde tudo. Ajudas: Cartas, Placas, Universitários e 3 pulos.</p><p class="dsmall">O dinheiro é de mentirinha!</p><button class="btn" id="mlGo">Começar o jogo</button></div>`;
   else if(X.ph==='play'){
     if(ML.gid!==gk){ML.gid=gk;const d=R(kidMine());ML.run=mlNewRun(X);if(d&&d.done){ML.run.state='end';ML.run.val=d.val;ML.run.why=d.why||''}else mlLoadQ(ML.run)}
-    h=`<div class="mlw"><div id="mlBox"></div><div id="mlBoard">${board}</div></div>`;
+    h=`<div class="mlw"><div id="mlBox" class="mlbox"></div><div id="mlBoard">${board}</div></div>`;
   }else h=board;
   stage.innerHTML=h;stage.dataset.k=key;if(X.ph==='play')mlRender();
   const go=$('#mlGo');if(go)go.onclick=()=>{if(!mlOk()){toast('Tem jogador desconectado');return}sfx.join();mlStart()};
@@ -3964,7 +3967,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=41;let lastChk=0;
+  const APP_VER=42;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{

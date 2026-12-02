@@ -1,7 +1,7 @@
 /* Duelo! — guarda o site no celular para abrir rápido e funcionar sem internet no modo "mesmo celular".
    Página: busca a versão nova primeiro (para receber atualizações) e usa a guardada se estiver sem internet.
    Imagens, fontes e bibliotecas: usa a guardada e atualiza por trás. */
-const CACHE='duelo-v41';
+const CACHE='duelo-v42';
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 const CORE=['./','./index.html','./manifest.webmanifest','./img/icon-192.png','./img/icon-512.png','./img/jogadora1.webp','./img/jogadora2.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
