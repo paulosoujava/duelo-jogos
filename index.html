@@ -565,6 +565,22 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
 .howg{font-size:22px;margin:0 0 6px;color:var(--p1)}.howl{text-align:left;margin:6px 0 16px;padding-left:1.3em;display:grid;gap:10px;font-size:17px;line-height:1.35}.howl li::marker{font-family:'Lilita One',sans-serif;color:var(--p0)}
 .medg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-height:60vh;overflow:auto;padding:2px}
 .med{border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--field);opacity:.55}.med.on{opacity:1;background:var(--gold);color:#1c1917}.med b{font-size:14px;line-height:1.15}.med small{font-size:11.5px;line-height:1.2}.medi{font-size:30px;line-height:1.1}
+.a20{background:#1c3f8f}
+.mlw{display:flex;flex-direction:column;gap:10px;width:min(100%,460px);margin:0 auto}
+.mlbig{font-size:34px;margin:0;color:var(--p1)}
+.mltop{display:flex;justify-content:space-between;align-items:center;gap:8px}.mlq{font-size:22px}.mlval{background:#1c3f8f;color:#ffd84d;border:3px solid var(--line);border-radius:99px;padding:4px 12px;font-weight:900}.mlval b{color:#fff}
+.mlcard{font-size:21px;line-height:1.25;text-align:center;background:#1c3f8f;color:#fff;padding:18px 14px}
+.mlopts{display:grid;gap:8px}.mlo{display:flex;align-items:center;gap:10px;text-align:left;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:10px 12px;font:800 17px Nunito,system-ui,sans-serif;box-shadow:0 4px 0 var(--line);cursor:pointer}
+.mlo b{flex:none;width:32px;height:32px;border-radius:50%;background:#1c3f8f;color:#ffd84d;display:grid;place-items:center;font:400 18px 'Lilita One',sans-serif}
+.mlo.gone{visibility:hidden}.mlo.picked{background:#ffbf1f;color:#1c1917;animation:pulse .8s infinite}.mlo.right{background:#1fa34a;color:#fff;animation:qok .5s}.mlo.wrongp{background:#ff4b3e;color:#fff}.mlo:disabled{cursor:default}
+.mlconf{text-align:center;border:3px solid var(--line);border-radius:18px;background:var(--gold);color:#1c1917;padding:10px;animation:pop .3s}.mlconf .L{font-size:24px;margin:0 0 8px}.mlconf .row{justify-content:center;gap:8px}.mlconf .btn{width:auto;margin:0;padding:10px 16px}
+.mlsus{text-align:center;font-size:28px;margin:4px 0;animation:pop .4s}.mlsus.ok{color:#1fa34a}.mlsus.no{color:#d62b20}
+.mlhelp{border:3px dashed var(--line);border-radius:14px;padding:8px 12px;background:var(--field);margin:0;font-size:15px}.mlhelp p{margin:2px 0}
+.mlbars{display:grid;gap:4px}.mlbars span{display:flex;align-items:center;gap:8px;font-weight:900}.mlbars i{display:block;height:14px;background:var(--p1);border-radius:8px;min-width:4px}
+.mlhelps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.mlhelps .chip:disabled{opacity:.35;text-decoration:line-through}
+.mlmoney{display:flex;justify-content:space-between;gap:6px;font-size:13px;text-align:center}.mlmoney span{flex:1;border:2px solid var(--line);border-radius:12px;padding:4px;background:var(--card)}.mlmoney b{display:block;font-size:14px}
+.mlladder{border:3px solid var(--line);border-radius:14px;background:var(--card);padding:6px 10px}.mlladder summary{font-weight:900;cursor:pointer}.mlladder div{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.mlr{font-weight:800;font-size:14px;padding:2px 8px;border-radius:8px}.mlr.ok{opacity:.45}.mlr.mark{border-bottom:2px dashed var(--line)}.mlr.cur{background:#ffbf1f;color:#1c1917}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -587,7 +603,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
 <main id="home" class="view on">
   <header class="hero">
     <h1 class="logo">Duelo<span>!</span></h1>
-    <p class="sub">Dezenove jogos, até 10 jogadores, cada um no seu celular.</p>
+    <p class="sub">Vinte jogos, até 10 jogadores, cada um no seu celular.</p>
   </header>
   <div class="faces" aria-hidden="true"><img class="kid k1" src="img/jogadora1.webp" alt="" width="427" height="440"><span class="vs">VS</span><img class="kid k2" src="img/jogadora2.webp" alt="" width="244" height="440"></div>
   <section class="panel">
@@ -604,7 +620,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">40</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">41</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -649,6 +665,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     <button class="game" data-g="quebra"><span class="art a16"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8h22v7a5 5 0 1 0 0 8v7H8z" fill="#ff4b3e" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 8h22v22h-7a5 5 0 1 1-8 0h-7z" fill="#2f6bff" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/><path d="M8 34h7a5 5 0 1 1 8 0h7v22H8z" fill="#1fa34a" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/><path d="M34 34h22v22H34v-7a5 5 0 1 0 0-8z" fill="#ffbf1f" stroke="#1c1917" stroke-width="3.5" stroke-linejoin="round"/></svg></span><span class="gt">Quebra-cabeça</span><span class="gd">Monte a foto antes de todo mundo! Use as figurinhas das meninas ou uma foto da família.</span><span class="gx"></span><span class="gs" id="s-quebra"></span></button>
     <button class="game" data-g="caca"><span class="art a17"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="7" fill="#fff8e4" stroke="#1c1917" stroke-width="4"/><text x="15" y="28" font-family="Lilita One,sans-serif" font-size="14" fill="#1c1917">G A</text><text x="15" y="46" font-family="Lilita One,sans-serif" font-size="14" fill="#1c1917">T O</text><rect x="12" y="15" width="40" height="16" rx="8" fill="none" stroke="#ff4b3e" stroke-width="3.5"/></svg></span><span class="gt">Caça-palavras</span><span class="gd">Bichos, frutas, cores… Ache todas as palavras escondidas antes dos outros!</span><span class="gx"></span><span class="gs" id="s-caca"></span></button>
     <button class="game" data-g="genius"><span class="art a18"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 6a26 26 0 0 0-24 24h24z" fill="#1fa34a" stroke="#1c1917" stroke-width="3.5"/><path d="M34 6a26 26 0 0 1 24 24H34z" fill="#ff4b3e" stroke="#1c1917" stroke-width="3.5"/><path d="M6 34a26 26 0 0 0 24 24V34z" fill="#ffbf1f" stroke="#1c1917" stroke-width="3.5"/><path d="M58 34a26 26 0 0 1-24 24V34z" fill="#2f6bff" stroke="#1c1917" stroke-width="3.5"/></svg></span><span class="gt">Genius</span><span class="gd">As cores acendem em sequência e você repete. Cada rodada, mais uma cor. Até onde você vai?</span><span class="gx"></span><span class="gs" id="s-genius"></span></button>
+    <button class="game" data-g="milhao"><span class="art a20"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="#ffbf1f" stroke="#1c1917" stroke-width="4"/><circle cx="32" cy="32" r="18" fill="none" stroke="#1c1917" stroke-width="2.5" stroke-dasharray="3 4"/><text x="32" y="41" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="26" fill="#1c1917">$</text></svg></span><span class="gt">Rumo ao Milhão</span><span class="gd">16 perguntas até R$ 1 milhão! Use as cartas, as placas e os universitários. Vai parar ou arriscar?</span><span class="gx"></span><span class="gs" id="s-milhao"></span></button>
   </section>
   <footer class="foot"><button class="chip" id="medBtn">Medalhas</button><button class="chip" id="vozBtn" hidden>Vozes ligadas</button><button class="chip" id="reset">Zerar placar</button></footer>
 </main>
@@ -692,8 +709,8 @@ const mk=st=>({get(k,d){try{const v=st.getItem(k);return v?JSON.parse(v):d}catch
 let LS,SS;try{LS=mk(localStorage);SS=mk(sessionStorage)}catch(e){LS=SS={get:(k,d)=>d,set(){}}}
 const ART_URL='https://claude.ai/artifact/Cg5UZfm4NpQTAFUabdRpNj';
 const COL=['#ff4b3e','#2f6bff','#1fa34a','#ffbf1f','#ff8a1f','#e05bb0','#8b5cf6','#14b8a6','#a3622b','#64748b'];
-const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória',quiz:'Quiz',desenho:'Desenha e Adivinha',truco:'Truco',batata:'Batata Quente',quebra:'Quebra-cabeça',caca:'Caça-palavras',genius:'Genius'};
-const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria','quiz','desenho','truco','batata','quebra','caca','genius'];
+const TITLES={velha:'Jogo da Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop!',ludo:'Ludo',detetive:'Detetive',senha:'Senha',camp:'Campeonato',naval:'Batalha Naval',memoria:'Memória',quiz:'Quiz',desenho:'Desenha e Adivinha',truco:'Truco',batata:'Batata Quente',quebra:'Quebra-cabeça',caca:'Caça-palavras',genius:'Genius',milhao:'Rumo ao Milhão'};
+const GAMES=['velha','forca','damas','domino','xadrez','stop','ludo','detetive','senha','camp','naval','memoria','quiz','desenho','truco','batata','quebra','caca','genius','milhao'];
 const inClaude=()=>!!(window.claude&&typeof window.claude.use==='function');
 const rid=()=>Math.floor(Math.random()*2e9)+1;
 let muted=LS.get('duelo-mute',false);
@@ -737,7 +754,7 @@ function face(col,mood,who){
 }
 
 /* ---------- estado compartilhado (sala de até 4) ---------- */
-const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria','quiz','desenho','truco','batata','quebra','caca','genius'];
+const MAXP=10,MULTI=['stop','ludo','detetive','senha','camp','memoria','quiz','desenho','truco','batata','quebra','caca','genius','milhao'];
 const isMulti=g=>MULTI.includes(g);
 let myPid=SS.get('duelo-pid',null)||(()=>{const p='p'+Math.random().toString(36).slice(2,10);SS.set('duelo-pid',p);return p})();
 let online=[true,false,false,false],onPids=[],amHost=false;
@@ -762,6 +779,7 @@ function valid(st){
   if(st.game==='camp'&&!st.camp)return false;
   if(st.game==='quebra'&&!(st.quebra&&Array.isArray(st.quebra.pl)&&[3,4,5].includes(st.quebra.n)&&typeof st.quebra.pic==='string'&&typeof st.quebra.photo==='string'&&/^[a-z0-9]{0,16}$/.test(st.quebra.photo)))return false;
   if(st.game==='caca'&&!(st.caca&&Array.isArray(st.caca.pl)&&Array.isArray(st.caca.words)&&typeof st.caca.grid==='string'&&/^[A-Z]*$/.test(st.caca.grid)&&[8,9,10].includes(st.caca.N)))return false;
+  if(st.game==='milhao'&&!(st.milhao&&Array.isArray(st.milhao.pl)))return false;
   if(st.game==='genius'&&!(st.genius&&Array.isArray(st.genius.pl)))return false;
   if(st.game==='batata'&&!(st.batata&&Array.isArray(st.batata.pl)&&Array.isArray(st.batata.lives)&&Array.isArray(st.batata.used)&&typeof st.batata.cat==='string'))return false;
   if(st.game==='truco'&&!(st.truco&&Array.isArray(st.truco.seats)&&Array.isArray(st.truco.sc)&&Array.isArray(st.truco.pick)&&(!st.truco.m||(Array.isArray(st.truco.m.h)&&st.truco.m.h.every(a=>Array.isArray(a)&&a.every(trOkCard))&&trOkCard(st.truco.m.vira)&&Array.isArray(st.truco.m.table)&&Array.isArray(st.truco.m.vz)))))return false;
@@ -1022,7 +1040,7 @@ function render(){
   if(!S)return;
   try{
     if(!S.game){if($('#modal').dataset.kind==='res')closeModal();show('lobby');renderLobby()}
-    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem,quiz:rQuiz,desenho:rDraw,truco:rTruco,batata:rBatata,quebra:rQuebra,caca:rCaca,genius:rGenius})[S.game]()}
+    else{show('play');$('#gtitle').textContent=TITLES[S.game];bar();({velha:rV,forca:rF,damas:rD,domino:rDo,xadrez:rX,stop:rS,ludo:rL,detetive:rDet,senha:rSen,camp:rCamp,naval:rNaval,memoria:rMem,quiz:rQuiz,desenho:rDraw,truco:rTruco,batata:rBatata,quebra:rQuebra,caca:rCaca,genius:rGenius,milhao:rMilhao})[S.game]()}
     if(S.game!=='detetive')document.body.classList.remove('night');
     $('#restart').hidden=S.game==='camp'||(S.game==='detetive'&&!!S.detetive&&S.detetive.ph!=='over');
     document.body.classList.toggle('spect',TWO.includes(S.game)&&!local&&pme()<0);
@@ -1032,10 +1050,10 @@ function render(){
   }catch(e){console.error(e)}
 }
 const twoOk=()=>{const P=players();return local||(P.length>=2&&peerOn)};
-const gameOk=g=>g==='quebra'?pzOk():g==='caca'?cpOk():g==='genius'?gnOk():g==='batata'?bqOk():g==='truco'?(local||(players().length>=2&&peerOn)):g==='desenho'?drOk():g==='quiz'?qzOk():g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
+const gameOk=g=>g==='milhao'?mlOk():g==='quebra'?pzOk():g==='caca'?cpOk():g==='genius'?gnOk():g==='batata'?bqOk():g==='truco'?(local||(players().length>=2&&peerOn)):g==='desenho'?drOk():g==='quiz'?qzOk():g==='memoria'?(local||(players().length>=2&&peerOn)):g==='camp'?campOk():g==='senha'?senOk():g==='detetive'?detOk():g==='stop'?(!local&&players().length>=2&&players().length<=4&&peerOn):g==='ludo'?(local||(players().length>=2&&players().length<=4&&peerOn)):twoOk();
 function gameWhy(g){
   if(gameOk(g)&&TWO.includes(g)&&!local&&players().length>2)return '2 jogadores · escolham a dupla';
-  if(gameOk(g))return g==='quebra'||g==='caca'||g==='genius'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 a 10 jogadores'):g==='batata'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 a 10 jogadores'):g==='truco'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 ou 4 jogadores (duplas)'):g==='quiz'||g==='desenho'?'2 a 10 jogadores':g==='memoria'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
+  if(gameOk(g))return g==='quebra'||g==='caca'||g==='genius'||g==='milhao'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 a 10 jogadores'):g==='batata'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 a 10 jogadores'):g==='truco'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 ou 4 jogadores (duplas)'):g==='quiz'||g==='desenho'?'2 a 10 jogadores':g==='memoria'?(local?(CPU?'Você contra a Máquina':'2 jogadores neste celular'):'2 a 10 jogadores'):g==='camp'?(S&&S.camp&&S.camp.champ<0?'Em andamento: toque para voltar':'3 a 10 jogadores'):g==='senha'?'2 a 10 jogadores':g==='detetive'?'4 a 10 jogadores':isMulti(g)?'2 a 4 jogadores':'2 jogadores';
   if(g==='camp'&&players().length<3)return 'Precisa de 3 jogadores ou mais';
   if((g==='stop'||g==='detetive'||g==='senha'||g==='camp'||g==='quiz'||g==='desenho')&&local)return 'Só online, cada um no seu celular';
   const n=players().length;
@@ -1070,7 +1088,7 @@ function renderLobby(){
   $('#shareRow').hidden=!(navigator.share&&!inClaude());
   homeScores();rankUI();
 }
-const GT={quebra:'Quebra-cabeça',caca:'Caça-palavras',genius:'Genius',batata:'Batata Quente',truco:'Truco',desenho:'Desenha e Adivinha',quiz:'Quiz',memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
+const GT={milhao:'Rumo ao Milhão',quebra:'Quebra-cabeça',caca:'Caça-palavras',genius:'Genius',batata:'Batata Quente',truco:'Truco',desenho:'Desenha e Adivinha',quiz:'Quiz',memoria:'Memória',naval:'Batalha Naval',camp:'Campeonato',velha:'Velha',forca:'Forca',damas:'Damas',domino:'Dominó',xadrez:'Xadrez',stop:'Stop',ludo:'Ludo',detetive:'Detetive',senha:'Senha'};
 function rankUI(){
   const box=$('#rank');if(!box||!S)return;
   const L=Object.values(S.rank||{}).filter(r=>r&&r.w>0).sort((a,b)=>b.w-a.w).slice(0,10);
@@ -1085,8 +1103,8 @@ function homeScores(){
 }
 function bar(){
   const g=S.game,multi=isMulti(g);
-  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco'||g==='batata'||g==='quebra'||g==='caca'||g==='genius';
-  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco'||g==='batata'||g==='quebra'||g==='caca'||g==='genius')return;
+  $('#bar2').hidden=multi;$('#mbar').hidden=!multi||g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco'||g==='batata'||g==='quebra'||g==='caca'||g==='genius'||g==='milhao';
+  if(g==='detetive'||g==='senha'||g==='camp'||g==='memoria'||g==='quiz'||g==='desenho'||g==='truco'||g==='batata'||g==='quebra'||g==='caca'||g==='genius'||g==='milhao')return;
   if(multi){
     const P=(S[g]&&Array.isArray(S[g].pl)?S[g].pl:players()).filter(i=>S.ids[i]||local);
     const mb=$('#mbar');
@@ -1159,6 +1177,7 @@ function newGame(g){
   if(g==='quebra'){const o=S.quebra;S.quebra=newQuebra();if(o){S.quebra.n=o.n||3;S.quebra.pic=o.pic||'k1';S.quebra.photo=o.photo||''}}
   if(g==='caca'){const o=S.caca;S.caca=newCaca();if(o){S.caca.theme=o.theme||'Bichos';S.caca.N=o.N||9}}
   if(g==='genius')S.genius=newGenius();
+  if(g==='milhao')S.milhao=newMilhao();
   if(g==='truco'){const old=S.truco;S.truco=newTruco();if(old&&Array.isArray(old.pick))S.truco.pick=old.pick.slice(0,4)}
   if(g==='desenho'){const old=S.draw;S.draw=newDraw();if(old)S.draw.per=old.per||1}
   if(g==='quiz'){const old=S.quiz;S.quiz=newQuiz();if(old){S.quiz.cat=old.cat||'mix';S.quiz.n=old.n||10}}
@@ -3154,7 +3173,7 @@ const kidPl=X=>X.pl.filter(p=>local||S.ids[p]);
 const kidMine=()=>local?0:me;
 function kidPd(key,X){return p=>{const v=local?(X.loc&&X.loc[p]):(S.pd[p]&&S.pd[p][key]);return v&&v.g===X.id&&v.r===X.r?v:null}}
 function kidSend(key,X,v){if(local){X.loc=X.loc||{};X.loc[0]=Object.assign({g:X.id,r:X.r},v);X.k++;commit();return}S.pd[me]=Object.assign({},S.pd[me],{[key]:Object.assign({g:X.id,r:X.r},v)});commitPd()}
-const kidHostTick=(game,fn)=>setInterval(()=>{if(!S||S.game!==game||S.res)return;const X=S[game==='quebra'?'quebra':game==='caca'?'caca':'genius'];if(!X||X.ph!=='play')return;if(!local&&!amHost)return;fn(X)},500);
+const kidHostTick=(game,fn)=>setInterval(()=>{if(!S||S.game!==game||S.res)return;const X=S[game];if(!X||X.ph!=='play')return;if(!local&&!amHost)return;fn(X)},500);
 const fmtS=ms=>{const s=Math.round(ms/1000);return s<60?s+'s':Math.floor(s/60)+'min'+(s%60?(' '+(s%60)+'s'):'')};
 
 /* ===== QUEBRA-CABEÇA ===== */
@@ -3355,8 +3374,159 @@ function rGenius(){
   if(X.ph==='setup')say('Genius');else if(S.res||X.ph==='end')say('Fim de jogo');else say(GN.dead?'Esperando os outros…':'Siga as cores!',GN.dead);
 }
 
+/* ---------- RUMO AO MILHÃO ---------- */
+// [pergunta, certa, errada, errada, errada]
+const ML_T2=[
+ ['Qual é o maior osso do corpo humano?','Fêmur','Tíbia','Úmero','Crânio'],
+ ['Quantos minutos tem um jogo de futebol, sem contar os acréscimos?','90','80','100','120'],
+ ['Qual planeta tem a maior lua do Sistema Solar?','Júpiter','Saturno','Netuno','Marte'],
+ ['Quem pintou a Mona Lisa?','Leonardo da Vinci','Michelangelo','Van Gogh','Picasso'],
+ ['Em que estado fica a cidade de Manaus?','Amazonas','Pará','Roraima','Acre'],
+ ['Qual é o símbolo químico do ouro?','Au','Ag','Ou','Go'],
+ ['Qual oceano banha o litoral do Brasil?','Atlântico','Pacífico','Índico','Ártico'],
+ ['Quantos jogadores de cada time ficam em quadra no vôlei?','6','5','7','4'],
+ ['Qual instrumento mede a temperatura?','Termômetro','Barômetro','Velocímetro','Higrômetro'],
+ ['Quem criou o Sítio do Picapau Amarelo?','Monteiro Lobato','Machado de Assis','Ziraldo','Ruth Rocha'],
+ ['Qual é a capital do Canadá?','Ottawa','Toronto','Vancouver','Montreal'],
+ ['Em que continente fica o Japão?','Ásia','Oceania','Europa','África'],
+ ['Qual é o menor planeta do Sistema Solar?','Mercúrio','Marte','Vênus','Terra'],
+ ['Quantos lados tem um octógono?','8','6','10','12'],
+ ['Qual é o maior mamífero terrestre?','Elefante-africano','Rinoceronte','Hipopótamo','Girafa'],
+ ['Qual é a língua oficial do México?','Espanhol','Português','Inglês','Francês'],
+ ['Como se chama a transformação da lagarta em borboleta?','Metamorfose','Fotossíntese','Evaporação','Digestão'],
+ ['Quantos anos tem um século?','100','10','1000','50'],
+ ['Em que cidade fica o Pelourinho?','Salvador','Recife','Ouro Preto','São Luís'],
+ ['Qual é a capital de Pernambuco?','Recife','Olinda','Natal','João Pessoa'],
+ ['Qual metal é líquido na temperatura ambiente?','Mercúrio','Ferro','Alumínio','Cobre'],
+ ['Quantos graus tem um ângulo reto?','90','45','180','360']];
+const ML_T3=[
+ ['Em que ano o homem pisou na Lua pela primeira vez?','1969','1959','1972','1965'],
+ ['Quem foi o primeiro presidente do Brasil?','Deodoro da Fonseca','Floriano Peixoto','Getúlio Vargas','Prudente de Morais'],
+ ['Qual é a capital da Austrália?','Camberra','Sydney','Melbourne','Perth'],
+ ['Qual cientista criou a teoria da relatividade?','Albert Einstein','Isaac Newton','Galileu Galilei','Charles Darwin'],
+ ['Qual é o gás mais abundante no ar que respiramos?','Nitrogênio','Oxigênio','Gás carbônico','Hidrogênio'],
+ ['Em que ano foi proclamada a República no Brasil?','1889','1822','1888','1891'],
+ ['Qual é a montanha mais alta do Brasil?','Pico da Neblina','Pico da Bandeira','Agulhas Negras','Monte Roraima'],
+ ['Qual é a moeda do Japão?','Iene','Yuan','Won','Rupia'],
+ ['Quem compôs "As Quatro Estações"?','Vivaldi','Mozart','Beethoven','Bach'],
+ ['Qual é o país mais populoso da África?','Nigéria','Egito','Etiópia','África do Sul'],
+ ['Qual órgão filtra o sangue e produz a urina?','Rins','Fígado','Pulmões','Estômago'],
+ ['Qual é a capital do Tocantins?','Palmas','Araguaína','Gurupi','Porto Nacional'],
+ ['Quantos estados formam a Região Sul do Brasil?','3','4','2','5'],
+ ['Qual cientista ficou famoso pela lei da gravidade e pela história da maçã?','Isaac Newton','Albert Einstein','Galileu Galilei','Nicolau Copérnico'],
+ ['Qual é a velocidade aproximada da luz?','300 mil km por segundo','300 km por segundo','30 mil km por segundo','3 milhões de km por segundo'],
+ ['Em que país ficam as ruínas de Machu Picchu?','Peru','Bolívia','Chile','Equador'],
+ ['Qual é o símbolo químico do sódio?','Na','So','Sd','S'],
+ ['Quem escreveu "Dom Casmurro"?','Machado de Assis','José de Alencar','Jorge Amado','Clarice Lispector'],
+ ['Qual camada da atmosfera protege a Terra dos raios ultravioleta?','Camada de ozônio','Camada de nuvens','Camada de vapor','Camada de poeira'],
+ ['Quantos jogadores de cada time ficam em quadra no basquete?','5','6','7','4'],
+ ['Qual é a maior floresta tropical do mundo?','Amazônia','Floresta do Congo','Mata Atlântica','Floresta de Bornéu'],
+ ['Qual planeta gira "deitado", quase de lado?','Urano','Netuno','Saturno','Júpiter']];
+const ML_T4=[
+ ['Qual elemento químico tem o símbolo Fe?','Ferro','Flúor','Fósforo','Frâncio'],
+ ['Em que ano começou a Segunda Guerra Mundial?','1939','1914','1945','1929'],
+ ['Qual é a capital da Mongólia?','Ulan Bator','Astana','Tashkent','Bishkek'],
+ ['Qual é o menor osso do corpo humano?','Estribo','Bigorna','Martelo','Falange'],
+ ['Quem voou com o 14-Bis em Paris, em 1906?','Santos Dumont','Orville Wright','Bartolomeu de Gusmão','Gago Coutinho'],
+ ['Em qual planeta um dia dura mais que um ano?','Vênus','Mercúrio','Marte','Netuno'],
+ ['Contando os desertos gelados, qual é o maior deserto do mundo?','Antártida','Saara','Ártico','Gobi'],
+ ['Qual foi o primeiro satélite artificial lançado ao espaço?','Sputnik 1','Apollo 11','Hubble','Explorer 1'],
+ ['Qual é o único mamífero que voa de verdade, batendo as asas?','Morcego','Esquilo-voador','Colugo','Petauro'],
+ ['Qual é a capital do Cazaquistão?','Astana','Almaty','Bishkek','Tashkent'],
+ ['Quantos lados tem um icoságono?','20','12','30','16'],
+ ['Qual é a fórmula química do sal de cozinha?','NaCl','KCl','H₂O','CaCO₃'],
+ ['Como se chama a passagem direta do sólido para o gasoso?','Sublimação','Fusão','Condensação','Solidificação'],
+ ['Em que ano a Lei Áurea foi assinada?','1888','1889','1822','1850'],
+ ['Qual é o maior órgão interno do corpo humano?','Fígado','Pulmão','Coração','Estômago']];
+const ML_PRIZE=[1,2,3,4,5,10,20,30,40,50,100,200,300,400,500,1000];
+const mlFmt=v=>v>=1000?'R$ 1 milhão':v>0?`R$ ${v} mil`:'R$ 0';
+const mlTier=i=>i<5?0:i<10?1:i<15?2:3;
+const ML={gid:'',run:null};
+function newMilhao(){return{id:rid(),ph:'setup',pl:local?[0,1]:players(),r:0,seed:1,k:0,loc:{}}}
+const mlOk=()=>local||(players().length>=2&&peerOn);
+const mlRes=X=>kidPd('ml',X);
+function mlPools(seed){
+  const R=seedRnd(seed),sh=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+  const t1=[];Object.values(QZ_BANK).forEach(l=>l.forEach(q=>t1.push(q)));
+  return[sh(t1),sh(ML_T2),sh(ML_T3),sh(ML_T4)];
+}
+function mlStart(){const X=S.milhao;X.pl=local?[0,1]:players();X.r++;X.seed=rid();X.ph='play';X.loc={};X.k++;commit()}
+function mlNewRun(X){const pools=mlPools(X.seed);return{pools,ptr:[0,0,0,0],i:0,q:null,opts:[],ans:-1,gone:[],help:{cartas:1,placas:1,univ:1,pular:3},extra:null,pick:-1,state:'q',val:0,lock:false}}
+function mlLoadQ(R){const t=mlTier(R.i),q=R.pools[t][R.ptr[t]%R.pools[t].length];R.ptr[t]++;const ord=[0,1,2,3].sort(()=>Math.random()-.5);R.q=q;R.opts=ord.map(k=>q[1+k]);R.ans=ord.indexOf(0);R.gone=[];R.extra=null;R.pick=-1;R.state='q'}
+const mlNow=R=>R.i>0?ML_PRIZE[R.i-1]:0;
+function mlDone(X,R,val,why){R.state='end';R.val=val;R.why=why;kidSend('ml',X,{done:1,val,lv:R.i,why});if(val>=1000)medal('ml1m');mlRender()}
+function mlChoose(k){const R=ML.run;if(!R||R.state!=='q'||R.gone.includes(k))return;R.pick=k;R.state='confirm';sfx.a();mlRender()}
+function mlConfirm(yes){
+  const R=ML.run,X=S.milhao;if(!R||R.state!=='confirm')return;
+  if(!yes){R.pick=-1;R.state='q';mlRender();return}
+  R.state='suspense';mlRender();[220,247,262].forEach((f,i)=>tone(f,.35,'sine',.07,i*.4));
+  setTimeout(()=>{
+    if(R.pick===R.ans){R.i++;sfx.king();buzz([30,30,60]);R.state='right';
+      if(!local)kidSend('ml',X,{done:0,val:mlNow(R),lv:R.i});
+      if(R.i>=16){mlRender();setTimeout(()=>{sfx.win();mlDone(X,R,1000,'Ganhou o milhão!')},1400);return}
+      mlRender();setTimeout(()=>{mlLoadQ(R);mlRender()},1600)}
+    else{R.state='wrong';sfx.bad();buzz([150,60,150]);mlRender();const v=R.i>=15?0:Math.floor(mlNow(R)/2);setTimeout(()=>mlDone(X,R,v,R.i>=15?'Errou a pergunta do milhão':'Errou e levou a metade'),2200)}
+  },1500);
+}
+function mlStop(){const R=ML.run;if(!R||R.state!=='q')return;mlDone(S.milhao,R,mlNow(R),'Parou e levou o prêmio')}
+function mlHelp(k){
+  const R=ML.run;if(!R||R.state!=='q'||!(R.help[k]>0)||R.i>=15)return;R.help[k]--;sfx.join();
+  const wrong=[0,1,2,3].filter(x=>x!==R.ans&&!R.gone.includes(x)),hard=mlTier(R.i);
+  if(k==='pular'){mlLoadQ(R);toast('Pulou! Nova pergunta.');mlRender();return}
+  if(k==='cartas'){const n=[0,1,2,3][Math.floor(Math.random()*4)];R.extra={k:'cartas',n};R.gone=R.gone.concat(wrong.sort(()=>Math.random()-.5).slice(0,n));mlRender();return}
+  if(k==='placas'){const pc=[0,0,0,0],right=Math.random()<[0.9,0.78,0.62,0.5][hard];let left=100;const main=right?R.ans:wrong[Math.floor(Math.random()*wrong.length)]??R.ans;
+    pc[main]=35+Math.floor(Math.random()*35);left-=pc[main];const rest=[0,1,2,3].filter(x=>x!==main&&!R.gone.includes(x));rest.forEach((x,i)=>{const v=i===rest.length-1?left:Math.floor(Math.random()*left*.7);pc[x]=v;left-=v});R.extra={k:'placas',pc};mlRender();return}
+  if(k==='univ'){const L='ABCD',names=['Bia','Leo','Caio'];R.extra={k:'univ',v:names.map(n=>{const ok=Math.random()<[0.88,0.75,0.6,0.48][hard],c=ok?R.ans:[0,1,2,3].filter(x=>x!==R.ans&&!R.gone.includes(x))[0]??R.ans;return[n,L[c],['Tenho certeza','Acho que é','Não sei bem, mas chuto'][ok?Math.floor(Math.random()*2):1+Math.floor(Math.random()*2)]]})};mlRender();return}
+}
+function mlRender(){
+  const X=S.milhao,R=ML.run,el=$('#mlBox');if(!el||!R)return;
+  const L='ABCD',now=mlNow(R),next=ML_PRIZE[Math.min(15,R.i)],stopV=now,errV=R.i>=15?0:Math.floor(now/2);
+  if(R.state==='end'){el.innerHTML=`<div class="panel sbox c mlend"><p class="L mlbig">${mlFmt(R.val)}</p><p>${esc(R.why||'')}</p><p class="dsmall">Esperando os outros terminarem…</p></div>`;return}
+  const ladder=ML_PRIZE.map((v,i)=>`<span class="mlr${i===R.i?' cur':''}${i<R.i?' ok':''}${i===4||i===9||i===14?' mark':''}">${i+1}. ${mlFmt(v)}</span>`).reverse().join('');
+  const ex=R.extra;
+  let help='';if(ex&&ex.k==='cartas')help=`<p class="mlhelp">Você tirou ${ex.n===0?'o Rei: nenhuma resposta saiu':ex.n===1?'um Ás: saiu 1 resposta errada':ex.n+': saíram '+ex.n+' respostas erradas'}.</p>`;
+  if(ex&&ex.k==='placas')help=`<div class="mlhelp mlbars">${ex.pc.map((v,i)=>R.gone.includes(i)?'':`<span><b>${L[i]}</b><i style="width:${v}%"></i>${v}%</span>`).join('')}</div>`;
+  if(ex&&ex.k==='univ')help=`<div class="mlhelp">${ex.v.map(([n,c,t])=>`<p><b>${n}:</b> "${t} ${c}."</p>`).join('')}</div>`;
+  const opt=(k)=>{const cls=R.gone.includes(k)?' gone':R.state!=='q'&&R.pick===k?(R.state==='right'&&k===R.ans?' right':R.state==='wrong'?' wrongp':' picked'):'';const show=(R.state==='wrong'||R.state==='right')&&k===R.ans?' right':'';return`<button class="mlo${cls}${show}" data-mo="${k}"${R.gone.includes(k)||R.state!=='q'?' disabled':''}><b>${L[k]}</b>${esc(R.opts[k])}</button>`};
+  el.innerHTML=`<div class="mltop"><span class="mlq L">Pergunta ${R.i+1}</span><span class="mlval">Vale <b>${mlFmt(next)}</b></span></div>
+    <div class="panel mlcard L">${esc(R.q[0])}</div>
+    <div class="mlopts">${[0,1,2,3].map(opt).join('')}</div>
+    ${R.state==='confirm'?`<div class="mlconf"><p class="L">Está certo disso?</p><div class="row"><button class="btn" id="mlYes">Sim, pode perguntar!</button><button class="btn ghost" id="mlNo">Não</button></div></div>`:''}
+    ${R.state==='suspense'?'<p class="mlsus L">Hmmm…</p>':''}${R.state==='right'?'<p class="mlsus ok L">Certa resposta!</p>':''}${R.state==='wrong'?'<p class="mlsus no L">Que pena… errou!</p>':''}
+    ${help}
+    ${R.state==='q'?`<div class="mlhelps">${R.i<15?`<button class="chip" data-mh="cartas"${R.help.cartas?'':' disabled'}>Cartas</button><button class="chip" data-mh="placas"${R.help.placas?'':' disabled'}>Placas</button><button class="chip" data-mh="univ"${R.help.univ?'':' disabled'}>Universitários</button><button class="chip" data-mh="pular"${R.help.pular?'':' disabled'}>Pular (${R.help.pular})</button>`:'<span class="dsmall">Na pergunta do milhão não tem ajuda!</span>'}</div>
+    <div class="mlmoney"><span>Parar: <b>${mlFmt(stopV)}</b></span><span>Errar: <b>${mlFmt(errV)}</b></span><span>Acertar: <b>${mlFmt(next)}</b></span></div>
+    <button class="btn ghost" id="mlStop"${R.i===0?' disabled':''}>Parar e levar ${mlFmt(stopV)}</button>`:''}
+    <details class="mlladder"><summary>Ver a escada de prêmios</summary><div>${ladder}</div></details>`;
+  $$('[data-mo]').forEach(b=>b.onclick=()=>mlChoose(+b.dataset.mo));
+  $$('[data-mh]').forEach(b=>b.onclick=()=>mlHelp(b.dataset.mh));
+  const y=$('#mlYes');if(y)y.onclick=()=>mlConfirm(true);const n=$('#mlNo');if(n)n.onclick=()=>mlConfirm(false);
+  const st=$('#mlStop');if(st)st.onclick=()=>mlStop();
+}
+function mlEnd(X){const P=kidPl(X),R=mlRes(X),L=P.map(p=>[p,R(p)?R(p).val:0]).sort((a,b)=>b[1]-a[1]);
+  X.ph='end';X.k++;const best=L[0]?L[0][1]:0,W=L.filter(x=>x[1]===best).map(x=>x[0]);
+  setRes(W.length===1?W[0]:null,'milhao',L.map(([p,v])=>`${nm(p)}: ${mlFmt(v)}`).join(' · '),W.length===1?'':'Empate!',700);commit()}
+kidHostTick('milhao',X=>{const P=kidPl(X),R=mlRes(X);ML.hostAt=ML.hostAt||{};const k=X.id+'-'+X.r;ML.hostAt[k]=ML.hostAt[k]||Date.now();
+  if(P.every(p=>R(p)&&R(p).done)||Date.now()-ML.hostAt[k]>1200000)mlEnd(X)});
+function rMilhao(){
+  const X=S.milhao,R=mlRes(X),P=kidPl(X),gk=X.id+'-'+X.r;
+  const board=`<div class="mscore">${P.map(p=>{const d=R(p);return`<span class="msp${d&&d.done?'':' on'}" style="--pc:${COL[p]}"><span class="av">${face(COL[p],'happy',p)}</span><b>${esc(nm(p))}</b><i class="L">${d?mlFmt(d.val).replace('R$ ',''):'…'}</i></span>`}).join('')}</div>`;
+  const key='ml'+gk+'-'+X.ph;
+  if(stage.dataset.k===key&&X.ph==='play'){const b=$('#mlBoard');if(b)b.innerHTML=board;turn(null);return}
+  let h='';
+  if(X.ph==='setup')h=`<div class="panel sbox c"><p class="L mlbig">Rumo ao Milhão</p><p>16 perguntas, do fácil ao muito difícil. Cada acerto aumenta o prêmio até <b>R$ 1 milhão</b>!</p><p class="dsmall">Parou, leva o que tem. Errou, leva a metade. Na última pergunta, errou perde tudo. Ajudas: Cartas, Placas, Universitários e 3 pulos.</p><p class="dsmall">O dinheiro é de mentirinha!</p><button class="btn" id="mlGo">Começar o jogo</button></div>`;
+  else if(X.ph==='play'){
+    if(ML.gid!==gk){ML.gid=gk;const d=R(kidMine());ML.run=mlNewRun(X);if(d&&d.done){ML.run.state='end';ML.run.val=d.val;ML.run.why=d.why||''}else mlLoadQ(ML.run)}
+    h=`<div class="mlw"><div id="mlBox"></div><div id="mlBoard">${board}</div></div>`;
+  }else h=board;
+  stage.innerHTML=h;stage.dataset.k=key;if(X.ph==='play')mlRender();
+  const go=$('#mlGo');if(go)go.onclick=()=>{if(!mlOk()){toast('Tem jogador desconectado');return}sfx.join();mlStart()};
+  turn(null);
+  if(X.ph==='setup')say('Rumo ao Milhão');else if(S.res||X.ph==='end')say('Fim de jogo');else say(ML.run&&ML.run.state==='end'?'Esperando os outros…':'Valendo!');
+}
+
 /* ---------- CATEGORIAS E FAVORITOS NA LISTA DE JOGOS ---------- */
-const GCATS={kids:['velha','memoria','ludo','quebra','caca','genius','desenho','naval','domino'],cartas:['truco','memoria'],tab:['velha','damas','xadrez','ludo','domino','naval','senha'],festa:['stop','detetive','quiz','desenho','batata','camp']};
+const GCATS={kids:['velha','memoria','ludo','quebra','caca','genius','desenho','naval','domino'],cartas:['truco','memoria'],tab:['velha','damas','xadrez','ludo','domino','naval','senha'],festa:['stop','detetive','quiz','desenho','batata','camp','milhao']};
 const GTABS=[['todos','Todos'],['fav','★ Favoritos'],['kids','Crianças'],['cartas','Cartas'],['tab','Tabuleiro'],['festa','Festa']];
 let gTab=LS.get('duelo-tab','todos')||'todos',favs=LS.get('duelo-favs',[])||[];if(!Array.isArray(favs))favs=[];
 function gamesFilter(){
@@ -3393,6 +3563,7 @@ const HOWTO={
  batata:['A batata-bomba aparece na mão de alguém.','Quem está com ela responde o desafio, tipo "Fruta com M", e toca em Passar.','Ninguém sabe quando ela vai explodir!','Explodiu na sua mão, perde uma vida. Quem sobrar, ganha.'],
  quebra:['Todo mundo recebe a mesma foto, embaralhada.','Toque numa peça e depois em outra para trocar as duas de lugar.','A foto pequena no canto mostra como fica montado.','Quem montar primeiro ganha.'],
  caca:['As palavras estão escondidas na grade de letras.','Toque na primeira e na última letra, toque letra por letra ou arraste o dedo.','Elas podem estar deitadas, em pé ou na diagonal.','Quem achar todas primeiro ganha.'],
+ milhao:['São 16 perguntas, das fáceis às muito difíceis. Cada acerto aumenta o prêmio até R$ 1 milhão (de mentirinha!).','Escolha a resposta e confirme. Se quiser, use as ajudas: Cartas, Placas, Universitários ou Pular.','Parou, leva o que tem. Errou, leva a metade.','Na pergunta do milhão não tem ajuda, e quem errar perde tudo!'],
  genius:['As cores acendem numa sequência, cada uma com seu som.','Depois, toque nas cores na mesma ordem.','Cada rodada entra mais uma cor.','Errou, acabou. Quem chegar mais longe ganha.']};
 function howTo(g){const st=HOWTO[g];if(!st)return;openModal(`<h2 class="L">Como jogar</h2><p class="howg L">${esc(TITLES[g]||'')}</p><ol class="howl">${st.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><button class="btn" id="howOk">Entendi!</button>`,'how');$('#howOk').onclick=closeModal}
 
@@ -3414,7 +3585,8 @@ const MEDALS=[
  ['tr12','🃏','Valeu doze!','Ganhar uma mão de Truco valendo 12'],
  ['bq','🥔','Mão de ferro','Ganhar a Batata Quente'],
  ['dr','🎨','Adivinhão','Acertar uma palavra no Desenha e Adivinha'],
- ['camp','🏆','Campeão','Ganhar um Campeonato']];
+ ['camp','🏆','Campeão','Ganhar um Campeonato'],
+ ['ml1m','💰','Milionário','Ganhar R$ 1 milhão no Rumo ao Milhão']];
 let myMed=LS.get('duelo-medals',{})||{},myStat=LS.get('duelo-stats',{w:0,g:{}})||{w:0,g:{}};
 function medal(id){if(myMed[id])return;const m=MEDALS.find(x=>x[0]===id);if(!m)return;myMed[id]=Date.now();LS.set('duelo-medals',myMed);
   setTimeout(()=>{toast(`${m[1]} Nova medalha: ${m[2]}!`);[523,659,784,1046].forEach((f,i)=>tone(f,.14,'triangle',.08,i*.09));buzz([30,30,60])},1400);medUI()}
@@ -3526,6 +3698,10 @@ const CPU_AI={
     const step=()=>{if(!S||S.game!=='caca'||S.caca.id+'-'+S.caca.r!==k||S.res)return;const Y=S.caca;Y.loc=Y.loc||{};const n=((Y.loc[1]&&Y.loc[1].n)||0)+1;
       Y.loc[1]={g:Y.id,r:Y.r,n,done:n>=Y.words.length?1:0};Y.k++;toast(`A Máquina achou ${n===1?'uma palavra':n+' palavras'}`);commit();if(n<Y.words.length)setTimeout(step,[28000,16000,9000][CPU_LV]*(0.7+Math.random()*0.6))};
     setTimeout(step,[28000,16000,9000][CPU_LV]*(0.7+Math.random()*0.6));},
+  milhao(){const X=S.milhao;if(X.ph!=='play')return;const k=X.id+'-'+X.r;const me0=X.loc&&X.loc[0];if(!me0||!me0.done||me0.g!==X.id||me0.r!==X.r||CPUB.ml===k)return;CPUB.ml=k;
+    const reach=Math.max(0,Math.min(16,Math.round([5,9,13][CPU_LV]+(Math.random()-.5)*[4,5,5][CPU_LV]))),stop=Math.random()<0.5;
+    const val=reach>=16?1000:reach===0?0:stop?ML_PRIZE[reach-1]:(reach>=15?0:Math.floor(ML_PRIZE[reach-1]/2));toast('Agora é a vez da Máquina…');
+    cpuWait(3000,()=>{const Y=S.milhao;Y.loc=Y.loc||{};Y.loc[1]={g:Y.id,r:Y.r,done:1,val,lv:reach};Y.k++;toast(`A Máquina levou ${mlFmt(val)}!`);commit()});},
   genius(){const X=S.genius;if(X.ph!=='play')return;const k=X.id+'-'+X.r;const me0=X.loc&&X.loc[0];if(!me0||!me0.dead||me0.g!==X.id||me0.r!==X.r||CPUB.gn===k)return;CPUB.gn=k;
     const lv=Math.max(1,Math.round([4,8,13][CPU_LV]+(Math.random()-.5)*[4,5,6][CPU_LV]));toast('Agora é a vez da Máquina…');
     cpuWait(2500,()=>{const Y=S.genius;Y.loc=Y.loc||{};Y.loc[1]={g:Y.id,r:Y.r,lv,dead:1};Y.k++;toast(`A Máquina chegou ao nível ${lv}!`);commit()});},
@@ -3788,7 +3964,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=40;let lastChk=0;
+  const APP_VER=41;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
