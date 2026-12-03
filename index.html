@@ -623,7 +623,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">42</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">43</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -1540,7 +1540,7 @@ function rDo(){
     stage.innerHTML='<div class="dom"><div class="opp" id="dOpp"></div><div class="table" id="dTable"></div><div class="hand" id="dHand"></div><div class="row" id="dAct" style="margin-top:0"></div></div>';
   }
   const isNew=X.n!==DO.seenN,L=X.last;
-  if(isNew){DO.sel=-1;if(L){if(L.k==='play')sfx.cap();else if(L.k==='buy')sfx.b();else sfx.bad();if(!mine2(L.p))buzz(20)}}
+  if(isNew){DO.sel=-1;if(L){if(L.k==='play')sfx.cap();else if(L.k==='buy')sfx.b();else sfx.bad();if(!mine2(L.p)){buzz(20);if(L.k==='buy')toast(`${nm2(L.p)} não tinha peça e comprou do monte`);else if(L.k==='pass')toast(`${nm2(L.p)} não tinha peça e o monte acabou: passou a vez`)}}}
   DO.seenN=X.n;
   const my=domTurn(X),hand=X.hands[viewer]||[],e=dEnds(X);
   const ok=hand.map(tl=>my&&dSides(X,tl).length>0),any=ok.some(Boolean);
@@ -1603,12 +1603,12 @@ function domBuy(){
   if(!domTurn(X)||!X.pile.length)return;
   if(X.hands[t].some(tl=>dSides(X,tl).length)){toast('Você tem peça que encaixa!');return}
   X.hands[t].push(X.pile.splice(Math.floor(Math.random()*X.pile.length),1)[0]);
-  X.n++;X.last={k:'buy',p:t};DO.seenN=X.n;sfx.b();commit();
+  X.n++;X.last={k:'buy',p:t};DO.seenN=X.n;sfx.b();if(!mine2(t))toast(`${nm2(t)} não tinha peça e comprou do monte`);commit();
 }
 function domPass(){
   const X=S.domino,t=X.t===1?1:0;
   if(!domTurn(X)||X.pile.length)return;
-  X.pass=(X.pass||0)+1;X.n++;X.last={k:'pass',p:t};DO.seenN=X.n;sfx.bad();
+  X.pass=(X.pass||0)+1;X.n++;X.last={k:'pass',p:t};DO.seenN=X.n;sfx.bad();if(!mine2(t))toast(`${nm2(t)} não tinha peça e o monte acabou: passou a vez`);
   if(X.pass>=2){
     const pts=X.hands.map(h=>h.reduce((s,tl)=>s+pv(tl[0])+pv(tl[1]),0));
     const w=pts[0]===pts[1]?null:pts[0]<pts[1]?0:1;
@@ -3551,7 +3551,7 @@ const HOWTO={
  velha:['Cada um tem um símbolo: X ou O.','Na sua vez, toque num quadrado vazio.','Quem fizer 3 em linha (deitado, em pé ou na diagonal) ganha.','Se encher tudo e ninguém fizer, é empate.'],
  forca:['O jogo sorteia uma palavra escondida.','Toque nas letras para chutar.','Acertou a letra, ela aparece. Errou, o boneco vai sendo desenhado.','Descubra a palavra antes do boneco ficar completo!'],
  damas:['Suas peças andam na diagonal, uma casa para frente.','Se tiver peça do outro do lado e casa vazia atrás, você pula e come: é obrigatório.','Chegou do outro lado, vira dama e anda longe.','Ganha quem comer todas ou deixar o outro sem jogada.'],
- domino:['Cada um recebe suas peças.','Na sua vez, coloque uma peça com o mesmo número de uma das pontas.','Sem peça que encaixe? Compre do monte ou passe.','Quem acabar com as peças primeiro ganha.'],
+ domino:['Cada um recebe suas peças.','Na sua vez, coloque uma peça com o mesmo número de uma das pontas.','Sem peça que encaixe? Compre do monte até achar uma. Se o monte acabou, passe a vez. Vale igual para você e para a Máquina.','Quem acabar com as peças primeiro ganha. Se ninguém conseguir jogar, ganha quem tiver menos pontos na mão.'],
  xadrez:['Toque numa peça sua e veja para onde ela pode ir.','O Professor explica cada lance e dá dicas.','Proteja o seu Rei!','Ganha quem der xeque-mate: o Rei do outro não tem como escapar.'],
  stop:['O jogo sorteia uma letra.','Escreva uma palavra para cada tema começando com ela.','Quem terminar aperta STOP e todos param.','Palavra certa e diferente dos outros vale mais.'],
  ludo:['Jogue o dado. Com 6 você tira uma peça de casa.','Ande com a peça o número do dado.','Parou na casa de alguém? Manda a peça dele de volta pra casa.','Leve todas as suas peças até o centro para ganhar.'],
@@ -3967,7 +3967,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=42;let lastChk=0;
+  const APP_VER=43;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
