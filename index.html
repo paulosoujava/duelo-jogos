@@ -615,7 +615,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
 .cnlogo{display:flex;justify-content:center;gap:4px;margin-bottom:6px}
 .cncols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.cncol{height:80px;border:4px solid var(--line);border-radius:18px;cursor:pointer;box-shadow:0 4px 0 var(--line)}
 .a24{background:#ff8fc8}
-.pgcard{text-align:center;padding:16px 14px;background:#fff8e4}.pgcard .L{font-size:21px;line-height:1.25;margin:0}.pgtag{display:inline-block;margin:0 0 8px;background:#ff4b3e;color:#fff;border:2px solid var(--line);border-radius:99px;padding:1px 10px;font-weight:900;font-size:13px;transform:rotate(-2deg)}.pgpts{font-size:22px;color:var(--p1)}
+.pgcard{text-align:center;padding:16px 14px;background:#fff8e4}.pgcard .L{font-size:21px;line-height:1.25;margin:0}.pgtag{display:inline-block;margin:0 0 8px;background:#ff4b3e;color:#fff;border:2px solid var(--line);border-radius:99px;padding:1px 10px;font-weight:900;font-size:13px;transform:rotate(-2deg)}.pgpts{font-size:18px;color:var(--p1)}.pgclk{text-align:center;font-size:30px;margin:2px 0 8px}.pgskip{margin-top:8px}
 @keyframes enter{from{opacity:0;transform:translateY(12px)}}
 @keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
 @keyframes think{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
@@ -655,7 +655,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">45</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">46</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -1197,7 +1197,7 @@ function showRes(r){
   const title=r.t||(w===null?'Empate!':(!local&&w===me?'Você venceu!':nm(w)+' venceu!'));
   sfx.win();buzz([40,40,40]);
   confetti(w===null?['#ffd84d','#fff','#ff4b3e','#2f6bff']:[COL[w],'#ffd84d','#fff']);
-  const SE=seatOf(),sc=Array.isArray(r.pts)?r.pts.filter(x=>Array.isArray(x)&&isP(x[0])).map(([i,v])=>`${esc(nm(i))} <b>${v|0}</b>`).join(' · ')+`<br><small>Vitórias: ${r.pts.filter(x=>Array.isArray(x)&&isP(x[0])).map(([i])=>`${esc(nm(i))} ${S.score[g][i]||0}`).join(' · ')}</small>`:isMulti(g)?(S[g]&&S[g].pl||players()).map(i=>`${esc(nm(i))} <b>${S.score[g][i]||0}</b>`).join(' · '):`${esc(nm(SE[0]))} <b>${S.score[g][SE[0]]||0}</b> × <b>${S.score[g][SE[1]]||0}</b> ${esc(nm(SE[1]))}`;
+  const SE=seatOf(),sc=Array.isArray(r.pts)?r.pts.filter(x=>Array.isArray(x)&&isP(x[0])).map(([i,v])=>`${esc(nm(i))} <b>${typeof v==='string'?esc(v):v|0}</b>`).join(' · ')+`<br><small>Vitórias: ${r.pts.filter(x=>Array.isArray(x)&&isP(x[0])).map(([i])=>`${esc(nm(i))} ${S.score[g][i]||0}`).join(' · ')}</small>`:isMulti(g)?(S[g]&&S[g].pl||players()).map(i=>`${esc(nm(i))} <b>${S.score[g][i]||0}</b>`).join(' · '):`${esc(nm(SE[0]))} <b>${S.score[g][SE[0]]||0}</b> × <b>${S.score[g][SE[1]]||0}</b> ${esc(nm(SE[1]))}`;
   const inCamp=!!(S.camp&&S.camp.cur&&S.game===S.camp.g);
   const btns=inCamp?(w===null?'<button class="btn" id="again">Empate: jogar de novo</button>':'<button class="btn gold" id="cpBack">Voltar ao campeonato</button>'):'<button class="btn" id="again">Revanche</button><button class="btn ghost" id="tomenu">Trocar jogo</button>';
   openModal(`<div class="trophy">${face(w===null?'#ffd84d':COL[w],'happy',w===null?-1:w)}</div><h2>${esc(title)}</h2><p>${esc(r.m)}</p><p class="sc">${sc}</p><div class="row">${btns}</div>`);
@@ -3799,7 +3799,8 @@ const PG_FIX=[
  ['Você entra num quarto escuro com uma vela, um lampião e uma lareira, e só tem um fósforo. O que acende primeiro?','O fósforo','A vela','O lampião','A lareira','Sem acender o fósforo, não dá para acender nada.'],
  ['Se hoje é segunda-feira, que dia será depois de amanhã?','Quarta-feira','Terça-feira','Quinta-feira','Domingo','Amanhã é terça; depois de amanhã, quarta.'],
  ['Um relógio bate 6 badaladas em 5 segundos. Em quanto tempo bate 12?','11 segundos','10 segundos','12 segundos','6 segundos','Entre 6 badaladas há 5 intervalos de 1 segundo. Entre 12, há 11.']];
-const PG_N=10,PG_T=20000;
+const PG_N=10,PG_T=60000,PG_ERR=15000,PG_SKIP=10000;
+const pgFmt=ms=>(ms/1000).toFixed(1).replace('.',',')+'s';
 const PGX={gid:'',run:null};
 function newPega(){return{id:rid(),ph:'setup',pl:local?[0,1]:players(),r:0,seed:1,k:0,loc:{}}}
 const pgOk=()=>local||(players().length>=2&&peerOn);
@@ -3815,43 +3816,53 @@ function pgQuestions(seed){
 function pgStart(){const X=S.pega;X.pl=local?[0,1]:players();X.r++;X.seed=rid();X.ph='play';X.loc={};X.k++;commit()}
 function pgRender(){
   const R=PGX.run,el=$('#pgBox');if(!el||!R)return;
-  if(R.done){el.innerHTML=`<div class="panel sbox c"><p class="L mlbig">${R.pts} pontos</p><p>Acertou ${R.hits} de ${PG_N}.</p><p class="dsmall">Esperando os outros terminarem…</p></div>`;return}
+  clearInterval(R.iv);
+  if(R.done){el.innerHTML=`<div class="panel sbox c"><p class="L mlbig">⏱ ${pgFmt(R.ms)}</p><p>Acertou ${R.hits} de ${PG_N}${R.er?` · errou ${R.er} (+${R.er*PG_ERR/1000}s)`:''}${R.sk?` · pulou ${R.sk} (+${R.sk*PG_SKIP/1000}s)`:''}</p><p class="dsmall">Esperando os outros terminarem…</p></div>`;return}
   const Q=R.qs[R.i],L='ABCD';
-  el.innerHTML=`<div class="mltop"><span class="mlq L">${R.i+1}/${PG_N}</span><span class="pgpts L">${R.pts} pts</span></div>
-    <div class="qbar"><i id="pgBar" style="animation-duration:${PG_T}ms"></i></div>
+  el.innerHTML=`<div class="mltop"><span class="mlq L">${R.i+1}/${PG_N}</span><span class="pgpts L">Total ${pgFmt(R.ms)}</span></div>
+    <div class="pgclk L" id="pgClock">⏱ ${pgFmt(R.pick===-1?performance.now()-R.t0:R.last)}</div>
     <div class="panel pgcard"><p class="pgtag">Maioria erra!</p><p class="L">${esc(Q.q)}</p></div>
     <div class="mlopts">${R.ord.map((k,j)=>`<button class="mlo${R.pick>=0?(k===0?' right':j===R.pick?' wrongp':''):''}" data-pg="${j}"${R.pick>=0?' disabled':''}><b>${L[j]}</b>${esc(Q.o[k])}</button>`).join('')}</div>
-    ${R.pick!==-1?`<div class="mlhelp"><b class="L">${R.ok?'Acertou!':R.pick===-2?'Acabou o tempo!':'Errou!'}</b> ${esc(Q.why||'')}</div><button class="btn" id="pgNext">${R.i+1<PG_N?'Próxima':'Ver resultado'}</button>`:''}`;
-  if(R.pick===-1){const bar=$('#pgBar');if(bar){bar.style.animationDelay=`-${Math.round(performance.now()-R.t0)}ms`}}
+    ${R.pick===-1?`<button class="btn ghost pgskip" id="pgSkip">Pular (+${PG_SKIP/1000}s)</button>`:''}
+    ${R.pick!==-1?`<div class="mlhelp"><b class="L">${R.ok?'Acertou!':R.pick===-2?'Pulou! +'+PG_SKIP/1000+'s':'Errou! +'+PG_ERR/1000+'s'}</b> ${esc(Q.why||'')}</div><button class="btn" id="pgNext">${R.i+1<PG_N?'Próxima':'Ver resultado'}</button>`:''}`;
+  if(R.pick===-1)R.iv=setInterval(()=>{const c=$('#pgClock');if(!c||R.pick!==-1){clearInterval(R.iv);return}c.textContent='⏱ '+pgFmt(performance.now()-R.t0)},100);
+  const sk=$('#pgSkip');if(sk)sk.onclick=()=>pgAnswer(-2);
   $$('[data-pg]').forEach(b=>b.onclick=()=>pgAnswer(+b.dataset.pg));
   const nx=$('#pgNext');if(nx)nx.onclick=()=>pgNext();
 }
 function pgAnswer(j){
   const R=PGX.run,X=S.pega;if(!R||R.pick!==-1||R.done)return;clearTimeout(R.tm);
   R.pick=j;R.ok=j>=0&&R.ord[j]===0;
-  if(R.ok){const ms=performance.now()-R.t0,g=100+Math.round(100*Math.max(0,1-ms/PG_T));R.pts+=g;R.hits++;sfx.king();buzz(30)}else{sfx.bad();buzz([80,40,80])}
-  if(!local)kidSend('pg',X,{done:0,pts:R.pts,i:R.i+1});pgRender();
+  R.last=Math.min(PG_T,performance.now()-R.t0);R.ms+=R.last;
+  if(R.ok){R.hits++;sfx.king();buzz(30)}else if(j===-2){R.sk++;R.ms+=PG_SKIP;sfx.bad()}else{R.er++;R.ms+=PG_ERR;sfx.bad();buzz([80,40,80])}
+  R.ms=Math.round(R.ms);if(!local)kidSend('pg',X,{done:0,ms:R.ms,i:R.i+1});pgRender();
 }
-function pgNext(){const R=PGX.run,X=S.pega;if(!R)return;R.i++;if(R.i>=PG_N){R.done=true;kidSend('pg',X,{done:1,pts:R.pts,hits:R.hits});if(R.hits===PG_N)medal('pg10');pgRender();return}pgLoad()}
+function pgNext(){const R=PGX.run,X=S.pega;if(!R)return;R.i++;if(R.i>=PG_N){R.done=true;kidSend('pg',X,{done:1,ms:R.ms,hits:R.hits,er:R.er,sk:R.sk});if(R.hits===PG_N)medal('pg10');pgRender();return}pgLoad()}
 function pgLoad(){const R=PGX.run;R.ord=[0,1,2,3].sort(()=>Math.random()-.5);R.pick=-1;R.ok=false;R.t0=performance.now();clearTimeout(R.tm);R.tm=setTimeout(()=>{if(R.pick===-1)pgAnswer(-2)},PG_T);pgRender()}
-function pgEnd(X){const P=kidPl(X),R=pgRes(X);X.ph='end';X.k++;resPts(P,p=>R(p)?R(p).pts:0,'pega',['ponto','pontos'],b=>`Fez ${b} pontos!`,600);commit()}
+function pgEnd(X){const P=kidPl(X),R=pgRes(X);X.ph='end';X.k++;
+  const t=p=>{const d=R(p);return d&&d.done&&typeof d.ms==='number'?d.ms:Infinity};
+  const L=P.map(p=>[p,t(p)]).sort((a,b)=>a[1]-b[1]),best=L[0]?L[0][1]:Infinity,W=L.filter(x=>x[1]===best).map(x=>x[0]);
+  const det=p=>{const d=R(p)||{};return`${d.hits|0} certas${d.er?`, ${d.er} erradas`:''}${d.sk?`, ${d.sk} puladas`:''}`};
+  if(best===Infinity)setRes(null,'pega','Ninguém terminou a tempo.','',600);
+  else setRes(W.length===1?W[0]:null,'pega',W.length===1?`Menor tempo: ${pgFmt(best)} (${det(W[0])})`:`Empate em ${pgFmt(best)}!`,W.length===1||W.length===L.length?'':'Empate entre '+W.map(nm).join(' e ')+'!',600);
+  S.res.pts=L.map(([p,v])=>[p,v===Infinity?'—':pgFmt(v)]);S.res.u=['s','s'];commit()}
 kidHostTick('pega',X=>{const P=kidPl(X),R=pgRes(X);PGX.hostAt=PGX.hostAt||{};const k=X.id+'-'+X.r;PGX.hostAt[k]=PGX.hostAt[k]||Date.now();
   if(P.every(p=>R(p)&&R(p).done)||Date.now()-PGX.hostAt[k]>600000)pgEnd(X)});
 function rPega(){
   const X=S.pega,R=pgRes(X),P=kidPl(X),gk=X.id+'-'+X.r;
-  const board=`<div class="mscore">${P.map(p=>{const d=R(p);return`<span class="msp${d&&d.done?'':' on'}" style="--pc:${COL[p]}"><span class="av">${face(COL[p],'happy',p)}</span><b>${esc(nm(p))}</b><i class="L">${d?d.pts:'…'}</i></span>`}).join('')}</div>`;
+  const board=`<div class="mscore">${P.map(p=>{const d=R(p);return`<span class="msp${d&&d.done?'':' on'}" style="--pc:${COL[p]}"><span class="av">${face(COL[p],'happy',p)}</span><b>${esc(nm(p))}</b><i class="L">${d&&typeof d.ms==='number'?pgFmt(d.ms):'…'}</i></span>`}).join('')}</div>`;
   const key='pg'+gk+'-'+X.ph;
   if(stage.dataset.k===key&&X.ph==='play'){const b=$('#pgBoard');if(b)b.innerHTML=board;turn(null);return}
   let h='';
-  if(X.ph==='setup')h=`<div class="panel sbox c"><p class="L mlbig">Pegadinha Relâmpago</p><p>${PG_N} perguntas de raciocínio e pegadinhas, tipo <i>"Se o Corsa é da Carla e o Palio é do Pedro, o Volvo é de quem?"</i></p><p class="dsmall">Cada uma tem 20 segundos. Pense antes de responder: a maioria erra! Acertar rápido vale mais.</p><button class="btn" id="pgGo">Começar</button></div>`;
+  if(X.ph==='setup')h=`<div class="panel sbox c"><p class="L mlbig">Pegadinha Relâmpago</p><p>${PG_N} perguntas de raciocínio e pegadinhas, tipo <i>"Se o Corsa é da Carla e o Palio é do Pedro, o Volvo é de quem?"</i></p><p class="dsmall">O cronômetro conta quanto tempo você leva em cada uma. Errou: +${PG_ERR/1000}s. Pulou: +${PG_SKIP/1000}s. No final, ganha quem tiver o <b>menor tempo total</b>!</p><button class="btn" id="pgGo">Começar</button></div>`;
   else if(X.ph==='play'){
-    if(PGX.gid!==gk){PGX.gid=gk;const d=R(kidMine());PGX.run={qs:pgQuestions(X.seed),i:0,pts:0,hits:0,pick:-1,done:!!(d&&d.done)};if(PGX.run.done)PGX.run.pts=d.pts;else setTimeout(()=>{if(PGX.gid===gk)pgLoad()},50)}
+    if(PGX.gid!==gk){PGX.gid=gk;const d=R(kidMine());PGX.run={qs:pgQuestions(X.seed),i:0,ms:0,hits:0,er:0,sk:0,pick:-1,done:!!(d&&d.done)};if(PGX.run.done){PGX.run.ms=d.ms|0;PGX.run.hits=d.hits|0;PGX.run.er=d.er|0;PGX.run.sk=d.sk|0}else setTimeout(()=>{if(PGX.gid===gk)pgLoad()},50)}
     h=`<div class="mlw"><div id="pgBox" class="mlbox"></div><div id="pgBoard">${board}</div></div>`;
   }else h=board;
   stage.innerHTML=h;stage.dataset.k=key;if(X.ph==='play'&&PGX.run&&PGX.run.ord)pgRender();
   const go=$('#pgGo');if(go)go.onclick=()=>{if(!pgOk()){toast('Tem jogador desconectado');return}sfx.join();pgStart()};
   turn(null);
-  if(X.ph==='setup')say('Pegadinha Relâmpago');else if(S.res||X.ph==='end')say('Fim de jogo');else say(PGX.run&&PGX.run.done?'Esperando os outros…':'Pense rápido!');
+  if(X.ph==='setup')say('Pegadinha Relâmpago');else if(S.res||X.ph==='end')say('Fim de jogo');else say(PGX.run&&PGX.run.done?'Esperando os outros…':'Menor tempo vence!');
 }
 
 /* ---------- CATEGORIAS E FAVORITOS NA LISTA DE JOGOS ---------- */
@@ -3892,7 +3903,7 @@ const HOWTO={
  batata:['A batata-bomba aparece na mão de alguém.','Quem está com ela responde o desafio, tipo "Fruta com M", e toca em Passar.','Ninguém sabe quando ela vai explodir!','Explodiu na sua mão, perde uma vida. Quem sobrar, ganha.'],
  quebra:['Todo mundo recebe a mesma foto, embaralhada.','Toque numa peça e depois em outra para trocar as duas de lugar.','A foto pequena no canto mostra como fica montado.','Quem montar primeiro ganha.'],
  caca:['As palavras estão escondidas na grade de letras.','Toque na primeira e na última letra, toque letra por letra ou arraste o dedo.','Elas podem estar deitadas, em pé ou na diagonal.','Quem achar todas primeiro ganha.'],
- pega:['São 10 perguntas de raciocínio, sequências e pegadinhas.','Cada uma tem 20 segundos: a barra mostra o tempo.','Leia com atenção! Muitas têm uma pegadinha escondida.','Acertou rápido, ganha mais pontos. Depois de cada uma aparece a explicação.'],
+ pega:['São 10 perguntas de raciocínio, sequências e pegadinhas.','Um cronômetro marca quanto tempo você leva em cada uma.','Errou: +15 segundos. Pulou: +10 segundos. Na dúvida, pular custa menos!','Ganha quem tiver o menor tempo total. Depois de cada uma aparece a explicação.'],
  cara:['Cada um escolhe um personagem secreto.','Na sua vez, faça uma pergunta, tipo "Usa óculos?". O jogo responde e derruba quem não combina.','Quando achar que sabe, toque no rosto para chutar.','Acertou o chute, ganha. Errou, perde!'],
  mico:['As cartas são distribuídas e os pares de bichos saem da mão.','Na sua vez, puxe uma carta escondida da mão do próximo jogador.','Formou par? Ele sai da sua mão. Quem fica sem cartas está salvo.','Quem ficar com o Mico 🐒 no final perde!'],
  cores:['Jogue uma carta da mesma cor ou do mesmo número da carta do meio.','Cartas especiais: ⊘ pula o próximo, ⇄ inverte o sentido, +2 faz o próximo comprar 2, ★ troca a cor e +4 troca a cor e faz comprar 4.','Não tem carta que sirva? Compre uma. Se ela servir, pode jogar; senão, passe.','Ficou com uma carta? Toque em ÚLTIMA! rápido, senão os outros te pegam e você compra 2. Quem zerar a mão ganha.'],
@@ -4033,8 +4044,8 @@ const CPU_AI={
       Y.loc[1]={g:Y.id,r:Y.r,n,done:n>=Y.words.length?1:0};Y.k++;toast(`A Máquina achou ${n===1?'uma palavra':n+' palavras'}`);commit();if(n<Y.words.length)setTimeout(step,[28000,16000,9000][CPU_LV]*(0.7+Math.random()*0.6))};
     setTimeout(step,[28000,16000,9000][CPU_LV]*(0.7+Math.random()*0.6));},
   pega(){const X=S.pega;if(X.ph!=='play')return;const k=X.id+'-'+X.r;const me0=X.loc&&X.loc[0];if(!me0||!me0.done||me0.g!==X.id||me0.r!==X.r||CPUB.pg===k)return;CPUB.pg=k;
-    let pts=0,hits=0;for(let i=0;i<PG_N;i++)if(Math.random()<[0.45,0.65,0.85][CPU_LV]){hits++;pts+=100+Math.round(100*Math.random()*[0.4,0.6,0.8][CPU_LV])}
-    toast('Agora é a vez da Máquina…');cpuWait(2500,()=>{const Y=S.pega;Y.loc=Y.loc||{};Y.loc[1]={g:Y.id,r:Y.r,done:1,pts,hits};Y.k++;toast(`A Máquina acertou ${hits} e fez ${pts} pontos!`);commit()});},
+    let ms=0,hits=0,er=0;const lo=[7,5,3][CPU_LV],hi=[18,13,9][CPU_LV];for(let i=0;i<PG_N;i++){ms+=(lo+Math.random()*(hi-lo))*1000;if(Math.random()<[0.45,0.65,0.85][CPU_LV])hits++;else{er++;ms+=PG_ERR}}ms=Math.round(ms);
+    toast('Agora é a vez da Máquina…');cpuWait(2500,()=>{const Y=S.pega;Y.loc=Y.loc||{};Y.loc[1]={g:Y.id,r:Y.r,done:1,ms,hits,er,sk:0};Y.k++;toast(`A Máquina acertou ${hits} em ${pgFmt(ms)}!`);commit()});},
   cara(){const X=S.cara;
     if(X.ph==='pick'){if(X.sec[1]<0)cpuWait(600,()=>caPick(1,Math.floor(Math.random()*24)));return}
     if(X.ph!=='play'||X.t!==1)return;const ch=CAF.chars||caChars(X.seed),down=new Set(X.down[1]),rem=ch.map((_,i)=>i).filter(i=>!down.has(i));
@@ -4319,7 +4330,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=45;let lastChk=0;
+  const APP_VER=46;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
