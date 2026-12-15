@@ -19,7 +19,8 @@ Site estático: basta publicar o `index.html` (Vercel, Netlify, GitHub Pages).
 - Cara a Cara
 - Mico
 - Cores e Números
-- Pegadinha Relâmpago (raciocínio contra o tempo)
+- Pegadinha Relâmpago
+- Solta o Parafuso (raciocínio contra o tempo)
 
 ## Contra a máquina
 Na tela inicial, "Jogar contra a máquina" abre os jogos de um celular com a Máquina como adversária (Velha, Forca, Damas, Dominó, Xadrez, Ludo, Batalha Naval, Memória e Truco).
