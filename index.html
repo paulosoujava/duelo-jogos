@@ -205,6 +205,8 @@ text-shadow:3px 0 var(--line),-3px 0 var(--line),0 3px var(--line),0 -3px var(--
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .mx{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
 .mx svg{width:22px;stroke:currentColor;stroke-width:3.5;stroke-linecap:round}
+.zoab{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:45;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);padding:6px 16px 6px 6px;width:max-content;max-width:min(92vw,440px);pointer-events:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.zoab.on{transform:translate(-50%,0)}.zoab .av{width:44px;height:44px;flex:none;display:block}.zoab .av svg{width:100%;height:100%}.zoab b{display:block;font-size:12px;color:var(--p1);text-transform:uppercase;letter-spacing:.06em}.zoab span:last-child{font-weight:800;font-size:15px;line-height:1.25}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);font-weight:900;padding:12px 20px;border-radius:99px;z-index:40;transition:transform .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{transform:translate(-50%,0)}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
@@ -665,7 +667,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     </div>
   </section>
   <footer class="foot"><button class="chip" id="instBtn" hidden>Instalar app</button><button class="chip" id="mute1">Som ligado</button></footer>
-  <div class="credit"><p class="note">versão <span id="appVer">47</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
+  <div class="credit"><p class="note">versão <span id="appVer">48</span> · desenvolvido por Paulo Jorge</p><a class="wa" href="https://wa.me/5548996297813?text=Ol%C3%A1%20Paulo!%20Vim%20pelo%20Duelo!" target="_blank" rel="noopener" aria-label="Falar com Paulo Jorge no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.5-.3z"/></svg>Falar no WhatsApp</a></div>
   <div class="upd" id="upd" hidden><span>Tem versão nova do Duelo!</span><button class="btn" id="updBtn">Atualizar</button></div>
 </main>
 
@@ -687,7 +689,7 @@ body.night .cpc.got{background:#1f5a33;color:#d7f5df}
     <div class="row" style="justify-content:flex-start;margin-top:10px" id="retryRow" hidden><button class="btn ghost" id="retry">Tentar de novo</button></div>
   </section>
   <section class="panel rank" id="rank" hidden></section>
-  <section class="panel cpulv" id="cpuLv" hidden><p class="L">Nível da Máquina</p><div class="row" role="group" aria-label="Nível da Máquina"><button class="chip" data-lv="0">Fácil</button><button class="chip" data-lv="1">Médio</button><button class="chip" data-lv="2">Difícil</button></div><p class="dsmall" id="cpuLvTxt"></p></section>
+  <section class="panel cpulv" id="cpuLv" hidden><p class="L">Nível da Máquina</p><div class="row" role="group" aria-label="Nível da Máquina"><button class="chip" data-lv="0">Fácil</button><button class="chip" data-lv="1">Médio</button><button class="chip" data-lv="2">Difícil</button></div><p class="dsmall" id="cpuLvTxt"></p><button class="chip" id="zoaBtn" type="button"></button></section>
   <h2 class="pick">Escolham o jogo</h2>
   <div class="gtabs" id="gtabs" role="group" aria-label="Filtrar jogos"></div>
   <section class="games">
@@ -1118,7 +1120,8 @@ function gameWhy(g){
 }
 function scoreTxt(g){return players().map(i=>`${nm(i)} ${S.score[g][i]||0}`).join(' · ')}
 function renderLobby(){
-  {const box=$('#cpuLv');box.hidden=!(local&&CPU);if(!box.hidden){$$('[data-lv]').forEach(b=>{b.classList.toggle('sel',+b.dataset.lv===CPU_LV);b.onclick=()=>{CPU_LV=+b.dataset.lv;try{localStorage.setItem('duelo-cpu-lv',String(CPU_LV))}catch(e){}sfx.a();renderLobby()}});$('#cpuLvTxt').textContent=['Ela se distrai bastante e erra muito. Bom para as crianças.','Joga direitinho, mas de vez em quando vacila.','Joga sério, sem dar mole. Boa sorte!'][CPU_LV]}}
+  {const box=$('#cpuLv');box.hidden=!(local&&CPU);if(!box.hidden){$$('[data-lv]').forEach(b=>{b.classList.toggle('sel',+b.dataset.lv===CPU_LV);b.onclick=()=>{CPU_LV=+b.dataset.lv;try{localStorage.setItem('duelo-cpu-lv',String(CPU_LV))}catch(e){}sfx.a();renderLobby()}});{const zb=$('#zoaBtn');zb.textContent=ZOA_ON()?'🤖 Máquina zoeira: ligada':'🤐 Máquina zoeira: desligada';zb.classList.toggle('sel',ZOA_ON());zb.onclick=()=>{LS.set('duelo-zoa',!ZOA_ON());sfx.a();renderLobby();if(ZOA_ON())zoa('start',true)}}
+  $('#cpuLvTxt').textContent=['Ela se distrai bastante e erra muito. Bom para as crianças.','Joga direitinho, mas de vez em quando vacila.','Joga sério, sem dar mole. Boa sorte!'][CPU_LV]}}
   $('#lobTitle').textContent=local?(CPU?'Contra a máquina':'Mesmo celular'):'Sala '+code.toUpperCase();
   const P=players(),box=$('#plist'),key=(local?'L':'R')+P.join('')+(amHost?'h':'');
   if(box.dataset.k!==key){
@@ -4072,9 +4075,64 @@ function medOnRes(r){
 function medUI(){const b=$('#medBtn');if(b)b.textContent=`Medalhas ${Object.keys(myMed).filter(k=>MEDALS.some(m=>m[0]===k)).length}/${MEDALS.length}`}
 function medShow(){openModal(`<h2 class="L">Minhas medalhas</h2><p class="dsmall">${Object.keys(myMed).filter(k=>MEDALS.some(m=>m[0]===k)).length} de ${MEDALS.length} conquistadas neste celular</p><div class="medg">${MEDALS.map(([id,ic,t,d])=>`<div class="med${myMed[id]?' on':''}"><span class="medi" aria-hidden="true">${myMed[id]?ic:'?'}</span><b>${esc(t)}</b><small>${esc(d)}</small></div>`).join('')}</div>`,'med')}
 
+/* ---------- MÁQUINA ZOEIRA: balõezinhos debochados no modo contra a máquina ---------- */
+const ZOA_ON=()=>LS.get('duelo-zoa',true)!==false;
+const ZOA_RACE=['quebra','caca','genius','pega','parafuso','milhao','quiz','desenho','stop','batata'];
+const ZOA={
+ start:['Prepare-se para perder… com estilo 😎','Vou pegar leve. Mentira, não vou não 🤖','Já pode ir pedindo a revanche 😏','Aquecendo os circuitos… pronto, pode começar a chorar','Boa sorte! Você vai precisar 🍀','Carregando vitória… 99% ⏳','Hoje eu tô inspirada ✨'],
+ start0:['Hoje tô no modo fofinha… cuidado assim mesmo 🧸'],
+ start2:['Nível difícil? Corajoso(a)… ou doido(a) 😂','Modo difícil ativado. Pode chamar a família pra ver 🍿'],
+ jogada:['Toma essa! 😎','Calculei 14 milhões de jogadas. Essa foi a melhor.','Fácil demais 🥱','Viu como se faz? 💅','Anota aí pra aprender 📝','Beep bop… isso foi genial','Sua vez. Sem pressa… minha bateria é infinita 🔋','Jogada de mestre, modéstia à parte 🏆','Nem precisei pensar 😴','Tá sentindo o cheiro da derrota? 👃'],
+ tua:['Hmm… jogada corajosa 🤔','Sério que você fez isso? 😂','Ok, vou fingir que não vi 🙈','Interessante… errado, mas interessante','Até minha calculadora jogava melhor 🧮','Gostei! Mentira 😜','Tá tentando me confundir? Não funciona 🤖','Ai ai… essa doeu em mim 😬','Era isso mesmo que você queria fazer? 🫣'],
+ demora:['Tá dormindo? 😴','Pode pensar, eu espero… zzz','Olá? Tem alguém aí? 👀','Minha bateria vai acabar de tanto esperar 🔋','Enquanto você pensa, eu já ganhei em outro jogo 😏','Relaxa, ninguém tá com pressa… só eu ⏰'],
+ corrida:['Já tô quase terminando, e você? 🏎️','Vruuum! Comendo poeira aí atrás? 💨','Tô voando! ✈️','Mais rápida que wi-fi de shopping ⚡','Psiu… olha eu passando 👋'],
+ ganhei:['GG! Quer umas aulinhas? 😎','Foi mal, não consegui perder nem tentando','Máquina 1 × 0 Humano 🤖','Pode chorar, eu deixo 😂','Revanche? Vou adorar ganhar de novo 😏','Fácil, fácil… próximo! 🥱'],
+ perdi:['Foi sorte! Exijo revanche 😤','Eu deixei você ganhar… claro que deixei 🙄','Meu processador travou, não valeu! 💻','Tá bom, tá bom… você é bom(boa) mesmo 😒','Vou dizer pra todo mundo que foi lag 📶','Isso não vai ficar assim! 😠'],
+ empate:['Empate? Pra mim isso é vitória 😏','Ninguém ganhou… mas eu fui mais charmosa 💅','Empatou porque eu tava com pena de você 🥲'],
+ velha:['Xis ou bola? Eu escolho vitória ❌⭕','Bloqueado! Achou que eu não ia ver? 👀'],
+ damas:['Peça minha não volta pra casa 😤','Essa dama vai ser minha, pode escrever 👑'],
+ xadrez:['O xeque-mate tá logo ali 👑','Meu cavalo pula e seu rei treme 🐴'],
+ domino:['Essa pedra tava guardadinha pra você 🁡','Bate aqui! Ops, ainda não 😏'],
+ forca:['Hmm… cheiro de letra A no ar 👃','O bonequinho tá suando aí? 😅'],
+ naval:['Fogo! 💥 Sentiu o barco balançar?','Meu radar tá afiado hoje 📡'],
+ ludo:['Corre, peãozinho, corre! 🏃','Seu peão tá na minha mira 🎯'],
+ memoria:['Memória de computador, meu bem 🧠','Eu nunca esqueço. NUNCA. 👁️'],
+ truco:['Essa mão tá quente 🔥','Tô com uma manilha aqui… ou não 😏'],
+ cores:['Mudei a cor, se vira 🌈','Toma um presentinho 🎁'],
+ mico:['Esse mico não é meu não 🐒','Cuidado com o macaquinho… 🙊'],
+ cara:['Tô sabendo de tudo, viu? 🕵️','Seu personagem tá com medo de mim 😏'],
+ senha:['Tô quase descobrindo seu segredo 🔐'],
+ detetive:['Hmm… alguém aqui tá muito suspeito 🕵️'],
+};
+const ZB={at:0,v:-1,vAt:0,cpuAt:0,res:'',gk:'',idle:false,last:'',el:null,tm:0};
+function zoaPick(k){const g=S&&S.game,pool=(ZOA[k]||[]).concat(k==='jogada'&&ZOA[g]?ZOA[g].concat(ZOA[g]):[]).concat(k==='start'&&ZOA['start'+CPU_LV]?ZOA['start'+CPU_LV]:[]);
+  let t,n=0;do{t=rnd(pool)}while(t===ZB.last&&pool.length>1&&++n<8);ZB.last=t;return t}
+function zoa(k,force){
+  if(!local||!CPU||!ZOA_ON()||!S)return;const now=Date.now();if(!force&&now-ZB.at<6000)return;ZB.at=now;
+  const t=zoaPick(k);if(!t)return;
+  if(!ZB.el){ZB.el=document.createElement('div');ZB.el.className='zoab';ZB.el.setAttribute('role','status');document.body.appendChild(ZB.el)}
+  ZB.el.innerHTML=`<span class="av">${face(COL[1],k==='perdi'?'sad':'happy',1)}</span><span><b>Máquina</b>${esc(t)}</span>`;
+  ZB.el.classList.remove('on');void ZB.el.offsetWidth;ZB.el.classList.add('on');
+  try{tone(k==='perdi'?220:760,.05,'square',.03);setTimeout(()=>tone(k==='perdi'?180:980,.06,'square',.03),70)}catch(e){}
+  clearTimeout(ZB.tm);ZB.tm=setTimeout(()=>ZB.el.classList.remove('on'),3400);
+}
+setInterval(()=>{
+  if(!S||!local||!CPU||!S.game){ZB.gk='';return}
+  const g=S.game,X=S[g]||{},gk=g+'-'+(X.id||'')+'-'+(X.r||X.round||'');const now=Date.now();
+  if(gk!==ZB.gk){ZB.gk=gk;ZB.v=S.v;ZB.vAt=now;ZB.idle=false;if(!S.res)setTimeout(()=>zoa('start',true),900);return}
+  if(S.res){if(S.res.id!==ZB.res){ZB.res=S.res.id;const w=S.res.w;setTimeout(()=>zoa(w===1?'ganhei':w===0?'perdi':'empate',true),(S.res.d||700)+600)}return}
+  const race=ZOA_RACE.includes(g);
+  if(S.v!==ZB.v){
+    const human=now-ZB.cpuAt>600&&!CPU_ACT;ZB.v=S.v;ZB.vAt=now;ZB.idle=false;
+    if(!race&&human&&Math.random()<.16)setTimeout(()=>zoa('tua'),500);
+    return}
+  if(race){if(Math.random()<.008)zoa('corrida');return}
+  if(!ZB.idle&&now-ZB.vAt>25000&&!CPUB.busy){ZB.idle=true;zoa('demora',true)}
+},400);
+
 /* ---------- CONTRA A MÁQUINA: no modo de um celular, o jogador 2 é a Máquina ---------- */
 const CPUB={busy:false,at:0,mem:{},memId:0,gr:''};
-function cpuDo(fn){CPU_ACT=true;try{fn()}finally{CPU_ACT=false;try{render()}catch(e){}}}
+function cpuDo(fn){CPU_ACT=true;try{fn()}finally{CPU_ACT=false;ZB.cpuAt=Date.now();try{render()}catch(e){}if(S&&!S.res&&!ZOA_RACE.includes(S.game)&&Math.random()<.3)setTimeout(()=>zoa('jogada'),700)}}
 const cpuWait=(ms,fn)=>{CPUB.busy=true;setTimeout(()=>{CPUB.busy=false;if(!S||!CPU||S.res)return;cpuDo(fn)},ms)};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 setInterval(()=>{
@@ -4455,7 +4513,7 @@ $('#instBtn').onclick=async()=>{
 if('serviceWorker'in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 /* atualização: o app instalado (iPhone) volta da memória sem recarregar; então perguntamos ao servidor se tem versão nova */
 {
-  const APP_VER=47;let lastChk=0;
+  const APP_VER=48;let lastChk=0;
   const busy=()=>!!(S&&S.game&&$('#play').classList.contains('on')&&!S.res);
   const doUpd=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}}catch(e){}location.reload()};
   const chk=async()=>{
